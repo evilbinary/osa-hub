@@ -92,25 +92,28 @@
 
   function sortPackages(items) {
     const copy = [...items];
-    if (state.sort === "kind") {
-      copy.sort(
-        (a, b) =>
-          normalize(a.kind).localeCompare(normalize(b.kind)) ||
+    const kindRank = (pkg) => (normalize(pkg.kind) === "system" ? 0 : 1);
+    copy.sort((a, b) => {
+      const kindOrder = kindRank(a) - kindRank(b);
+      if (kindOrder !== 0) return kindOrder;
+      if (state.sort === "kind") {
+        return (
           normalize(a.name).localeCompare(normalize(b.name)) ||
           normalize(a.version).localeCompare(normalize(b.version))
+        );
+      }
+      if (state.sort === "size-desc") {
+        return (Number(b.size) || 0) - (Number(a.size) || 0);
+      }
+      if (state.sort === "size-asc") {
+        return (Number(a.size) || 0) - (Number(b.size) || 0);
+      }
+      return (
+        normalize(a.name).localeCompare(normalize(b.name)) ||
+        normalize(a.version).localeCompare(normalize(b.version)) ||
+        normalize(a.package).localeCompare(normalize(b.package))
       );
-    } else if (state.sort === "size-desc") {
-      copy.sort((a, b) => (Number(b.size) || 0) - (Number(a.size) || 0));
-    } else if (state.sort === "size-asc") {
-      copy.sort((a, b) => (Number(a.size) || 0) - (Number(b.size) || 0));
-    } else {
-      copy.sort(
-        (a, b) =>
-          normalize(a.name).localeCompare(normalize(b.name)) ||
-          normalize(a.version).localeCompare(normalize(b.version)) ||
-          normalize(a.package).localeCompare(normalize(b.package))
-      );
-    }
+    });
     return copy;
   }
 
