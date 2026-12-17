@@ -191,26 +191,34 @@
 
   const PLACEHOLDER_PREVIEW = "assets/placeholder.svg";
 
+  function applyPlaceholder(media, img, pkg) {
+    img.src = assetUrl(PLACEHOLDER_PREVIEW);
+    media.classList.add("is-placeholder");
+    if (!media.querySelector(".preview-title")) {
+      media.appendChild(
+        el("span", "preview-title", pkg.name || pkg.id || "package")
+      );
+    }
+  }
+
   function previewMedia(pkg, className) {
     const media = el("div", className);
     const img = document.createElement("img");
     img.alt = `${pkg.name || pkg.id || "package"} preview`;
     img.loading = "lazy";
     img.decoding = "async";
+    media.appendChild(img);
     if (pkg.preview) {
       img.src = assetUrl(pkg.preview);
       let fallbackApplied = false;
       img.addEventListener("error", () => {
         if (fallbackApplied) return;
         fallbackApplied = true;
-        img.src = assetUrl(PLACEHOLDER_PREVIEW);
-        media.classList.add("is-placeholder");
+        applyPlaceholder(media, img, pkg);
       });
     } else {
-      img.src = assetUrl(PLACEHOLDER_PREVIEW);
-      media.classList.add("is-placeholder");
+      applyPlaceholder(media, img, pkg);
     }
-    media.appendChild(img);
     return media;
   }
 
