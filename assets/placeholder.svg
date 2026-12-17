@@ -1,20 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" role="img" aria-label="OS-Anything source package">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#16264f"/>
-      <stop offset="0.55" stop-color="#243a76"/>
-      <stop offset="1" stop-color="#4b2b72"/>
+      <stop offset="0" stop-color="#0d1b3f"/>
+      <stop offset="0.55" stop-color="#1a2d68"/>
+      <stop offset="1" stop-color="#42235f"/>
     </linearGradient>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.06"/>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7db2ff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#8db8ff"/>
+      <stop offset="1" stop-color="#c4a6ff" stop-opacity="0.2"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.045"/>
     </pattern>
   </defs>
   <rect width="800" height="400" fill="url(#bg)"/>
   <rect width="800" height="400" fill="url(#grid)"/>
-  <circle cx="120" cy="80" r="150" fill="#6ea8ff" opacity="0.12"/>
-  <circle cx="700" cy="320" r="180" fill="#c3a3ff" opacity="0.12"/>
-  <rect x="318" y="92" width="164" height="112" rx="24" fill="#ffffff" fill-opacity="0.10" stroke="#ffffff" stroke-opacity="0.38" stroke-width="2"/>
-  <text x="400" y="168" text-anchor="middle" font-family="Inter, system-ui, 'Segoe UI', sans-serif" font-size="54" font-weight="800" fill="#ffffff">OA</text>
-  <text x="400" y="264" text-anchor="middle" font-family="Inter, system-ui, 'Segoe UI', sans-serif" font-size="28" font-weight="700" fill="#ffffff">OS-Anything</text>
-  <text x="400" y="298" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" letter-spacing="2" fill="#ffffff" fill-opacity="0.72">SOURCE PACKAGE</text>
+  <path d="M0 330L800 130V400H0Z" fill="#ffffff" fill-opacity="0.035"/>
+  <path d="M0 286L800 86" stroke="url(#accent)" stroke-width="2"/>
+  <path d="M0 306L800 106" stroke="url(#accent)" stroke-width="1" opacity="0.5"/>
+  <g opacity="0.16" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M602 118L550 176L602 234"/>
+    <path d="M664 118L716 176L664 234"/>
+    <path d="M590 258H690"/>
+    <path d="M590 282H656"/>
+  </g>
+  <text x="48" y="316" font-family="Inter, system-ui, 'Segoe UI', sans-serif" font-size="36" font-weight="750" letter-spacing="-0.5" fill="#ffffff">OS-Anything</text>
+  <text x="50" y="348" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" letter-spacing="2.4" fill="#ffffff" fill-opacity="0.68">SOURCE PACKAGE</text>
 </svg>

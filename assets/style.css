@@ -126,16 +126,12 @@ select {
   text-decoration: none;
 }
 
-.brand-mark {
-  display: inline-grid;
-  place-items: center;
+.brand-logo {
+  display: block;
   width: 32px;
   height: 32px;
+  flex: none;
   border-radius: 9px;
-  background: var(--accent);
-  color: #fff;
-  font-size: 13px;
-  letter-spacing: 0.04em;
 }
 
 .brand strong {
