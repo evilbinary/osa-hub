@@ -137,3 +137,37 @@ osa uninstall hello-service
 osa test --component hello-service
 osa show hello-service
 ```
+
+## GitHub Pages 与静态目录
+
+`hub/` 同时是 osa-hub 仓库，自带静态目录页面：
+
+- `index.html` + `assets/`：纯静态搜索页面，无外部 CDN 依赖；
+- `index.json`：由 `osa hub index` 生成的可搜索包目录；
+- 支持按名称、描述、`provides` / `requires` 接口、平台、目标搜索；
+- 支持按 `System` / `Component`、target 筛选和排序；
+- 详情页展示元数据、接口、SHA-256、下载链接，以及 `osa install` 或
+  `osa build --system` 使用命令。
+
+新增或更新包后生成索引：
+
+```bash
+osa package --all
+osa hub index
+```
+
+`osa hub index` 默认扫描 `hub/` 并写入 `hub/index.json`，也会自动跳过
+`index.json` 本身；可用 `--hub-dir` / `--output` 指定其他目录。
+
+推送到 GitHub 后，`.github/workflows/pages.yml` 会把静态页面和所有
+`.tar.gz` / `.zip` / `.sha256` 包一起部署到 GitHub Pages。首次使用需要在
+GitHub 仓库 Settings → Pages 中将 Source 设置为 **GitHub Actions**；
+也可以改为 Deploy from a branch（`main` / root），因为站点文件就在根目录。
+
+本地预览：
+
+```bash
+cd hub
+python -m http.server 8080
+# 打开 http://localhost:8080/
+```

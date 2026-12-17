@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "generator": "osa-hub-index",
+  "counts": {
+    "total": 0,
+    "system": 0,
+    "component": 0
+  },
+  "packages": []
+}
