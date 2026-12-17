@@ -11,6 +11,7 @@
     sort: "name",
     open: null,
     loadError: "",
+    repository: "",
   };
 
   const $ = (id) => document.getElementById(id);
@@ -527,6 +528,17 @@
     });
   }
 
+  function updateRepositoryLinks() {
+    const webUrl = String(state.repository || "").replace(/\.git$/i, "");
+    if (!webUrl) return;
+    document.querySelectorAll("[data-hub-repo]").forEach((link) => {
+      link.href = webUrl;
+      if (link.hasAttribute("data-repo-label")) {
+        link.textContent = webUrl;
+      }
+    });
+  }
+
   async function init() {
     readURL();
     bindEvents();
@@ -536,11 +548,13 @@
         throw new Error(`HTTP ${response.status}`);
       }
       const data = await response.json();
+      state.repository = data.repository || "";
       state.packages = Array.isArray(data.packages) ? data.packages : [];
     } catch (error) {
       state.packages = [];
       state.loadError = `读取 index.json 失败：${error.message}`;
     }
+    updateRepositoryLinks();
     renderStats();
     updateTargetOptions();
     renderList();

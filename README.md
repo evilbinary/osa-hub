@@ -159,6 +159,14 @@ osa hub index
 `osa hub index` 默认扫描 `hub/` 并写入 `hub/index.json`，也会自动跳过
 `index.json` 本身；可用 `--hub-dir` / `--output` 指定其他目录。
 
+默认 hub 仓库地址为 `https://github.com/evilbinary/osa-hub.git`，会写入
+`index.json` 的 `repository` 字段。后续可用参数或环境变量覆盖：
+
+```bash
+osa hub index --repo https://git.example.com/team/osa-hub.git
+OSA_HUB_REPO=https://git.example.com/team/osa-hub.git osa hub index
+```
+
 推送到 GitHub 后，`.github/workflows/pages.yml` 会把静态页面和所有
 `.tar.gz` / `.zip` / `.sha256` 包一起部署到 GitHub Pages。首次使用需要在
 GitHub 仓库 Settings → Pages 中将 Source 设置为 **GitHub Actions**；

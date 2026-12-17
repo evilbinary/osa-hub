@@ -1,6 +1,7 @@
 {
   "schema": 1,
   "generator": "osa-hub-index",
+  "repository": "https://github.com/evilbinary/osa-hub.git",
   "counts": {
     "total": 0,
     "system": 0,
