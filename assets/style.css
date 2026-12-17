@@ -145,6 +145,7 @@ select {
 .site-nav {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 16px;
   font-size: 14px;
 }
@@ -152,14 +153,23 @@ select {
 .site-nav a {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
+  min-height: 28px;
+  line-height: 1;
   color: var(--muted);
 }
 
+.site-nav a > span {
+  display: inline-block;
+  line-height: 1;
+}
+
 .github-icon {
-  width: 15px;
-  height: 15px;
+  display: block;
+  width: 16px;
+  height: 16px;
   flex: none;
+  transform: translateY(0.5px);
 }
 
 .hero {
