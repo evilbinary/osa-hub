@@ -691,14 +691,12 @@
     systems.forEach((pkg) => systemList.appendChild(renderCard(pkg)));
     componentList.replaceChildren();
     components.forEach((pkg) => componentList.appendChild(renderCard(pkg)));
-    const showSystems = state.kind !== "component";
-    const showComponents = state.kind !== "system";
+    const showSystems = state.kind !== "component" && total > 0 && systems.length > 0;
+    const showComponents = state.kind !== "system" && total > 0 && components.length > 0;
     systemsSection.hidden = !showSystems;
     componentsSection.hidden = !showComponents;
-    if (systemsEmpty) systemsEmpty.hidden = !showSystems || systems.length > 0;
-    if (componentsEmpty) {
-      componentsEmpty.hidden = !showComponents || components.length > 0;
-    }
+    if (systemsEmpty) systemsEmpty.hidden = true;
+    if (componentsEmpty) componentsEmpty.hidden = true;
     if (total === 0) {
       empty.hidden = false;
       $("empty-title").textContent = "没有找到匹配的包";
