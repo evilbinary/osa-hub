@@ -533,6 +533,13 @@ select:disabled {
   font-family: var(--mono);
 }
 
+.image-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
 .preview-title {
   position: absolute;
   inset: 0;

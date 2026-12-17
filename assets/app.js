@@ -13,6 +13,7 @@
     loadError: "",
     repository: "",
     sourceRepository: "",
+    imagePkg: null,
   };
 
   const $ = (id) => document.getElementById(id);
@@ -205,6 +206,7 @@
 
   function openImagePreview(pkg) {
     if (!pkg.preview) return;
+    state.imagePkg = pkg;
     const dialog = $("image-dialog");
     const img = $("image-dialog-img");
     img.src = assetUrl(pkg.preview);
@@ -212,6 +214,8 @@
     $("image-dialog-caption").textContent = `${pkg.name || pkg.id || "package"}${
       pkg.version ? "@" + pkg.version : ""
     }`;
+    $("image-share").textContent = "复制分享链接";
+    $("image-copy-url").textContent = "复制图片地址";
     if (!dialog.open) dialog.showModal();
   }
 
@@ -726,6 +730,27 @@
     });
     imageDialog.addEventListener("click", (event) => {
       if (event.target === imageDialog) imageDialog.close();
+    });
+    imageDialog.addEventListener("close", () => {
+      state.imagePkg = null;
+    });
+    $("image-share").addEventListener("click", async () => {
+      if (state.imagePkg) {
+        await copyShareLink(state.imagePkg, $("image-share"));
+      }
+    });
+    $("image-copy-url").addEventListener("click", async () => {
+      if (!state.imagePkg || !state.imagePkg.preview) return;
+      const absolute = new URL(
+        assetUrl(state.imagePkg.preview),
+        window.location.href
+      ).toString();
+      await copyText(absolute);
+      const button = $("image-copy-url");
+      button.textContent = "已复制图片地址";
+      window.setTimeout(() => {
+        button.textContent = "复制图片地址";
+      }, 1200);
     });
   }
 

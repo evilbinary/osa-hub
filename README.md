@@ -242,7 +242,12 @@ osa run --all --screenshot
 `osa run --system ... --screenshot` 要求 verify 开启，不能和 `--no-verify` /
 `--interactive` 同用；图片写入 profile 目录的 `preview.png`（或
 `metadata.preview` 指定的本地相对路径），之后打包与 `osa hub index` 会带入
-hub 目录页。
+hub 目录页。截图预览支持点击放大，大图弹窗里也可以复制分享链接/图片地址。
+
+### 预留二进制产物（暂不显示）
+`index.json` 的每个包条目预留了 `binaries: []` 字段和 `hub/binaries/` 目录
+约定，用于后续 system/component 编译产物打包下载；当前打包只包含源码和
+preview/result 元数据，页面也暂不显示二进制下载入口。
 
 推送到 GitHub 后，`.github/workflows/pages.yml` 会把静态页面和所有
 `.tar.gz` / `.zip` / `.sha256` 包一起部署到 GitHub Pages。首次使用需要在
