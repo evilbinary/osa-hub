@@ -29,9 +29,11 @@ jobs:
           mkdir -p _site
           cp index.html index.json .nojekyll README.md LICENSE _site/
           cp -r assets _site/
+          if [ -d previews ]; then cp -r previews _site/; fi
           find . -maxdepth 1 -type f \( \
             -name '*.tar.gz' -o -name '*.tgz' -o -name '*.tar' -o \
-            -name '*.zip' -o -name '*.sha256' \
+            -name '*.zip' -o -name '*.sha256' -o \
+            -name '*.result.json' -o -name '*.result.log' \
           \) -exec cp {} _site/ \;
 
       - name: Configure Pages

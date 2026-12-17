@@ -167,6 +167,52 @@ osa hub index --repo https://git.example.com/team/osa-hub.git
 OSA_HUB_REPO=https://git.example.com/team/osa-hub.git osa hub index
 ```
 
+### 包预览图
+
+包可以携带一张预览图，显示在目录卡片和详情弹窗中。把图片放在：
+
+- system：`profiles/<profile>/preview.png`（或 `preview.jpg` / `.jpeg` / `.webp`、
+  `cover.png` 等）
+- component：`components/<category>/<id>/preview.png`（同上）
+
+打包容器的目录会被原样包含，因此无需额外打包配置。也可以在清单中明确指定：
+
+```yaml
+# system.yml
+metadata:
+  preview: images/cover.png   # 相对 profile 目录，或 https://... URL
+
+# component.yml
+preview: preview.png          # 相对 component 目录，或 https://... URL
+```
+
+运行 `osa hub index` 时会自动从归档中提取预览图到 `hub/previews/`，并在
+`index.json` 的每个包条目里写入 `preview` 相对路径；没有图片的包在页面显示
+占位图。
+
+### 包运行结果
+
+打包时可以加 `--verify`（别名 `--run`）自动运行验证并保存文字结果：
+
+```bash
+osa package --system raspi5-microkernel-qemu --verify
+osa package --component hello-service --verify
+osa package --all --verify
+```
+
+会在归档旁生成：
+
+```text
+<package>.result.json   # 状态、摘要、checks、生成时间
+<package>.result.log    # 运行/测试/串口日志文字输出
+```
+
+`osa hub index` 会读取 sidecar 并把结果写入 `index.json` 的 `result` 字段；
+页面卡片显示验证徽标，详情弹窗展示状态、摘要、检查项和日志内容。
+没有 host tests 的组件记录为 `skipped`；`metal` system 只记录构建/手工验证结果。
+目前自动采集的是文字结果；截图请使用上面的 `preview` 图片字段，后续可扩展
+QEMU 图形终端的自动 screendump。
+
 推送到 GitHub 后，`.github/workflows/pages.yml` 会把静态页面和所有
 `.tar.gz` / `.zip` / `.sha256` 包一起部署到 GitHub Pages。首次使用需要在
 GitHub 仓库 Settings → Pages 中将 Source 设置为 **GitHub Actions**；

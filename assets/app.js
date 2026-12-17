@@ -148,6 +148,15 @@
     );
   }
 
+  function setKind(kind) {
+    state.kind = kind;
+    const select = $("kind-filter");
+    if (select) select.value = kind;
+    renderStats();
+    renderList();
+    writeURL(false);
+  }
+
   function renderStats() {
     const box = $("stats");
     box.replaceChildren();
@@ -156,17 +165,55 @@
     const components = state.packages.length - systems;
     const bytes = state.packages.reduce((sum, pkg) => sum + (Number(pkg.size) || 0), 0);
     const stats = [
-      ["全部包", String(state.packages.length)],
-      ["System", String(systems)],
-      ["Component", String(components)],
-      ["归档体积", formatBytes(bytes)],
+      { label: "全部包", value: String(state.packages.length), kind: "all" },
+      { label: "System", value: String(systems), kind: "system" },
+      { label: "Component", value: String(components), kind: "component" },
+      { label: "归档体积", value: formatBytes(bytes), kind: null },
     ];
-    stats.forEach(([label, value]) => {
-      const item = el("span", "stat");
+    stats.forEach(({ label, value, kind }) => {
+      const item = kind ? el("button", "stat stat-button") : el("span", "stat");
+      if (kind) {
+        item.type = "button";
+        const active = state.kind === kind;
+        if (active) item.classList.add("is-active");
+        item.setAttribute("aria-pressed", active ? "true" : "false");
+        item.addEventListener("click", () => setKind(kind));
+      }
       item.appendChild(el("strong", "", value));
       item.appendChild(document.createTextNode(label));
       box.appendChild(item);
     });
+  }
+
+  function previewFallback(pkg) {
+    const fallback = el("div", "preview-fallback");
+    const name = String(pkg.name || pkg.id || "OA");
+    fallback.appendChild(el("span", "preview-monogram", name.slice(0, 2).toUpperCase()));
+    fallback.appendChild(
+      el("span", "preview-kind", pkg.kind === "System" ? "System" : "Component")
+    );
+    return fallback;
+  }
+
+  function previewMedia(pkg, className) {
+    const media = el("div", className);
+    if (pkg.preview) {
+      const img = document.createElement("img");
+      img.src = assetUrl(pkg.preview);
+      img.alt = `${pkg.name || pkg.id || "package"} preview`;
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.addEventListener("error", () => {
+        img.remove();
+        media.classList.add("is-fallback");
+        media.appendChild(previewFallback(pkg));
+      });
+      media.appendChild(img);
+    } else {
+      media.classList.add("is-fallback");
+      media.appendChild(previewFallback(pkg));
+    }
+    return media;
   }
 
   function renderCard(pkg) {
@@ -186,6 +233,8 @@
       }
     });
 
+    card.appendChild(previewMedia(pkg, "card-media"));
+
     const top = el("div", "card-top");
     const title = el("h2", "card-title", pkg.name || pkg.id || "package");
     if (pkg.version) {
@@ -203,6 +252,18 @@
     card.appendChild(desc);
 
     const meta = el("div", "card-meta");
+    if (pkg.result) {
+      const status = normalize(pkg.result.status || (pkg.result.ok ? "passed" : "failed"));
+      const labels = {
+        passed: "✓ 验证通过",
+        failed: "✗ 验证失败",
+        skipped: "— 未测试",
+        invalid: "! 结果无效",
+      };
+      meta.appendChild(
+        el("span", `chip result-chip result-${status}`, labels[status] || status)
+      );
+    }
     const targets = packageTargets(pkg);
     if (targets.length) {
       meta.appendChild(el("span", "chip", `target: ${targets.join(", ")}`));
@@ -391,6 +452,10 @@
     header.appendChild(title);
     box.appendChild(header);
     box.appendChild(el("p", "detail-description", pkg.description || "（无描述）"));
+    if (pkg.preview) {
+      const preview = previewMedia(pkg, "detail-preview");
+      box.appendChild(preview);
+    }
 
     const grid = el("dl", "detail-grid");
     definition(grid, "Package", pkg.package);
@@ -465,6 +530,74 @@
     if (pkg.sha256) {
       addCodeSection(box, "SHA-256", pkg.sha256);
     }
+    if (pkg.result) {
+      renderResultSection(box, pkg);
+    } else {
+      box.appendChild(
+        el(
+          "p",
+          "detail-note",
+          "未附带运行结果；发布时可用 `osa package --verify` 生成验证状态与文字日志。"
+        )
+      );
+    }
+  }
+
+  function renderResultSection(box, pkg) {
+    const result = pkg.result;
+    if (!result) return;
+    const status = normalize(result.status || (result.ok ? "passed" : "failed"));
+    const labels = {
+      passed: "验证通过",
+      failed: "验证失败",
+      skipped: "未运行测试",
+      invalid: "结果无效",
+    };
+    const section = el("section", "detail-section result-section");
+    section.appendChild(el("h3", "", "运行结果"));
+    const summaryRow = el("div", "result-summary");
+    summaryRow.appendChild(
+      el("span", `result-badge result-${status}`, labels[status] || status)
+    );
+    if (result.summary) {
+      summaryRow.appendChild(el("span", "result-text", result.summary));
+    }
+    section.appendChild(summaryRow);
+    if (result.generated_at) {
+      section.appendChild(el("p", "result-time", `生成时间：${result.generated_at}`));
+    }
+    if (Array.isArray(result.checks) && result.checks.length) {
+      const list = el("ul", "result-checks");
+      result.checks.forEach((check) => {
+        const li = el("li", check.ok ? "ok" : "fail");
+        li.appendChild(el("span", "check-state", check.ok ? "✓" : "✗"));
+        const text = `${check.id || ""}${check.message ? ": " + check.message : ""}`;
+        li.appendChild(el("span", "", text));
+        list.appendChild(li);
+      });
+      section.appendChild(list);
+    }
+    if (result.log) {
+      const pre = el("pre", "code-block result-log", "加载运行日志...");
+      section.appendChild(pre);
+      const openKey = state.open;
+      fetch(assetUrl(result.log))
+        .then((response) => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.text();
+        })
+        .then((text) => {
+          if (state.open === openKey && pre.isConnected) {
+            pre.textContent = text || "（日志为空）";
+          }
+        })
+        .catch((error) => {
+          if (pre.isConnected) {
+            pre.textContent = `无法加载日志：${error.message}`;
+          }
+        });
+    }
+    box.appendChild(section);
   }
 
   function openDetail(pkg) {
@@ -500,9 +633,7 @@
     });
 
     $("kind-filter").addEventListener("change", (event) => {
-      state.kind = event.target.value;
-      renderList();
-      writeURL(false);
+      setKind(event.target.value);
     });
     $("target-filter").addEventListener("change", (event) => {
       state.target = event.target.value;
