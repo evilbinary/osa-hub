@@ -3,77 +3,215 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="OS-Anything Hub: search and download system and component source packages.">
-  <title>OS-Anything Hub</title>
+  <meta name="description" content="OS-Anything Hub：一人一 OS。一句话长出一个只属于你的 OS，或从可验证的源码积木开始组装。">
+  <title>OS 工坊 · OS-Anything Hub</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("osa-hub-theme");
+        var theme = saved === "light" || saved === "dark"
+          ? saved
+          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (_) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="./" aria-label="OS-Anything Hub home">
-        <img class="brand-logo" src="assets/logo.svg" alt="" width="32" height="32">
-        <span>OS-Anything <strong>Hub</strong></span>
+      <a class="brand" href="./" aria-label="OS-Anything OS 工坊">
+        <img class="brand-logo" src="assets/logo.svg" alt="" width="34" height="34">
+        <span class="brand-text">OS-Anything <strong>工坊</strong></span>
       </a>
-      <nav class="site-nav" aria-label="Links">
-        <a href="#catalog">Packages</a>
-        <a href="https://github.com/evilbinary/OS-Anything" target="_blank" rel="noreferrer" data-source-repo aria-label="OS-Anything on GitHub">
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#themes">主题灵感</a>
+        <a href="#catalog">OS 系统</a>
+        <a href="#catalog">源码积木</a>
+        <a class="nav-original" href="./search.html">搜索</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换到深色主题" title="切换到深色主题">
+          <span class="theme-toggle-icon" id="theme-toggle-icon" aria-hidden="true">☀</span>
+          <span class="theme-toggle-label" id="theme-toggle-label">浅色</span>
+        </button>
+        <a class="nav-github" href="https://github.com/evilbinary/OS-Anything" target="_blank" rel="noreferrer" data-source-repo aria-label="OS-Anything on GitHub">
           <svg class="github-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          <span>OS-Anything</span>
-        </a>
-        <a href="https://github.com/evilbinary/osa-hub" target="_blank" rel="noreferrer" data-hub-repo aria-label="osa-hub on GitHub">
-          <svg class="github-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          <span>Hub repo</span>
+          <span>GitHub</span>
         </a>
       </nav>
     </div>
   </header>
 
-  <main class="wrap">
+  <main id="top">
     <section class="hero">
-      <p class="eyebrow">OSHub · Source packages</p>
-      <h1>发现并获取 OS-Anything 系统与组件源码包</h1>
-      <p class="hero-copy">
-        搜索 profile、component、接口（provides / requires）、平台与目标，
-        查看元数据和 SHA-256 校验值，直接下载可复现的源码归档。
-      </p>
-      <div class="stats" id="stats" aria-live="polite"></div>
-    </section>
+      <div class="wrap hero-grid">
+        <div class="hero-copy-wrap">
+          <p class="eyebrow">ONE PERSON · ONE OS · FROM SOURCE</p>
+          <h1>一句话，长出一个<span class="grad">只属于你的 OS</span></h1>
+          <p class="hero-copy">
+            不是通用 Linux，不带你不需要的东西。从可验证的源码积木里，拼出你的个人操作系统；
+            说清楚想做什么，剩下的交给 Profile、组件和一次可复现构建。
+          </p>
+          <div class="prompt-box">
+            <label class="prompt-label" for="prompt-input">DESCRIBE YOUR OS</label>
+            <div class="prompt-row">
+              <span class="prompt-mark" aria-hidden="true">#</span>
+              <input id="prompt-input" type="text" autocomplete="off" spellcheck="false" placeholder="比如：一个只做复古游戏、开机即玩的掌机 OS">
+              <button class="button button-primary prompt-go" id="prompt-go" type="button">Go</button>
+            </div>
+            <div class="prompt-examples" aria-label="灵感提示词">
+              <span class="prompt-examples-label">试试：</span>
+              <button type="button" class="prompt-chip" data-prompt="一个只有串口和最小内核的极简终端 OS">极简终端</button>
+              <button type="button" class="prompt-chip" data-prompt="一个只做复古游戏、开机即玩的掌机 OS">复古掌机</button>
+              <button type="button" class="prompt-chip" data-prompt="一个只给家里传感器用的家庭网关 OS">家庭网关</button>
+              <button type="button" class="prompt-chip" data-prompt="一个基于微内核、带文件系统和独立 block 服务的 OS">微内核工坊</button>
+            </div>
+            <p class="prompt-note" id="prompt-note" aria-live="polite"></p>
+            <div class="prompt-agent-row">
+              <p class="prompt-agent-text">复制提示词后交给 OS-Anything Agent 使用，让它生成专属 Profile 并构建验证。</p>
+              <button class="prompt-agent-copy" id="prompt-copy-agent" type="button">复制给 Agent</button>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <a class="button button-primary button-lg" href="#themes">先逛主题</a>
+            <a class="button button-ghost button-lg" href="#catalog">浏览源码积木</a>
+          </div>
+          <div class="stats" id="stats" aria-live="polite"></div>
+        </div>
 
-    <section class="controls" id="catalog" aria-label="Search and filters">
-      <div class="search-row">
-        <label class="search-box" for="search">
-          <span class="sr-only">搜索包</span>
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-            <path d="M10.5 3a7.5 7.5 0 1 0 4.73 13.32l4.22 4.23 1.06-1.06-4.23-4.22A7.5 7.5 0 0 0 10.5 3Zm0 1.5a6 6 0 1 1 0 12 6 6 0 0 1 0-12Z" fill="currentColor"/>
-          </svg>
-          <input id="search" type="search" placeholder="搜索名称、描述、接口、平台、目标..." autocomplete="off" spellcheck="false">
-        </label>
-        <select id="kind-filter" aria-label="按类型筛选">
-          <option value="all">全部类型</option>
-          <option value="system">System</option>
-          <option value="component">Component</option>
-        </select>
-        <select id="target-filter" aria-label="按目标筛选">
-          <option value="all">全部目标</option>
-        </select>
-        <select id="sort-select" aria-label="排序">
-          <option value="name">按名称</option>
-          <option value="kind">按类型</option>
-          <option value="size-desc">体积从大到小</option>
-          <option value="size-asc">体积从小到大</option>
-        </select>
+        <aside class="hero-stage" aria-label="OS 生长过程示意">
+          <div class="stage-glow" aria-hidden="true"></div>
+          <div class="stage-card">
+            <div class="stage-head">
+              <span class="stage-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="stage-title">os-anything / build</span>
+              <span class="stage-badge">REPRODUCIBLE</span>
+            </div>
+            <div class="stage-prompt">
+              <span class="stage-prompt-label">prompt</span>
+              <span class="stage-prompt-text">“给树莓派 3 做一个只包含串口、定时器和最小内核的 ARMv8-A OS”</span>
+            </div>
+            <div class="stage-flow" aria-hidden="true">
+              <span class="stage-node">IDEA</span>
+              <span class="stage-arrow">→</span>
+              <span class="stage-node">PROFILE</span>
+              <span class="stage-arrow">→</span>
+              <span class="stage-node">BITS</span>
+              <span class="stage-arrow">→</span>
+              <span class="stage-node stage-node-ok">VERIFY</span>
+            </div>
+            <div class="stage-terminal" aria-hidden="true">
+              <p><span class="term-cmd">$</span> osa build --system raspi3-qemu</p>
+              <p><span class="term-ok">✓</span> composed 11 component(s) for qemu</p>
+              <p><span class="term-ok">✓</span> [oa] mmu ok</p>
+              <p><span class="term-ok">✓</span> [oa] timer irq 4 Hz</p>
+              <p><span class="term-ok">✓</span> [oa] tick 4</p>
+              <p class="term-last"><span class="term-cmd">$</span> <span class="term-cursor"></span></p>
+            </div>
+            <div class="stage-footer">
+              <span class="stage-pill">ARMv5TE</span>
+              <span class="stage-pill">ARMv7-A</span>
+              <span class="stage-pill">ARMv8-A</span>
+              <span class="stage-pill stage-pill-green">QEMU / Metal</span>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <section class="results" aria-label="Packages">
-      <div class="results-summary" id="results-summary" aria-live="polite"></div>
-      <div id="package-list" class="package-grid"></div>
-      <div id="empty-state" class="empty-state" hidden>
-        <div class="empty-icon" aria-hidden="true">⌕</div>
-        <h2 id="empty-title">没有找到匹配的包</h2>
-        <p id="empty-text">尝试调整搜索词或筛选条件。</p>
+    <section class="themes-section" id="themes" aria-label="OS 主题灵感">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">OS THEMES</p>
+            <h2>从一个主题开始，长成你的 OS</h2>
+            <p class="section-sub">主题不是皮肤，是用途、气质和一组可复用的源码配方。</p>
+          </div>
+          <span class="section-count" id="theme-count"></span>
+        </div>
+        <div class="theme-grid" id="theme-grid"></div>
       </div>
+    </section>
+
+    <section class="catalog-shell wrap" id="catalog">
+      <div class="catalog-head">
+        <div>
+          <p class="eyebrow">SOURCE CATALOG</p>
+          <h2>挑成品 OS，也挑源码积木</h2>
+          <p class="catalog-sub">OS 种子 = 可直接构建验证的 profile；源码积木 = 可复用的启动、内核、驱动和服务组件。</p>
+        </div>
+        <div class="results-summary" id="results-summary" aria-live="polite"></div>
+      </div>
+
+      <section class="controls" aria-label="Search and filters">
+        <div class="search-row">
+          <label class="search-box" for="search">
+            <span class="sr-only">搜索包</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path d="M10.5 3a7.5 7.5 0 1 0 4.73 13.32l4.22 4.23 1.06-1.06-4.23-4.22A7.5 7.5 0 0 0 10.5 3Zm0 1.5a6 6 0 1 1 0 12 6 6 0 0 1 0-12Z" fill="currentColor"/>
+            </svg>
+            <input id="search" type="search" placeholder="搜索名称、描述、接口 provides / requires、平台、目标..." autocomplete="off" spellcheck="false">
+          </label>
+          <select id="kind-filter" aria-label="按类型筛选">
+            <option value="all">全部类型</option>
+            <option value="system">OS 种子 / System</option>
+            <option value="component">源码积木 / Component</option>
+          </select>
+          <select id="platform-filter" aria-label="按平台筛选">
+            <option value="all">全部平台</option>
+          </select>
+          <select id="target-filter" aria-label="按目标筛选">
+            <option value="all">全部目标</option>
+          </select>
+          <select id="sort-select" aria-label="排序">
+            <option value="name">按名称</option>
+            <option value="kind">按类型</option>
+            <option value="size-desc">体积从大到小</option>
+            <option value="size-asc">体积从小到大</option>
+          </select>
+          <button type="button" class="button button-ghost clear-filters" id="clear-filters">清空筛选</button>
+        </div>
+        <div class="active-filters" id="active-filters" aria-live="polite"></div>
+      </section>
+
+      <section class="results" aria-label="Packages">
+        <section class="group-section" id="systems-section">
+          <div class="section-heading group-heading">
+            <div>
+              <p class="eyebrow">OS SEEDS</p>
+              <h2>OS 种子 <span class="count-pill" id="systems-count">0</span></h2>
+              <p class="section-sub">现成的 Profile：选好积木、构建并通过 QEMU / 真机验证。</p>
+            </div>
+          </div>
+          <div class="group-empty" id="systems-empty" hidden>
+            这个筛选下还没有现成的 OS 种子。可以先用下面的源码积木，或回顶部用一句话描述你的想法。
+          </div>
+          <div id="system-list" class="package-grid system-grid"></div>
+        </section>
+
+        <section class="group-section" id="components-section">
+          <div class="section-heading group-heading">
+            <div>
+              <p class="eyebrow">SOURCE BUILDING BLOCKS</p>
+              <h2>源码积木 <span class="count-pill" id="components-count">0</span></h2>
+              <p class="section-sub">启动、内核、MMU、驱动、运行时和服务组件，每块都可以进入自己的 OS。</p>
+            </div>
+          </div>
+          <div class="group-empty" id="components-empty" hidden>
+            这个筛选下暂时没有匹配的源码积木。
+          </div>
+          <div id="component-list" class="package-grid component-grid"></div>
+        </section>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">⌕</div>
+          <h2 id="empty-title">没有找到匹配的包</h2>
+          <p id="empty-text">尝试调整搜索词或筛选条件。</p>
+        </div>
+      </section>
     </section>
   </main>
 
@@ -98,7 +236,7 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <span>OS-Anything Hub · source packages for reproducible builds</span>
+      <span>OS-Anything Hub · 一人一 OS · reproducible source packages</span>
       <a href="https://github.com/evilbinary/osa-hub" target="_blank" rel="noreferrer" data-hub-repo data-repo-label>github.com/evilbinary/osa-hub</a>
     </div>
   </footer>

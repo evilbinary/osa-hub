@@ -7,7 +7,9 @@
     packages: [],
     q: "",
     kind: "all",
+    platform: "all",
     target: "all",
+    theme: "all",
     sort: "name",
     open: null,
     loadError: "",
@@ -16,7 +18,151 @@
     imagePkg: null,
   };
 
+  /* Curated OS themes shown on the landing page.  They are intentionally
+   * derived from existing package metadata for this static prototype; later
+   * `osa hub index` can emit explicit theme tags from profile metadata. */
+  const THEMES = [
+    {
+      id: "minimal",
+      name: "极简终端 OS",
+      icon: ">_",
+      accent: "cyan",
+      tagline: "只保留内核、串口、内存和最小验证闭环，开机就进入自己的世界。",
+      prompt: "一个只有串口和最小内核的极简终端 OS",
+      keywords: ["极简", "终端", "串口", "baremetal", "最小", "minimal"],
+      match(pkg) {
+        const text = searchText(pkg);
+        if (pkg.kind === "System") {
+          return (
+            /basic-os-qemu|learning-os-qemu|versatilepb-qemu|raspi2-qemu|raspi3-qemu|stm32f407/.test(normalize(pkg.name)) ||
+            text.includes("最小 baremetal") ||
+            text.includes("最小内核")
+          );
+        }
+        return (
+          ["boot", "kernel", "runtime", "driver"].includes(normalize(pkg.role)) &&
+          /boot-arm|kernel|mmu|cpu|pmm|irq|serial|uart|pl011|exception|runtime-c|cap|plat/.test(text)
+        );
+      },
+    },
+    {
+      id: "microkernel",
+      name: "微内核工坊",
+      icon: "◇",
+      accent: "violet",
+      tagline: "把文件系统、block 服务、驱动和 IPC 拆成独立用户态进程。",
+      prompt: "一个基于微内核、带文件系统和独立 block 服务的 OS",
+      keywords: ["微内核", "microkernel", "服务", "block", "vfs", "ipc"],
+      match(pkg) {
+        const text = searchText(pkg);
+        if (pkg.kind === "System") {
+          return text.includes("微内核") || text.includes("microkernel") || /raspi5-microkernel|^rpi5/.test(normalize(pkg.name));
+        }
+        return /microkernel|ipc|vfs|oafs|fat32|ext2|service-core|services\/block|system-block|system-vfs|system-console|system-service|system-clock|system-init|task-factory|syscall-mk|aspace-arm64|loader-elf|cap$|notify|libuser|service$|shell$|hello-service/.test(text);
+      },
+    },
+    {
+      id: "learning",
+      name: "教学内核实验室",
+      icon: "λ",
+      accent: "amber",
+      tagline: "从 seed 到可验证实现，把调度、分页、文件系统逐个跑通。",
+      prompt: "一个用来学习调度、分页和文件系统的教学 OS",
+      keywords: ["教学", "学习", "实验", "调度", "分页", "学习内核"],
+      match(pkg) {
+        const name = normalize(pkg.name);
+        const text = searchText(pkg);
+        if (pkg.kind === "System") {
+          return name.startsWith("learning-os");
+        }
+        return /^(sched|paging|sched-rust|paging-rust|unikernel|runtime-c|runtime-core|context-|kernel$|hello-service)/.test(name) || text.includes("seed") || text.includes("教学");
+      },
+    },
+    {
+      id: "arm",
+      name: "ARM / Raspberry Pi 探索",
+      icon: "⌘",
+      accent: "blue",
+      tagline: "ARMv5TE、ARMv7-A、ARMv8-A 到 BCM2837 / RK3568 的裸机实验场。",
+      prompt: "一个运行在 Raspberry Pi 3 上的 ARMv8-A 裸机 OS",
+      keywords: ["arm", "树莓", "raspberry", "raspi", "versatile", "armv5", "armv7", "armv8", "bcm", "rk3568", "cortex"],
+      match(pkg) {
+        const text = searchText(pkg);
+        return /armv5|armv7a|armv8a|raspi|versatile|rpi5|rk3568|bcm283|arm926|cortex-a|arm64|aarch64|stm32/.test(text);
+      },
+    },
+    {
+      id: "device",
+      name: "个人设备终端",
+      icon: "◈",
+      accent: "green",
+      tagline: "面向个人设备、语音助手、显示、声音和交互的完整系统。",
+      prompt: "一个给个人设备用的语音助手 OS，带屏幕、声音和网络",
+      keywords: ["个人设备", "终端", "语音", "屏幕", "显示", "小爱", "xiaoai", "音频", "声音"],
+      match(pkg) {
+        const text = searchText(pkg);
+        if (pkg.kind === "System") {
+          return /xiaoai-lx04|raspi5-qemu|rpi5/.test(normalize(pkg.name));
+        }
+        return /xiaoai|display|gpu|lcd|audio|sound|input|keyboard|mouse|usb|net$|pci|rtc|fan|shell|console|vfs|fs-demo|fs-api-demo/.test(text);
+      },
+    },
+    {
+      id: "ideas",
+      name: "灵感种子",
+      icon: "✦",
+      accent: "pink",
+      tagline: "复古掌机、音乐盒子、家庭网关、传感器节点——从一个主题开始。",
+      prompt: "一个只做复古游戏、开机即玩的掌机 OS",
+      keywords: ["掌机", "游戏", "音乐", "盒子", "家庭网关", "网关", "传感器", "机器人", "复古"],
+      match(pkg) {
+        if (pkg.kind === "System") {
+          return false;
+        }
+        const text = searchText(pkg);
+        return /driver|display|audio|sound|net|tcpip|tls|usb|gpio|platform|board|spi|i2c|uart|sdcard|mmc|block|vfs|fat32|ext2|oafs|shell|console|input|keyboard|mouse/.test(text);
+      },
+    },
+  ];
+
   const $ = (id) => document.getElementById(id);
+  const COLOR_THEME_KEY = "osa-hub-theme";
+
+  function currentColorTheme() {
+    return document.documentElement.getAttribute("data-theme") === "dark"
+      ? "dark"
+      : "light";
+  }
+
+  function updateThemeToggle() {
+    const button = $("theme-toggle");
+    if (!button) return;
+    const theme = currentColorTheme();
+    const label = $("theme-toggle-label");
+    const icon = $("theme-toggle-icon");
+    if (label) label.textContent = theme === "dark" ? "深色" : "浅色";
+    if (icon) icon.textContent = theme === "dark" ? "☾" : "☀";
+    const title = theme === "dark" ? "切换到浅色主题" : "切换到深色主题";
+    button.setAttribute("aria-label", title);
+    button.title = title;
+  }
+
+  function applyColorTheme(theme, persist) {
+    const next = theme === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", next);
+    if (persist) {
+      try {
+        localStorage.setItem(COLOR_THEME_KEY, next);
+      } catch (_) {
+        // storage may be unavailable in private contexts
+      }
+    }
+    updateThemeToggle();
+  }
+
+  function toggleColorTheme() {
+    applyColorTheme(currentColorTheme() === "dark" ? "light" : "dark", true);
+  }
 
   function el(tag, className, text) {
     const node = document.createElement(tag);
@@ -122,14 +268,25 @@
 
   function filteredPackages() {
     const tokens = normalize(state.q).split(/\s+/).filter(Boolean);
+    const theme = THEMES.find((item) => item.id === state.theme) || null;
     const items = state.packages.filter((pkg) => {
       if (state.kind !== "all" && normalize(pkg.kind) !== state.kind) {
+        return false;
+      }
+      if (
+        state.platform !== "all" &&
+        normalize(pkg.kind) === "system" &&
+        normalize(pkg.platform) !== state.platform
+      ) {
         return false;
       }
       if (
         state.target !== "all" &&
         !packageTargets(pkg).some((item) => normalize(item) === state.target)
       ) {
+        return false;
+      }
+      if (theme && !theme.match(pkg)) {
         return false;
       }
       if (!tokens.length) return true;
@@ -170,11 +327,13 @@
     if (state.loadError) return;
     const systems = state.packages.filter((pkg) => pkg.kind === "System").length;
     const components = state.packages.length - systems;
+    const verified = state.packages.filter((pkg) => pkg.result && pkg.result.status === "passed").length;
     const bytes = state.packages.reduce((sum, pkg) => sum + (Number(pkg.size) || 0), 0);
     const stats = [
       { label: "全部包", value: String(state.packages.length), kind: "all" },
-      { label: "System", value: String(systems), kind: "system" },
-      { label: "Component", value: String(components), kind: "component" },
+      { label: "OS 种子", value: String(systems), kind: "system" },
+      { label: "源码积木", value: String(components), kind: "component" },
+      { label: "已验证", value: String(verified), kind: null },
       { label: "归档体积", value: formatBytes(bytes), kind: null },
     ];
     stats.forEach(({ label, value, kind }) => {
@@ -197,6 +356,10 @@
   function applyPlaceholder(media, img, pkg) {
     img.src = assetUrl(PLACEHOLDER_PREVIEW);
     media.classList.add("is-placeholder");
+    const isSystem = normalize(pkg.kind) === "system";
+    media.dataset.kind = isSystem
+      ? "OS SEED"
+      : String(pkg.role || "component").toUpperCase();
     if (!media.querySelector(".preview-title")) {
       media.appendChild(
         el("span", "preview-title", pkg.name || pkg.id || "package")
@@ -223,7 +386,7 @@
     const media = el("div", className);
     const img = document.createElement("img");
     img.alt = `${pkg.name || pkg.id || "package"} preview`;
-    img.loading = "lazy";
+    img.loading = "eager";
     img.decoding = "async";
     media.appendChild(img);
     if (pkg.preview) {
@@ -261,7 +424,8 @@
   }
 
   function renderCard(pkg) {
-    const card = el("article", "package-card");
+    const isSystem = normalize(pkg.kind) === "system";
+    const card = el("article", `package-card ${isSystem ? "is-system" : "is-component"}`);
     card.tabIndex = 0;
     card.setAttribute("role", "button");
     card.setAttribute("aria-label", `查看 ${pkg.name}@${pkg.version} 详情`);
@@ -353,37 +517,216 @@
     return card;
   }
 
-  function showEmpty(title, text) {
-    $("package-list").replaceChildren();
-    $("empty-title").textContent = title;
-    $("empty-text").textContent = text;
-    $("empty-state").hidden = false;
+  function renderThemes() {
+    const box = $("theme-grid");
+    if (!box) return;
+    box.replaceChildren();
+    THEMES.forEach((theme) => {
+      const systemCount = state.packages.filter(
+        (pkg) => pkg.kind === "System" && theme.match(pkg)
+      ).length;
+      const componentCount = state.packages.filter(
+        (pkg) => pkg.kind === "Component" && theme.match(pkg)
+      ).length;
+      const card = el(
+        "button",
+        `theme-card theme-${theme.accent}${state.theme === theme.id ? " is-active" : ""}`
+      );
+      card.type = "button";
+      card.dataset.theme = theme.id;
+      card.setAttribute("aria-pressed", state.theme === theme.id ? "true" : "false");
+      card.title = `点击查看「${theme.name}」相关系统与源码积木`;
+      const top = el("div", "theme-top");
+      top.appendChild(el("span", "theme-icon", theme.icon));
+      top.appendChild(el("h3", "theme-title", theme.name));
+      card.appendChild(top);
+      card.appendChild(el("p", "theme-tagline", theme.tagline));
+      const meta = el("div", "theme-meta");
+      meta.appendChild(el("span", "theme-pill", `${systemCount} OS 种子`));
+      meta.appendChild(el("span", "theme-pill", `${componentCount} 块积木`));
+      card.appendChild(meta);
+      card.addEventListener("click", () => {
+        selectTheme(state.theme === theme.id ? "all" : theme.id, true);
+      });
+      box.appendChild(card);
+    });
+    const count = $("theme-count");
+    if (count) {
+      count.textContent = `${THEMES.length} 个主题 · 点一下筛选相关积木`;
+    }
+  }
+
+  function syncFilterControls() {
+    const map = {
+      "kind-filter": state.kind,
+      "platform-filter": state.platform,
+      "target-filter": state.target,
+      "sort-select": state.sort,
+    };
+    Object.entries(map).forEach(([id, value]) => {
+      const select = $(id);
+      if (!select) return;
+      if ([...select.options].some((option) => option.value === value)) {
+        select.value = value;
+      }
+    });
+  }
+
+  function renderActiveFilters() {
+    const box = $("active-filters");
+    if (!box) return;
+    box.replaceChildren();
+    const theme = THEMES.find((item) => item.id === state.theme);
+    const chips = [];
+    if (theme) chips.push({ key: "theme", label: `主题: ${theme.name}` });
+    if (state.q.trim()) chips.push({ key: "q", label: `搜索: ${state.q.trim()}` });
+    if (state.kind !== "all") {
+      chips.push({
+        key: "kind",
+        label: state.kind === "system" ? "类型: OS 种子" : "类型: 源码积木",
+      });
+    }
+    if (state.platform !== "all") {
+      chips.push({ key: "platform", label: `平台: ${state.platform}` });
+    }
+    if (state.target !== "all") {
+      chips.push({ key: "target", label: `目标: ${state.target}` });
+    }
+    chips.forEach((item) => {
+      const chip = el("span", "filter-chip", item.label);
+      const remove = el("button", "", "×");
+      remove.type = "button";
+      remove.setAttribute("aria-label", `移除筛选 ${item.label}`);
+      remove.addEventListener("click", () => {
+        if (item.key === "theme") state.theme = "all";
+        else if (item.key === "q") {
+          state.q = "";
+          $("search").value = "";
+        } else if (item.key === "kind") state.kind = "all";
+        else if (item.key === "platform") state.platform = "all";
+        else if (item.key === "target") state.target = "all";
+        syncFilterControls();
+        renderThemes();
+        renderList();
+        writeURL(false);
+      });
+      chip.appendChild(remove);
+      box.appendChild(chip);
+    });
+  }
+
+  function clearAllFilters() {
+    state.q = "";
+    state.kind = "all";
+    state.platform = "all";
+    state.target = "all";
+    state.theme = "all";
+    state.sort = "name";
+    $("search").value = "";
+    syncFilterControls();
+    renderThemes();
+    renderList();
+    writeURL(false);
+  }
+
+  function selectTheme(themeId, scroll) {
+    state.theme = themeId;
+    state.q = "";
+    state.kind = "all";
+    state.platform = "all";
+    state.target = "all";
+    $("search").value = "";
+    syncFilterControls();
+    renderThemes();
+    renderList();
+    writeURL(false);
+    if (scroll) {
+      const catalog = $("catalog");
+      if (catalog) catalog.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   }
 
   function renderList() {
+    const systemList = $("system-list");
+    const componentList = $("component-list");
+    const empty = $("empty-state");
+    const systemsSection = $("systems-section");
+    const componentsSection = $("components-section");
+    const systemsEmpty = $("systems-empty");
+    const componentsEmpty = $("components-empty");
+    if (!systemList || !componentList) return;
+    renderActiveFilters();
     if (state.loadError) {
       $("results-summary").textContent = "";
-      showEmpty("无法加载目录 index.json", state.loadError);
+      systemList.replaceChildren();
+      componentList.replaceChildren();
+      systemsSection.hidden = true;
+      componentsSection.hidden = true;
+      empty.hidden = false;
+      $("empty-title").textContent = "无法加载目录 index.json";
+      $("empty-text").textContent = state.loadError;
       return;
     }
     if (!state.packages.length) {
       $("results-summary").textContent = "当前 Hub 还没有发布包。";
-      showEmpty(
-        "Hub 中还没有包",
-        "在 OS-Anything 仓库中运行 `osa package --all` 和 `osa hub index` 后推送即可。"
-      );
+      systemList.replaceChildren();
+      componentList.replaceChildren();
+      systemsSection.hidden = true;
+      componentsSection.hidden = true;
+      empty.hidden = false;
+      $("empty-title").textContent = "Hub 中还没有包";
+      $("empty-text").textContent =
+        "在 OS-Anything 仓库中运行 `osa package --all` 和 `osa hub index` 后推送即可。";
       return;
     }
     const items = filteredPackages();
-    $("results-summary").textContent = `显示 ${items.length} / ${state.packages.length} 个包`;
-    if (!items.length) {
-      showEmpty("没有找到匹配的包", "尝试减少关键词或重置筛选条件。");
-      return;
+    const systems = items.filter((pkg) => normalize(pkg.kind) === "system");
+    const components = items.filter((pkg) => normalize(pkg.kind) === "component");
+    const total = items.length;
+    $("results-summary").textContent =
+      `显示 ${total} / ${state.packages.length} 个包 · ${systems.length} 个 OS 种子 · ${components.length} 块源码积木`;
+    $("systems-count").textContent = String(systems.length);
+    $("components-count").textContent = String(components.length);
+    systemList.replaceChildren();
+    systems.forEach((pkg) => systemList.appendChild(renderCard(pkg)));
+    componentList.replaceChildren();
+    components.forEach((pkg) => componentList.appendChild(renderCard(pkg)));
+    const showSystems = state.kind !== "component";
+    const showComponents = state.kind !== "system";
+    systemsSection.hidden = !showSystems;
+    componentsSection.hidden = !showComponents;
+    if (systemsEmpty) systemsEmpty.hidden = !showSystems || systems.length > 0;
+    if (componentsEmpty) {
+      componentsEmpty.hidden = !showComponents || components.length > 0;
     }
-    $("empty-state").hidden = true;
-    const list = $("package-list");
-    list.replaceChildren();
-    items.forEach((pkg) => list.appendChild(renderCard(pkg)));
+    if (total === 0) {
+      empty.hidden = false;
+      $("empty-title").textContent = "没有找到匹配的包";
+      $("empty-text").textContent =
+        "尝试减少关键词、切换主题或点「清空筛选」。";
+    } else {
+      empty.hidden = true;
+    }
+  }
+
+  function updatePlatformOptions() {
+    const select = $("platform-filter");
+    if (!select) return;
+    const values = new Map();
+    state.packages.forEach((pkg) => {
+      if (normalize(pkg.kind) !== "system") return;
+      const platform = String(pkg.platform || "").trim();
+      if (platform) values.set(normalize(platform), platform);
+    });
+    select.replaceChildren(new Option("全部平台", "all"));
+    [...values.entries()]
+      .sort((a, b) => a[1].localeCompare(b[1]))
+      .forEach(([key, label]) => select.appendChild(new Option(label, key)));
+    if (state.platform !== "all" && !values.has(state.platform)) {
+      state.platform = "all";
+    }
+    select.value = state.platform;
+    select.disabled = values.size === 0;
   }
 
   function updateTargetOptions() {
@@ -411,6 +754,9 @@
     state.q = params.get("q") || "";
     const kind = normalize(params.get("kind"));
     state.kind = kind === "system" || kind === "component" ? kind : "all";
+    const theme = normalize(params.get("theme")) || "all";
+    state.theme = THEMES.some((item) => item.id === theme) ? theme : "all";
+    state.platform = normalize(params.get("platform")) || "all";
     state.target = normalize(params.get("target")) || "all";
     const sort = params.get("sort") || "name";
     state.sort = ["name", "kind", "size-desc", "size-asc"].includes(sort)
@@ -426,7 +772,9 @@
     const params = new URLSearchParams();
     if (state.q) params.set("q", state.q);
     if (state.kind !== "all") params.set("kind", state.kind);
+    if (state.platform !== "all") params.set("platform", state.platform);
     if (state.target !== "all") params.set("target", state.target);
+    if (state.theme !== "all") params.set("theme", state.theme);
     if (state.sort !== "name") params.set("sort", state.sort);
     if (includeDetail && state.open) params.set("pkg", state.open);
     const query = params.toString();
@@ -698,8 +1046,17 @@
       }, 80);
     });
 
+    const themeToggle = $("theme-toggle");
+    if (themeToggle) themeToggle.addEventListener("click", toggleColorTheme);
+    updateThemeToggle();
+
     $("kind-filter").addEventListener("change", (event) => {
       setKind(event.target.value);
+    });
+    $("platform-filter").addEventListener("change", (event) => {
+      state.platform = event.target.value;
+      renderList();
+      writeURL(false);
     });
     $("target-filter").addEventListener("change", (event) => {
       state.target = event.target.value;
@@ -711,6 +1068,78 @@
       renderList();
       writeURL(false);
     });
+    const clear = $("clear-filters");
+    if (clear) clear.addEventListener("click", clearAllFilters);
+
+    const promptInput = $("prompt-input");
+    const promptGo = $("prompt-go");
+    const promptNote = $("prompt-note");
+    document.querySelectorAll(".prompt-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        if (promptInput) {
+          promptInput.value = chip.dataset.prompt || chip.textContent || "";
+          promptInput.focus();
+        }
+        if (promptNote) promptNote.textContent = "";
+      });
+    });
+    async function runPrompt() {
+      const text = (promptInput && promptInput.value.trim()) || "";
+      if (!text) {
+        if (promptInput) promptInput.focus();
+        if (promptNote) {
+          promptNote.textContent = "先描述一下你想做的 OS，或者点一个示例主题。";
+        }
+        return;
+      }
+      const lower = normalize(text);
+      const theme = THEMES.find((item) =>
+        item.keywords.some((keyword) => lower.includes(keyword))
+      );
+      if (theme) {
+        selectTheme(theme.id, true);
+        if (promptNote) {
+          promptNote.textContent = `已匹配主题「${theme.name}」—— 下方查看相关 OS 种子与源码积木。`;
+        }
+      } else {
+        await copyText(text);
+        if (promptNote) {
+          promptNote.textContent =
+            "提示词已复制，可交给 OS-Anything Agent 生成你的专属 Profile。";
+        }
+      }
+    }
+    if (promptGo) promptGo.addEventListener("click", runPrompt);
+    if (promptInput) {
+      promptInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          runPrompt();
+        }
+      });
+    }
+    const copyAgent = $("prompt-copy-agent");
+    if (copyAgent) {
+      copyAgent.addEventListener("click", async () => {
+        const text = (promptInput && promptInput.value.trim()) || "";
+        if (!text) {
+          if (promptInput) promptInput.focus();
+          if (promptNote) {
+            promptNote.textContent = "先输入或选择一个示例提示词，再复制给 Agent。";
+          }
+          return;
+        }
+        await copyText(text);
+        if (promptNote) {
+          promptNote.textContent = "提示词已复制，可粘贴给 OS-Anything Agent 生成你的专属 Profile。";
+        }
+        const oldText = copyAgent.textContent;
+        copyAgent.textContent = "已复制";
+        window.setTimeout(() => {
+          copyAgent.textContent = oldText;
+        }, 1200);
+      });
+    }
 
     const dialog = $("detail-dialog");
     $("detail-close").addEventListener("click", () => {
@@ -827,7 +1256,9 @@
     }
     updateRepositoryLinks();
     renderStats();
+    updatePlatformOptions();
     updateTargetOptions();
+    renderThemes();
     renderList();
     const pkg = findOpenPackage();
     if (pkg) {
