@@ -215,6 +215,41 @@
     </section>
   </main>
 
+  <dialog id="prompt-dialog" class="prompt-dialog" aria-labelledby="prompt-dialog-title">
+    <div class="dialog-card prompt-dialog-card">
+      <button type="button" class="dialog-close" id="prompt-dialog-close" aria-label="关闭提示词">×</button>
+      <p class="eyebrow">AGENT PROMPT READY</p>
+      <h2 id="prompt-dialog-title">复制提示词，交给 Agent 长出你的 OS</h2>
+      <p class="detail-description">把下面内容复制给 OS-Anything Agent / Skill 使用；不会自动跳转或修改当前筛选。</p>
+
+      <div class="prompt-dialog-theme" id="prompt-dialog-theme" hidden></div>
+
+      <section class="prompt-dialog-section">
+        <h3>你的 OS 想法</h3>
+        <div class="prompt-dialog-value" id="prompt-dialog-input"></div>
+      </section>
+
+      <section class="prompt-dialog-section">
+        <h3>OS-Anything 项目地址</h3>
+        <div class="prompt-dialog-url-row">
+          <a id="prompt-dialog-url" href="https://github.com/evilbinary/OS-Anything" target="_blank" rel="noreferrer">https://github.com/evilbinary/OS-Anything</a>
+          <button type="button" class="button button-ghost" id="prompt-dialog-copy-url">复制地址</button>
+        </div>
+      </section>
+
+      <section class="prompt-dialog-section">
+        <h3>Agent / Skill 提示词</h3>
+        <pre class="code-block prompt-dialog-prompt" id="prompt-dialog-prompt"></pre>
+      </section>
+
+      <div class="detail-actions prompt-dialog-actions">
+        <button type="button" class="button button-primary button-lg" id="prompt-dialog-copy">复制提示词</button>
+        <a class="button button-lg" href="https://github.com/evilbinary/OS-Anything" target="_blank" rel="noreferrer">打开 OS-Anything ↗</a>
+        <button type="button" class="button button-lg" id="prompt-dialog-close-2">关闭</button>
+      </div>
+    </div>
+  </dialog>
+
   <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-title">
     <div class="dialog-card">
       <button type="button" class="dialog-close" id="detail-close" aria-label="关闭详情">×</button>

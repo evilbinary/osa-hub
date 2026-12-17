@@ -127,6 +127,8 @@
 
   const $ = (id) => document.getElementById(id);
   const COLOR_THEME_KEY = "osa-hub-theme";
+  const OS_ANYTHING_URL = "https://github.com/evilbinary/OS-Anything";
+  let promptDialogText = "";
 
   function currentColorTheme() {
     return document.documentElement.getAttribute("data-theme") === "dark"
@@ -1081,6 +1083,58 @@
         if (promptNote) promptNote.textContent = "";
       });
     });
+    function buildAgentPrompt(text, theme) {
+      const lines = [
+        "请使用 OS-Anything 仓库，根据下面的想法帮我生成一个可构建、可验证的个人 OS：",
+        "",
+        `OS-Anything 项目地址：${OS_ANYTHING_URL}`,
+        "",
+        "我的 OS 想法：",
+        text,
+      ];
+      if (theme) {
+        lines.push("", `参考主题：${theme.name} — ${theme.tagline}`);
+      }
+      lines.push(
+        "",
+        "请按仓库中的 SKILL.md、docs/system/DEVELOP.md 和现有 profile/components 约定执行：",
+        "1. 选择合适的 family、platform、profile 和最小必要组件；",
+        "2. 遵循架构与组件命名约定（arm/arm64 为通用大类，armv5/armv7a/armv8a 等为具体架构实现）；",
+        "3. 生成或更新 profiles/.../system.yml，明确 provides/requires、平台、目标和验证输出；",
+        "4. 运行 osa build / osa run 验证，优先在 QEMU 中跑通；",
+        "5. 汇报创建/修改的文件、验证结果和后续可扩展方向。"
+      );
+      return lines.join("\n");
+    }
+
+    function openPromptDialog(text, theme) {
+      const dialog = $("prompt-dialog");
+      if (!dialog) return;
+      const inputBox = $("prompt-dialog-input");
+      const urlBox = $("prompt-dialog-url");
+      const themeBox = $("prompt-dialog-theme");
+      const promptBox = $("prompt-dialog-prompt");
+      const copyButton = $("prompt-dialog-copy");
+      if (inputBox) inputBox.textContent = text;
+      if (urlBox) {
+        urlBox.textContent = OS_ANYTHING_URL;
+        urlBox.href = OS_ANYTHING_URL;
+      }
+      if (themeBox) {
+        if (theme) {
+          themeBox.hidden = false;
+          themeBox.textContent = `匹配主题：${theme.name}`;
+        } else {
+          themeBox.hidden = true;
+          themeBox.textContent = "";
+        }
+      }
+      promptDialogText = buildAgentPrompt(text, theme);
+      if (promptBox) promptBox.textContent = promptDialogText;
+      if (copyButton) copyButton.textContent = "复制提示词";
+      if (!dialog.open) dialog.showModal();
+    }
+
     async function runPrompt() {
       const text = (promptInput && promptInput.value.trim()) || "";
       if (!text) {
@@ -1094,19 +1148,49 @@
       const theme = THEMES.find((item) =>
         item.keywords.some((keyword) => lower.includes(keyword))
       );
-      if (theme) {
-        selectTheme(theme.id, true);
-        if (promptNote) {
-          promptNote.textContent = `已匹配主题「${theme.name}」—— 下方查看相关 OS 种子与源码积木。`;
-        }
-      } else {
-        await copyText(text);
-        if (promptNote) {
-          promptNote.textContent =
-            "提示词已复制，可交给 OS-Anything Agent 生成你的专属 Profile。";
-        }
+      if (promptNote) promptNote.textContent = "提示词已准备好，在弹窗中复制后交给 Agent 使用。";
+      openPromptDialog(text, theme);
+    }
+
+    const promptDialog = $("prompt-dialog");
+    if (promptDialog) {
+      const closePromptDialog = () => {
+        if (promptDialog.open) promptDialog.close();
+      };
+      const closeBtn = $("prompt-dialog-close");
+      if (closeBtn) closeBtn.addEventListener("click", closePromptDialog);
+      const closeBtn2 = $("prompt-dialog-close-2");
+      if (closeBtn2) closeBtn2.addEventListener("click", closePromptDialog);
+      promptDialog.addEventListener("click", (event) => {
+        if (event.target === promptDialog) closePromptDialog();
+      });
+      promptDialog.addEventListener("close", () => {
+        const copyButton = $("prompt-dialog-copy");
+        if (copyButton) copyButton.textContent = "复制提示词";
+      });
+      const copyBtn = $("prompt-dialog-copy");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", async () => {
+          if (!promptDialogText) return;
+          await copyText(promptDialogText);
+          copyBtn.textContent = "已复制";
+          window.setTimeout(() => {
+            if (promptDialog.open) copyBtn.textContent = "复制提示词";
+          }, 1400);
+        });
+      }
+      const copyUrlBtn = $("prompt-dialog-copy-url");
+      if (copyUrlBtn) {
+        copyUrlBtn.addEventListener("click", async () => {
+          await copyText(OS_ANYTHING_URL);
+          copyUrlBtn.textContent = "已复制";
+          window.setTimeout(() => {
+            copyUrlBtn.textContent = "复制地址";
+          }, 1200);
+        });
       }
     }
+
     if (promptGo) promptGo.addEventListener("click", runPrompt);
     if (promptInput) {
       promptInput.addEventListener("keydown", (event) => {
