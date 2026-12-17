@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "kind": "System",
+  "name": "learning-os",
+  "version": "0.1.0",
+  "ok": true,
+  "status": "passed",
+  "summary": "verify-system: 2/2 components, 8/8 suites",
+  "generated_at": "2026-12-17T03:42:08+00:00",
+  "checks": [
+    {
+      "id": "compose",
+      "ok": true,
+      "message": "composed learning-os@0.1.0 for host with sim/native; plan written to E:\\workspace\\OS-Anything\\out\\learning-os\\0.1.0\\host\\plan.yml; built 2 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\learning-os\\0.1.0\\host\\sim"
+    },
+    {
+      "id": "verify",
+      "ok": true,
+      "message": "verify-system: 2/2 components, 8/8 suites"
+    }
+  ],
+  "preview_generated": true
+}

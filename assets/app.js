@@ -29,7 +29,9 @@
   }
 
   function assetUrl(name) {
-    return "./" + String(name || "").split("/").map(encodeURIComponent).join("/");
+    const text = String(name || "");
+    if (/^https?:\/\//i.test(text)) return text;
+    return "./" + text.split("/").map(encodeURIComponent).join("/");
   }
 
   function formatBytes(bytes) {
@@ -201,6 +203,18 @@
     }
   }
 
+  function openImagePreview(pkg) {
+    if (!pkg.preview) return;
+    const dialog = $("image-dialog");
+    const img = $("image-dialog-img");
+    img.src = assetUrl(pkg.preview);
+    img.alt = `${pkg.name || pkg.id || "package"} preview`;
+    $("image-dialog-caption").textContent = `${pkg.name || pkg.id || "package"}${
+      pkg.version ? "@" + pkg.version : ""
+    }`;
+    if (!dialog.open) dialog.showModal();
+  }
+
   function previewMedia(pkg, className) {
     const media = el("div", className);
     const img = document.createElement("img");
@@ -215,7 +229,27 @@
         if (fallbackApplied) return;
         fallbackApplied = true;
         applyPlaceholder(media, img, pkg);
+        media.classList.remove("is-zoomable");
       });
+      media.classList.add("is-zoomable");
+      media.tabIndex = 0;
+      media.setAttribute("role", "button");
+      media.setAttribute("aria-label", `${pkg.name || pkg.id || "package"} 预览图，点击放大`);
+      media.title = "点击放大预览";
+      media.addEventListener("click", (event) => {
+        event.stopPropagation();
+        openImagePreview(pkg);
+      });
+      media.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          event.stopPropagation();
+          openImagePreview(pkg);
+        }
+      });
+      const zoom = el("span", "preview-zoom", "⤢");
+      zoom.setAttribute("aria-hidden", "true");
+      media.appendChild(zoom);
     } else {
       applyPlaceholder(media, img, pkg);
     }
@@ -684,6 +718,14 @@
     dialog.addEventListener("close", () => {
       state.open = null;
       writeURL(false);
+    });
+
+    const imageDialog = $("image-dialog");
+    $("image-dialog-close").addEventListener("click", () => {
+      if (imageDialog.open) imageDialog.close();
+    });
+    imageDialog.addEventListener("click", (event) => {
+      if (event.target === imageDialog) imageDialog.close();
     });
   }
 

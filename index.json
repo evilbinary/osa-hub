@@ -2227,11 +2227,29 @@
       "description": "只读论文、做笔记、每天复习。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 59841,
-      "sha256": "946742546a3c7cc602f127be089a9212a82af8f8e692e6134bb2065b004aa6ff",
+      "size": 125266,
+      "sha256": "b49b422c8d88800926bfdc4d55df76af2c2c0e8e682d7dda60daa26da82708a4",
       "checksum_ok": true,
-      "preview": null,
-      "result": null,
+      "preview": "previews/learning-os-0.1.0-src-b49b422c.png",
+      "result": {
+        "ok": true,
+        "status": "passed",
+        "summary": "verify-system: 2/2 components, 8/8 suites",
+        "generated_at": "2026-12-17T03:42:08+00:00",
+        "checks": [
+          {
+            "id": "compose",
+            "ok": true,
+            "message": "composed learning-os@0.1.0 for host with sim/native; plan written to E:\\workspace\\OS-Anything\\out\\learning-os\\0.1.0\\host\\plan.yml; built 2 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\learning-os\\0.1.0\\host\\sim"
+          },
+          {
+            "id": "verify",
+            "ok": true,
+            "message": "verify-system: 2/2 components, 8/8 suites"
+          }
+        ],
+        "log": "learning-os-0.1.0-src.tar.gz.result.log"
+      },
       "ok": true,
       "system": "learning-os",
       "target": "host",
@@ -2279,11 +2297,29 @@
       "description": "同一个学习 OS，用 Rust 实现调度组件。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 56522,
-      "sha256": "6e4ce91cb99112ac847a9d73ef944836549e892d5c53f799268c38f6e9137582",
+      "size": 122882,
+      "sha256": "9e08c5bf4c97cfe0edc07902d448a55f9f6b3848a5dda9e1a7500f253fe081e7",
       "checksum_ok": true,
-      "preview": null,
-      "result": null,
+      "preview": "previews/learning-os-rust-0.1.0-src-9e08c5bf.png",
+      "result": {
+        "ok": true,
+        "status": "passed",
+        "summary": "verify-system: 2/2 components, 8/8 suites",
+        "generated_at": "2026-12-17T03:42:40+00:00",
+        "checks": [
+          {
+            "id": "compose",
+            "ok": true,
+            "message": "composed learning-os-rust@0.1.0 for host with sim/rust; plan written to E:\\workspace\\OS-Anything\\out\\learning-os-rust\\0.1.0\\host\\plan.yml; built 2 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\learning-os-rust\\0.1.0\\host\\sim"
+          },
+          {
+            "id": "verify",
+            "ok": true,
+            "message": "verify-system: 2/2 components, 8/8 suites"
+          }
+        ],
+        "log": "learning-os-rust-0.1.0-src.tar.gz.result.log"
+      },
       "ok": true,
       "system": "learning-os-rust",
       "target": "host",

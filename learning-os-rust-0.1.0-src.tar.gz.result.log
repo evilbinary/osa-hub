@@ -1,0 +1,820 @@
+[osa] 正在生成 OS：learning-os-rust (host) ...
+[osa] 解析 profile、构建组件 ...
+[osa] 构建完成：2 个组件
+[osa] 产物：E:\workspace\OS-Anything\out\learning-os-rust\0.1.0\host\sim
+[osa] 启动 sim 验证 ...
+[osa] verify-system: 2/2 components, 8/8 suites
+verify-system: 2/2 components, 8/8 suites
+components: {
+  "sched": {
+    "component": "core/sched-rust",
+    "ok": true,
+    "suites": [
+      {
+        "id": "correctness",
+        "ok": true,
+        "metrics": {
+          "ok": true,
+          "workload": "two-tasks",
+          "seed": 4,
+          "tasks": 2,
+          "completed": 2,
+          "makespan": 25,
+          "throughput": 80.0,
+          "avg_latency_ms": 17.0,
+          "p99_latency_ms": 25.0,
+          "max_wait_ms": 5.0,
+          "max_wait_short_ms": 4.0,
+          "fairness": 0.9918
+        },
+        "evidence": [
+          "verify/logs/core/sched-rust-correctness-seed1.log",
+          "verify/logs/core/sched-rust-correctness-seed2.log",
+          "verify/logs/core/sched-rust-correctness-seed3.log",
+          "verify/logs/core/sched-rust-correctness-seed4.log"
+        ],
+        "concepts": [
+          "scheduling"
+        ],
+        "runs": [
+          {
+            "seed": 1,
+            "ok": true,
+            "checks": [
+              {
+                "metric": "completed",
+                "actual": 2,
+                "expect": "== 2",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "seed": 2,
+            "ok": true,
+            "checks": [
+              {
+                "metric": "completed",
+                "actual": 2,
+                "expect": "== 2",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "seed": 3,
+            "ok": true,
+            "checks": [
+              {
+                "metric": "completed",
+                "actual": 2,
+                "expect": "== 2",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "seed": 4,
+            "ok": true,
+            "checks": [
+              {
+                "metric": "completed",
+                "actual": 2,
+                "expect": "== 2",
+                "ok": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "latency",
+        "ok": true,
+        "metrics": {
+          "ok": true,
+          "workload": "two-tasks",
+          "seed": 4,
+          "tasks": 2,
+          "completed": 2,
+          "makespan": 25,
+          "throughput": 80.0,
+          "avg_latency_ms": 17.0,
+          "p99_latency_ms": 25.0,
+          "max_wait_ms": 5.0,
+          "max_wait_short_ms": 4.0,
+          "fairness": 0.9918
+        },
+        "evidence": [
+          "verify/logs/core/sched-rust-latency-seed1.log",
+          "verify/logs/core/sched-rust-latency-seed2.log",
+          "verify/logs/core/sched-rust-latency-seed3.log",
+          "verify/logs/core/sched-rust-latency-seed4.log"
+        ],
+        "concepts": [
+          "latency"
+        ],
+        "runs": [
+          {
+            "seed": 1,
+            "ok": true,
+            "checks": [
+              {
+                "metric": "completed",
+                "actual": 2,
+                "expect": "== 2",
+                "ok": true
+              },
+              {
+                "metric": "max_wait_ms",
+                "actual": 5.0,
+                "expect": "<= 10",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "seed": 2,
+            "ok": true,
+            "checks": [
+              {
+                "metric": "completed",
+                "actual": 2,
+                "expect": "== 2",
+                "ok": true
+              },
+              {
+                "metric": "max_wait_ms",
+                "actual": 5.0,
+                "expect": "<= 10",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "seed": 3,
+            "ok": true,
+            "checks": [
+              {
+                "metric": "completed",
+                "actual": 2,
+                "expect": "== 2",
+                "ok": true
+              },
+              {
+                "metric": "max_wait_ms",
+                "actual": 5.0,
+                "expect": "<= 10",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "seed": 4,
+            "ok": true,
+            "checks": [
+              {
+                "metric": "completed",
+                "actual": 2,
+                "expect": "== 2",
+                "ok": true
+              },
+              {
+                "metric": "max_wait_ms",
+                "actual": 5.0,
+                "expect": "<= 10",
+                "ok": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fairness",
+        "ok": true,
+        "metrics": {
+          "ok": true,
+          "workload": "bursty",
+          "seed": 4,
+          "tasks": 8,
+          "completed": 8,
+          "makespan": 37,
+          "throughput": 216.216,
+          "avg_latency_ms": 7.0,
+          "p99_latency_ms": 37.0,
+          "max_wait_ms": 7.0,
+          "max_wait_short_ms": 3.0,
+          "fairness": 0.7409
+        },
+        "evidence": [
+          "verify/logs/core/sched-rust-fairness-seed1.log",
+          "verify/logs/core/sched-rust-fairness-seed2.log",
+          "verify/logs/core/sched-rust-fairness-seed3.log",
+          "verify/logs/core/sched-rust-fairness-seed4.log"
+        ],
+        "concepts": [
+          "fairness",
+          "latency"
+        ],
+        "runs": [
+          {
+            "seed": 1,
+            "ok": true,
+            "checks": [
+              {
+                "metric": "completed",
+                "actual": 8,
+                "expect": "== 8",
+                "ok": true
+              },
+              {
+                "metric": "max_wait_ms",
+                "actual": 7.0,
+                "expect": "<= 12",
+                "ok": true
+              },
+              {
+                "metric": "p99_latency_ms",
+                "actual": 37.0,
+                "expect": "<= 40",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "seed": 2,
+            "ok": true,
+            "checks": [
+              {
+                "metric": "completed",
+                "actual": 8,
+                "expect": "== 8",
+                "ok": true
+              },
+              {
+                "metric": "max_wait_ms",
+                "actual": 7.0,
+                "expect": "<= 12",
+                "ok": true
+              },
+              {
+                "metric": "p99_latency_ms",
+                "actual": 37.0,
+                "expect": "<= 40",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "seed": 3,
+            "ok": true,
+            "checks": [
+              {
+                "metric": "completed",
+                "actual": 8,
+                "expect": "== 8",
+                "ok": true
+              },
+              {
+                "metric": "max_wait_ms",
+                "actual": 7.0,
+                "expect": "<= 12",
+                "ok": true
+              },
+              {
+                "metric": "p99_latency_ms",
+                "actual": 37.0,
+                "expect": "<= 40",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "seed": 4,
+            "ok": true,
+            "checks": [
+              {
+                "metric": "completed",
+                "actual": 8,
+                "expect": "== 8",
+                "ok": true
+              },
+              {
+                "metric": "max_wait_ms",
+                "actual": 7.0,
+                "expect": "<= 12",
+                "ok": true
+              },
+              {
+                "metric": "p99_latency_ms",
+                "actual": 37.0,
+                "expect": "<= 40",
+                "ok": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mixed",
+        "ok": true,
+        "metrics": {
+          "ok": true,
+          "workload": "mixed",
+          "seed": 4,
+          "tasks": 8,
+          "completed": 8,
+          "makespan": 27,
+          "throughput": 296.296,
+          "avg_latency_ms": 5.125,
+          "p99_latency_ms": 27.0,
+          "max_wait_ms": 7.0,
+          "max_wait_short_ms": 1.0,
+          "fairness": 0.6576
+        },
+        "evidence": [
+          "verify/logs/core/sched-rust-mixed-seed1.log",
+          "verify/logs/core/sched-rust-mixed-seed2.log",
+          "verify/logs/core/sched-rust-mixed-seed3.log",
+          "verify/logs/core/sched-rust-mixed-seed4.log"
+        ],
+        "concepts": [
+          "fairness",
+          "throughput"
+        ],
+        "runs": [
+          {
+            "seed": 1,
+            "ok": true,
+            "checks": [
+              {
+                "metric": "completed",
+                "actual": 8,
+                "expect": "== 8",
+                "ok": true
+              },
+              {
+                "metric": "max_wait_short_ms",
+                "actual": 1.0,
+                "expect": "<= 10",
+                "ok": true
+              },
+              {
+                "metric": "throughput",
+                "actual": 296.296,
+                "expect": ">= 120",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "seed": 2,
+            "ok": true,
+            "checks": [
+              {
+                "metric": "completed",
+                "actual": 8,
+                "expect": "== 8",
+                "ok": true
+              },
+              {
+                "metric": "max_wait_short_ms",
+                "actual": 1.0,
+                "expect": "<= 10",
+                "ok": true
+              },
+              {
+                "metric": "throughput",
+                "actual": 296.296,
+                "expect": ">= 120",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "seed": 3,
+            "ok": true,
+            "checks": [
+              {
+                "metric": "completed",
+                "actual": 8,
+                "expect": "== 8",
+                "ok": true
+              },
+              {
+                "metric": "max_wait_short_ms",
+                "actual": 1.0,
+                "expect": "<= 10",
+                "ok": true
+              },
+              {
+                "metric": "throughput",
+                "actual": 296.296,
+                "expect": ">= 120",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "seed": 4,
+            "ok": true,
+            "checks": [
+              {
+                "metric": "completed",
+                "actual": 8,
+                "expect": "== 8",
+                "ok": true
+              },
+              {
+                "metric": "max_wait_short_ms",
+                "actual": 1.0,
+                "expect": "<= 10",
+                "ok": true
+              },
+              {
+                "metric": "throughput",
+                "actual": 296.296,
+                "expect": ">= 120",
+                "ok": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "paging": {
+    "component": "core/paging-rust",
+    "ok": true,
+    "suites": [
+      {
+        "id": "correctness",
+        "ok": true,
+        "metrics": {
+          "ok": true,
+          "workload": "sequential",
+          "seed": 4,
+          "pages": 8,
+          "frames": 8,
+          "accesses": 24,
+          "hits": 16,
+          "faults": 8,
+          "fault_rate": 0.3333
+        },
+        "evidence": [
+          "verify/logs/core/paging-rust-correctness-seed1.log",
+          "verify/logs/core/paging-rust-correctness-seed2.log",
+          "verify/logs/core/paging-rust-correctness-seed3.log",
+          "verify/logs/core/paging-rust-correctness-seed4.log"
+        ],
+        "concepts": [
+          "page-replacement"
+        ],
+        "runs": [
+          {
+            "seed": 1,
+            "ok": true,
+            "checks": [
+              {
+                "metric": "completed",
+                "actual": null,
+                "expect": "== None",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "seed": 2,
+            "ok": true,
+            "checks": [
+              {
+                "metric": "completed",
+                "actual": null,
+                "expect": "== None",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "seed": 3,
+            "ok": true,
+            "checks": [
+              {
+                "metric": "completed",
+                "actual": null,
+                "expect": "== None",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "seed": 4,
+            "ok": true,
+            "checks": [
+              {
+                "metric": "completed",
+                "actual": null,
+                "expect": "== None",
+                "ok": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sequential",
+        "ok": true,
+        "metrics": {
+          "ok": true,
+          "workload": "sequential",
+          "seed": 4,
+          "pages": 8,
+          "frames": 8,
+          "accesses": 24,
+          "hits": 16,
+          "faults": 8,
+          "fault_rate": 0.3333
+        },
+        "evidence": [
+          "verify/logs/core/paging-rust-sequential-seed1.log",
+          "verify/logs/core/paging-rust-sequential-seed2.log",
+          "verify/logs/core/paging-rust-sequential-seed3.log",
+          "verify/logs/core/paging-rust-sequential-seed4.log"
+        ],
+        "concepts": [
+          "page-replacement"
+        ],
+        "runs": [
+          {
+            "seed": 1,
+            "ok": true,
+            "checks": [
+              {
+                "metric": "completed",
+                "actual": null,
+                "expect": "== None",
+                "ok": true
+              },
+              {
+                "metric": "fault_rate",
+                "actual": 0.3333,
+                "expect": "<= 0.40",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "seed": 2,
+            "ok": true,
+            "checks": [
+              {
+                "metric": "completed",
+                "actual": null,
+                "expect": "== None",
+                "ok": true
+              },
+              {
+                "metric": "fault_rate",
+                "actual": 0.3333,
+                "expect": "<= 0.40",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "seed": 3,
+            "ok": true,
+            "checks": [
+              {
+                "metric": "completed",
+                "actual": null,
+                "expect": "== None",
+                "ok": true
+              },
+              {
+                "metric": "fault_rate",
+                "actual": 0.3333,
+                "expect": "<= 0.40",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "seed": 4,
+            "ok": true,
+            "checks": [
+              {
+                "metric": "completed",
+                "actual": null,
+                "expect": "== None",
+                "ok": true
+              },
+              {
+                "metric": "fault_rate",
+                "actual": 0.3333,
+                "expect": "<= 0.40",
+                "ok": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hot-cold",
+        "ok": true,
+        "metrics": {
+          "ok": true,
+          "workload": "hot-cold",
+          "seed": 4,
+          "pages": 32,
+          "frames": 8,
+          "accesses": 70,
+          "hits": 54,
+          "faults": 16,
+          "fault_rate": 0.2286
+        },
+        "evidence": [
+          "verify/logs/core/paging-rust-hot-cold-seed1.log",
+          "verify/logs/core/paging-rust-hot-cold-seed2.log",
+          "verify/logs/core/paging-rust-hot-cold-seed3.log",
+          "verify/logs/core/paging-rust-hot-cold-seed4.log"
+        ],
+        "concepts": [
+          "locality"
+        ],
+        "runs": [
+          {
+            "seed": 1,
+            "ok": true,
+            "checks": [
+              {
+                "metric": "completed",
+                "actual": null,
+                "expect": "== None",
+                "ok": true
+              },
+              {
+                "metric": "fault_rate",
+                "actual": 0.2286,
+                "expect": "<= 0.30",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "seed": 2,
+            "ok": true,
+            "checks": [
+              {
+                "metric": "completed",
+                "actual": null,
+                "expect": "== None",
+                "ok": true
+              },
+              {
+                "metric": "fault_rate",
+                "actual": 0.2286,
+                "expect": "<= 0.30",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "seed": 3,
+            "ok": true,
+            "checks": [
+              {
+                "metric": "completed",
+                "actual": null,
+                "expect": "== None",
+                "ok": true
+              },
+              {
+                "metric": "fault_rate",
+                "actual": 0.2286,
+                "expect": "<= 0.30",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "seed": 4,
+            "ok": true,
+            "checks": [
+              {
+                "metric": "completed",
+                "actual": null,
+                "expect": "== None",
+                "ok": true
+              },
+              {
+                "metric": "fault_rate",
+                "actual": 0.2286,
+                "expect": "<= 0.30",
+                "ok": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "random",
+        "ok": true,
+        "metrics": {
+          "ok": true,
+          "workload": "random",
+          "seed": 4,
+          "pages": 6,
+          "frames": 8,
+          "accesses": 120,
+          "hits": 114,
+          "faults": 6,
+          "fault_rate": 0.05
+        },
+        "evidence": [
+          "verify/logs/core/paging-rust-random-seed1.log",
+          "verify/logs/core/paging-rust-random-seed2.log",
+          "verify/logs/core/paging-rust-random-seed3.log",
+          "verify/logs/core/paging-rust-random-seed4.log"
+        ],
+        "concepts": [
+          "page-replacement"
+        ],
+        "runs": [
+          {
+            "seed": 1,
+            "ok": true,
+            "checks": [
+              {
+                "metric": "completed",
+                "actual": null,
+                "expect": "== None",
+                "ok": true
+              },
+              {
+                "metric": "fault_rate",
+                "actual": 0.05,
+                "expect": "<= 0.10",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "seed": 2,
+            "ok": true,
+            "checks": [
+              {
+                "metric": "completed",
+                "actual": null,
+                "expect": "== None",
+                "ok": true
+              },
+              {
+                "metric": "fault_rate",
+                "actual": 0.05,
+                "expect": "<= 0.10",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "seed": 3,
+            "ok": true,
+            "checks": [
+              {
+                "metric": "completed",
+                "actual": null,
+                "expect": "== None",
+                "ok": true
+              },
+              {
+                "metric": "fault_rate",
+                "actual": 0.05,
+                "expect": "<= 0.10",
+                "ok": true
+              }
+            ]
+          },
+          {
+            "seed": 4,
+            "ok": true,
+            "checks": [
+              {
+                "metric": "completed",
+                "actual": null,
+                "expect": "== None",
+                "ok": true
+              },
+              {
+                "metric": "fault_rate",
+                "actual": 0.05,
+                "expect": "<= 0.10",
+                "ok": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
+screenshot: preview.png

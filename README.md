@@ -220,8 +220,16 @@ osa package --all --verify
 `osa hub index` 会读取 sidecar 并把结果写入 `index.json` 的 `result` 字段；
 页面卡片显示验证徽标，详情弹窗展示状态、摘要、检查项和日志内容。
 没有 host tests 的组件记录为 `skipped`；`metal` system 只记录构建/手工验证结果。
-目前自动采集的是文字结果；截图请使用上面的 `preview` 图片字段，后续可扩展
-QEMU 图形终端的自动 screendump。
+目前预览图支持手动提供，也支持在打包时自动生成：
+
+```bash
+osa package --system raspi5-qemu --verify            # 无 preview 时自动生成
+osa package --system raspi5-qemu --verify --screenshot  # 强制重新生成并覆盖
+```
+
+`--verify` 会把 QEMU serial/image 验证日志或 host sim 验证摘要渲染成
+`profiles/<profile>/preview.png`；`--screenshot` 隐含 `--verify`。渲染依赖
+Pillow（不可用时跳过截图，只保留文字结果）。`--screenshot` 仅支持 system 包。
 
 推送到 GitHub 后，`.github/workflows/pages.yml` 会把静态页面和所有
 `.tar.gz` / `.zip` / `.sha256` 包一起部署到 GitHub Pages。首次使用需要在
