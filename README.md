@@ -231,6 +231,19 @@ osa package --system raspi5-qemu --verify --screenshot  # 强制重新生成并�
 `profiles/<profile>/preview.png`；`--screenshot` 隐含 `--verify`。渲染依赖
 Pillow（不可用时跳过截图，只保留文字结果）。`--screenshot` 仅支持 system 包。
 
+也可以不打包、直接运行并生成/覆盖 profile 预览图：
+
+```bash
+osa run --system raspi5-qemu --screenshot
+osa run --system learning-os-host --screenshot
+osa run --all --screenshot
+```
+
+`osa run --system ... --screenshot` 要求 verify 开启，不能和 `--no-verify` /
+`--interactive` 同用；图片写入 profile 目录的 `preview.png`（或
+`metadata.preview` 指定的本地相对路径），之后打包与 `osa hub index` 会带入
+hub 目录页。
+
 推送到 GitHub 后，`.github/workflows/pages.yml` 会把静态页面和所有
 `.tar.gz` / `.zip` / `.sha256` 包一起部署到 GitHub Pages。首次使用需要在
 GitHub 仓库 Settings → Pages 中将 Source 设置为 **GitHub Actions**；
