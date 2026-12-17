@@ -12,6 +12,7 @@
     open: null,
     loadError: "",
     repository: "",
+    sourceRepository: "",
   };
 
   const $ = (id) => document.getElementById(id);
@@ -185,34 +186,28 @@
     });
   }
 
-  function previewFallback(pkg) {
-    const fallback = el("div", "preview-fallback");
-    const name = String(pkg.name || pkg.id || "OA");
-    fallback.appendChild(el("span", "preview-monogram", name.slice(0, 2).toUpperCase()));
-    fallback.appendChild(
-      el("span", "preview-kind", pkg.kind === "System" ? "System" : "Component")
-    );
-    return fallback;
-  }
+  const PLACEHOLDER_PREVIEW = "assets/placeholder.svg";
 
   function previewMedia(pkg, className) {
     const media = el("div", className);
+    const img = document.createElement("img");
+    img.alt = `${pkg.name || pkg.id || "package"} preview`;
+    img.loading = "lazy";
+    img.decoding = "async";
     if (pkg.preview) {
-      const img = document.createElement("img");
       img.src = assetUrl(pkg.preview);
-      img.alt = `${pkg.name || pkg.id || "package"} preview`;
-      img.loading = "lazy";
-      img.decoding = "async";
+      let fallbackApplied = false;
       img.addEventListener("error", () => {
-        img.remove();
-        media.classList.add("is-fallback");
-        media.appendChild(previewFallback(pkg));
+        if (fallbackApplied) return;
+        fallbackApplied = true;
+        img.src = assetUrl(PLACEHOLDER_PREVIEW);
+        media.classList.add("is-placeholder");
       });
-      media.appendChild(img);
     } else {
-      media.classList.add("is-fallback");
-      media.appendChild(previewFallback(pkg));
+      img.src = assetUrl(PLACEHOLDER_PREVIEW);
+      media.classList.add("is-placeholder");
     }
+    media.appendChild(img);
     return media;
   }
 
@@ -295,6 +290,14 @@
     detail.type = "button";
     detail.addEventListener("click", open);
     actions.appendChild(detail);
+    const share = el("button", "button", "分享");
+    share.type = "button";
+    share.title = "复制该包的分享链接";
+    share.addEventListener("click", async (event) => {
+      event.stopPropagation();
+      await copyShareLink(pkg, share);
+    });
+    actions.appendChild(share);
     footer.appendChild(actions);
     card.appendChild(footer);
 
@@ -503,6 +506,20 @@
       checksum.setAttribute("download", pkg.checksum);
       actions.appendChild(checksum);
     }
+    const source = packageSourceUrl(pkg);
+    if (source) {
+      const link = el("a", "button", "查看源码 ↗");
+      link.href = source;
+      link.target = "_blank";
+      link.rel = "noreferrer";
+      actions.appendChild(link);
+    }
+    const share = el("button", "button", "复制分享链接");
+    share.type = "button";
+    share.addEventListener("click", async () => {
+      await copyShareLink(pkg, share);
+    });
+    actions.appendChild(share);
     box.appendChild(actions);
 
     if (pkg.kind === "Component") {
@@ -659,15 +676,59 @@
     });
   }
 
+  function repoWebUrl(repo) {
+    return String(repo || "")
+      .replace(/\.git$/i, "")
+      .replace(/\/+$/, "");
+  }
+
+  function packageSourceUrl(pkg) {
+    const repo = repoWebUrl(state.sourceRepository || state.repository);
+    if (!repo || !pkg.source_path) return "";
+    const path = String(pkg.source_path)
+      .split("/")
+      .filter(Boolean)
+      .map(encodeURIComponent)
+      .join("/");
+    return `${repo}/tree/main/${path}`;
+  }
+
+  function packageShareUrl(pkg) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("pkg", packageKey(pkg));
+    return url.toString();
+  }
+
+  async function copyShareLink(pkg, button) {
+    await copyText(packageShareUrl(pkg));
+    if (!button) return;
+    const oldText = button.dataset.originalText || button.textContent;
+    button.dataset.originalText = oldText;
+    button.textContent = "已复制链接";
+    window.setTimeout(() => {
+      button.textContent = oldText;
+    }, 1200);
+  }
+
   function updateRepositoryLinks() {
-    const webUrl = String(state.repository || "").replace(/\.git$/i, "");
-    if (!webUrl) return;
-    document.querySelectorAll("[data-hub-repo]").forEach((link) => {
-      link.href = webUrl;
-      if (link.hasAttribute("data-repo-label")) {
-        link.textContent = webUrl;
-      }
-    });
+    const webUrl = repoWebUrl(state.repository);
+    if (webUrl) {
+      document.querySelectorAll("[data-hub-repo]").forEach((link) => {
+        link.href = webUrl;
+        if (link.hasAttribute("data-repo-label")) {
+          link.textContent = webUrl;
+        }
+      });
+    }
+    const sourceUrl = repoWebUrl(state.sourceRepository);
+    if (sourceUrl) {
+      document.querySelectorAll("[data-source-repo]").forEach((link) => {
+        link.href = sourceUrl;
+        if (link.hasAttribute("data-repo-label")) {
+          link.textContent = sourceUrl;
+        }
+      });
+    }
   }
 
   async function init() {
@@ -680,6 +741,7 @@
       }
       const data = await response.json();
       state.repository = data.repository || "";
+      state.sourceRepository = data.source_repository || "";
       state.packages = Array.isArray(data.packages) ? data.packages : [];
     } catch (error) {
       state.packages = [];

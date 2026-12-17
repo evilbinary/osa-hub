@@ -2,6 +2,7 @@
   "schema": 1,
   "generator": "osa-hub-index",
   "repository": "https://github.com/evilbinary/osa-hub.git",
+  "source_repository": "https://github.com/evilbinary/OS-Anything.git",
   "counts": {
     "total": 141,
     "system": 12,
@@ -31,7 +32,8 @@
       "family": "baremetal@0.1",
       "platform": "raspi5-qemu",
       "toolchain": "aarch64-none-elf",
-      "profile": "profiles/basic-os-qemu/system.yml"
+      "profile": "profiles/basic-os-qemu/system.yml",
+      "source_path": "profiles/basic-os-qemu"
     },
     {
       "package": "boot-boot-arm64-virt-0.1.0-src.tar.gz",
@@ -54,6 +56,7 @@
       "component": "boot-arm64-virt",
       "component_ref": "boot/boot-arm64-virt",
       "component_path": "components/boot/boot-arm64-virt",
+      "source_path": "components/boot/boot-arm64-virt",
       "role": "boot",
       "language": "c",
       "targets": [
@@ -89,6 +92,7 @@
       "component": "boot-multiboot",
       "component_ref": "boot/boot-multiboot",
       "component_path": "components/boot/boot-multiboot",
+      "source_path": "components/boot/boot-multiboot",
       "role": "boot",
       "language": "c",
       "targets": [
@@ -122,6 +126,7 @@
       "component": "boot-opensbi",
       "component_ref": "boot/boot-opensbi",
       "component_path": "components/boot/boot-opensbi",
+      "source_path": "components/boot/boot-opensbi",
       "role": "boot",
       "language": "c",
       "targets": [
@@ -156,6 +161,7 @@
       "component": "boot-rk3568",
       "component_ref": "boot/boot-rk3568",
       "component_path": "components/boot/boot-rk3568",
+      "source_path": "components/boot/boot-rk3568",
       "role": "boot",
       "language": "c",
       "targets": [
@@ -191,6 +197,7 @@
       "component": "boot-rpi5",
       "component_ref": "boot/boot-rpi5",
       "component_path": "components/boot/boot-rpi5",
+      "source_path": "components/boot/boot-rpi5",
       "role": "boot",
       "language": "c",
       "targets": [
@@ -226,6 +233,7 @@
       "component": "boot-stm32",
       "component_ref": "boot/boot-stm32",
       "component_path": "components/boot/boot-stm32",
+      "source_path": "components/boot/boot-stm32",
       "role": "boot",
       "language": "c",
       "targets": [
@@ -259,6 +267,7 @@
       "component": "boot-uboot",
       "component_ref": "boot/boot-uboot",
       "component_path": "components/boot/boot-uboot",
+      "source_path": "components/boot/boot-uboot",
       "role": "boot",
       "language": "c",
       "targets": [
@@ -293,6 +302,7 @@
       "component": "boot-uefi",
       "component_ref": "boot/boot-uefi",
       "component_path": "components/boot/boot-uefi",
+      "source_path": "components/boot/boot-uefi",
       "role": "boot",
       "language": "c",
       "targets": [
@@ -329,6 +339,7 @@
       "component": "paging",
       "component_ref": "core/paging",
       "component_path": "components/core/paging",
+      "source_path": "components/core/paging",
       "role": "",
       "language": "c",
       "targets": [
@@ -364,6 +375,7 @@
       "component": "paging-rust",
       "component_ref": "core/paging-rust",
       "component_path": "components/core/paging-rust",
+      "source_path": "components/core/paging-rust",
       "role": "",
       "language": "rust",
       "targets": [
@@ -397,6 +409,7 @@
       "component": "sched",
       "component_ref": "core/sched",
       "component_path": "components/core/sched",
+      "source_path": "components/core/sched",
       "role": "",
       "language": "c",
       "targets": [
@@ -432,6 +445,7 @@
       "component": "sched-rust",
       "component_ref": "core/sched-rust",
       "component_path": "components/core/sched-rust",
+      "source_path": "components/core/sched-rust",
       "role": "",
       "language": "rust",
       "targets": [
@@ -465,6 +479,7 @@
       "component": "ahci",
       "component_ref": "drivers/ahci",
       "component_path": "components/drivers/ahci",
+      "source_path": "components/drivers/ahci",
       "role": "driver",
       "language": "c",
       "targets": [
@@ -499,6 +514,7 @@
       "component": "e1000",
       "component_ref": "drivers/e1000",
       "component_path": "components/drivers/e1000",
+      "source_path": "components/drivers/e1000",
       "role": "driver",
       "language": "c",
       "targets": [
@@ -533,6 +549,7 @@
       "component": "gic-v2",
       "component_ref": "drivers/gic-v2",
       "component_path": "components/drivers/gic-v2",
+      "source_path": "components/drivers/gic-v2",
       "role": "driver",
       "language": "c",
       "targets": [
@@ -569,6 +586,7 @@
       "component": "gic-v3",
       "component_ref": "drivers/gic-v3",
       "component_path": "components/drivers/gic-v3",
+      "source_path": "components/drivers/gic-v3",
       "role": "driver",
       "language": "c",
       "targets": [
@@ -605,6 +623,7 @@
       "component": "gpio-stm32",
       "component_ref": "drivers/gpio-stm32",
       "component_path": "components/drivers/gpio-stm32",
+      "source_path": "components/drivers/gpio-stm32",
       "role": "driver",
       "language": "c",
       "targets": [
@@ -638,6 +657,7 @@
       "component": "hda",
       "component_ref": "drivers/hda",
       "component_path": "components/drivers/hda",
+      "source_path": "components/drivers/hda",
       "role": "driver",
       "language": "c",
       "targets": [
@@ -672,6 +692,7 @@
       "component": "mmc",
       "component_ref": "drivers/mmc",
       "component_path": "components/drivers/mmc",
+      "source_path": "components/drivers/mmc",
       "role": "driver",
       "language": "c",
       "targets": [
@@ -706,6 +727,7 @@
       "component": "nvme",
       "component_ref": "drivers/nvme",
       "component_path": "components/drivers/nvme",
+      "source_path": "components/drivers/nvme",
       "role": "driver",
       "language": "c",
       "targets": [
@@ -740,6 +762,7 @@
       "component": "pcie-brcm",
       "component_ref": "drivers/pcie-brcm",
       "component_path": "components/drivers/pcie-brcm",
+      "source_path": "components/drivers/pcie-brcm",
       "role": "driver",
       "language": "c",
       "targets": [
@@ -775,6 +798,7 @@
       "component": "ps2",
       "component_ref": "drivers/ps2",
       "component_path": "components/drivers/ps2",
+      "source_path": "components/drivers/ps2",
       "role": "driver",
       "language": "c",
       "targets": [
@@ -809,6 +833,7 @@
       "component": "rp1",
       "component_ref": "drivers/rp1",
       "component_path": "components/drivers/rp1",
+      "source_path": "components/drivers/rp1",
       "role": "driver",
       "language": "c",
       "targets": [
@@ -845,6 +870,7 @@
       "component": "rp1-gem",
       "component_ref": "drivers/rp1-gem",
       "component_path": "components/drivers/rp1-gem",
+      "source_path": "components/drivers/rp1-gem",
       "role": "driver",
       "language": "c",
       "targets": [
@@ -880,6 +906,7 @@
       "component": "rtc-bcm2836",
       "component_ref": "drivers/rtc-bcm2836",
       "component_path": "components/drivers/rtc-bcm2836",
+      "source_path": "components/drivers/rtc-bcm2836",
       "role": "driver",
       "language": "c",
       "targets": [
@@ -915,6 +942,7 @@
       "component": "sdhci-bcm2712",
       "component_ref": "drivers/sdhci-bcm2712",
       "component_path": "components/drivers/sdhci-bcm2712",
+      "source_path": "components/drivers/sdhci-bcm2712",
       "role": "driver",
       "language": "c",
       "targets": [
@@ -950,6 +978,7 @@
       "component": "sdhci-rk3568",
       "component_ref": "drivers/sdhci-rk3568",
       "component_path": "components/drivers/sdhci-rk3568",
+      "source_path": "components/drivers/sdhci-rk3568",
       "role": "driver",
       "language": "c",
       "targets": [
@@ -985,6 +1014,7 @@
       "component": "timer-arm-generic",
       "component_ref": "drivers/timer-arm-generic",
       "component_path": "components/drivers/timer-arm-generic",
+      "source_path": "components/drivers/timer-arm-generic",
       "role": "driver",
       "language": "c",
       "targets": [
@@ -1021,6 +1051,7 @@
       "component": "timer-arm-generic-rk3568",
       "component_ref": "drivers/timer-arm-generic-rk3568",
       "component_path": "components/drivers/timer-arm-generic-rk3568",
+      "source_path": "components/drivers/timer-arm-generic-rk3568",
       "role": "driver",
       "language": "c",
       "targets": [
@@ -1057,6 +1088,7 @@
       "component": "uart-dw-apb",
       "component_ref": "drivers/uart-dw-apb",
       "component_path": "components/drivers/uart-dw-apb",
+      "source_path": "components/drivers/uart-dw-apb",
       "role": "driver",
       "language": "c",
       "targets": [
@@ -1091,6 +1123,7 @@
       "component": "uart-pl011",
       "component_ref": "drivers/uart-pl011",
       "component_path": "components/drivers/uart-pl011",
+      "source_path": "components/drivers/uart-pl011",
       "role": "driver",
       "language": "c",
       "targets": [
@@ -1125,6 +1158,7 @@
       "component": "usart-stm32",
       "component_ref": "drivers/usart-stm32",
       "component_path": "components/drivers/usart-stm32",
+      "source_path": "components/drivers/usart-stm32",
       "role": "driver",
       "language": "c",
       "targets": [
@@ -1158,6 +1192,7 @@
       "component": "usb-hid",
       "component_ref": "drivers/usb-hid",
       "component_path": "components/drivers/usb-hid",
+      "source_path": "components/drivers/usb-hid",
       "role": "driver",
       "language": "c",
       "targets": [
@@ -1192,6 +1227,7 @@
       "component": "virtio-blk",
       "component_ref": "drivers/virtio-blk",
       "component_path": "components/drivers/virtio-blk",
+      "source_path": "components/drivers/virtio-blk",
       "role": "driver",
       "language": "c",
       "targets": [
@@ -1229,6 +1265,7 @@
       "component": "virtio-gpu",
       "component_ref": "drivers/virtio-gpu",
       "component_path": "components/drivers/virtio-gpu",
+      "source_path": "components/drivers/virtio-gpu",
       "role": "driver",
       "language": "c",
       "targets": [
@@ -1263,6 +1300,7 @@
       "component": "virtio-input",
       "component_ref": "drivers/virtio-input",
       "component_path": "components/drivers/virtio-input",
+      "source_path": "components/drivers/virtio-input",
       "role": "driver",
       "language": "c",
       "targets": [
@@ -1297,6 +1335,7 @@
       "component": "virtio-net",
       "component_ref": "drivers/virtio-net",
       "component_path": "components/drivers/virtio-net",
+      "source_path": "components/drivers/virtio-net",
       "role": "driver",
       "language": "c",
       "targets": [
@@ -1331,6 +1370,7 @@
       "component": "xhci",
       "component_ref": "drivers/xhci",
       "component_path": "components/drivers/xhci",
+      "source_path": "components/drivers/xhci",
       "role": "driver",
       "language": "c",
       "targets": [
@@ -1365,6 +1405,7 @@
       "component": "aspace-arm64",
       "component_ref": "kernel/aspace-arm64",
       "component_path": "components/kernel/aspace-arm64",
+      "source_path": "components/kernel/aspace-arm64",
       "role": "kernel",
       "language": "c",
       "targets": [
@@ -1403,6 +1444,7 @@
       "component": "cap",
       "component_ref": "kernel/cap",
       "component_path": "components/kernel/cap",
+      "source_path": "components/kernel/cap",
       "role": "kernel",
       "language": "c",
       "targets": [
@@ -1438,6 +1480,7 @@
       "component": "cpu",
       "component_ref": "kernel/cpu",
       "component_path": "components/kernel/cpu",
+      "source_path": "components/kernel/cpu",
       "role": "kernel",
       "language": "c",
       "targets": [
@@ -1472,6 +1515,7 @@
       "component": "cpu-arm64",
       "component_ref": "kernel/cpu-arm64",
       "component_path": "components/kernel/cpu-arm64",
+      "source_path": "components/kernel/cpu-arm64",
       "role": "kernel",
       "language": "c",
       "targets": [
@@ -1506,6 +1550,7 @@
       "component": "exception-arm64",
       "component_ref": "kernel/exception-arm64",
       "component_path": "components/kernel/exception-arm64",
+      "source_path": "components/kernel/exception-arm64",
       "role": "kernel",
       "language": "c",
       "targets": [
@@ -1542,6 +1587,7 @@
       "component": "ipc",
       "component_ref": "kernel/ipc",
       "component_path": "components/kernel/ipc",
+      "source_path": "components/kernel/ipc",
       "role": "kernel",
       "language": "c",
       "targets": [
@@ -1582,6 +1628,7 @@
       "component": "irq",
       "component_ref": "kernel/irq",
       "component_path": "components/kernel/irq",
+      "source_path": "components/kernel/irq",
       "role": "kernel",
       "language": "c",
       "targets": [
@@ -1619,6 +1666,7 @@
       "component": "kernel",
       "component_ref": "kernel/kernel",
       "component_path": "components/kernel/kernel",
+      "source_path": "components/kernel/kernel",
       "role": "kernel",
       "language": "c",
       "targets": [
@@ -1662,6 +1710,7 @@
       "component": "kernel-posix",
       "component_ref": "kernel/kernel-posix",
       "component_path": "components/kernel/kernel-posix",
+      "source_path": "components/kernel/kernel-posix",
       "role": "kernel",
       "language": "c",
       "targets": [
@@ -1714,6 +1763,7 @@
       "component": "klog",
       "component_ref": "kernel/klog",
       "component_path": "components/kernel/klog",
+      "source_path": "components/kernel/klog",
       "role": "kernel",
       "language": "c",
       "targets": [
@@ -1749,6 +1799,7 @@
       "component": "microkernel",
       "component_ref": "kernel/microkernel",
       "component_path": "components/kernel/microkernel",
+      "source_path": "components/kernel/microkernel",
       "role": "kernel",
       "language": "c",
       "targets": [
@@ -1805,6 +1856,7 @@
       "component": "mmu-arm64",
       "component_ref": "kernel/mmu-arm64",
       "component_path": "components/kernel/mmu-arm64",
+      "source_path": "components/kernel/mmu-arm64",
       "role": "kernel",
       "language": "c",
       "targets": [
@@ -1841,6 +1893,7 @@
       "component": "notify",
       "component_ref": "kernel/notify",
       "component_path": "components/kernel/notify",
+      "source_path": "components/kernel/notify",
       "role": "kernel",
       "language": "c",
       "targets": [
@@ -1878,6 +1931,7 @@
       "component": "pmm",
       "component_ref": "kernel/pmm",
       "component_path": "components/kernel/pmm",
+      "source_path": "components/kernel/pmm",
       "role": "kernel",
       "language": "c",
       "targets": [
@@ -1912,6 +1966,7 @@
       "component": "process",
       "component_ref": "kernel/process",
       "component_path": "components/kernel/process",
+      "source_path": "components/kernel/process",
       "role": "kernel",
       "language": "c",
       "targets": [
@@ -1951,6 +2006,7 @@
       "component": "smp-arm64",
       "component_ref": "kernel/smp-arm64",
       "component_path": "components/kernel/smp-arm64",
+      "source_path": "components/kernel/smp-arm64",
       "role": "kernel",
       "language": "c",
       "targets": [
@@ -1990,6 +2046,7 @@
       "component": "syscall",
       "component_ref": "kernel/syscall",
       "component_path": "components/kernel/syscall",
+      "source_path": "components/kernel/syscall",
       "role": "kernel",
       "language": "c",
       "targets": [
@@ -2024,6 +2081,7 @@
       "component": "task-factory",
       "component_ref": "kernel/task-factory",
       "component_path": "components/kernel/task-factory",
+      "source_path": "components/kernel/task-factory",
       "role": "kernel",
       "language": "c",
       "targets": [
@@ -2069,6 +2127,7 @@
       "component": "timer",
       "component_ref": "kernel/timer",
       "component_path": "components/kernel/timer",
+      "source_path": "components/kernel/timer",
       "role": "kernel",
       "language": "c",
       "targets": [
@@ -2104,6 +2163,7 @@
       "component": "unikernel",
       "component_ref": "kernel/unikernel",
       "component_path": "components/kernel/unikernel",
+      "source_path": "components/kernel/unikernel",
       "role": "kernel",
       "language": "c",
       "targets": [
@@ -2141,6 +2201,7 @@
       "component": "usercopy",
       "component_ref": "kernel/usercopy",
       "component_path": "components/kernel/usercopy",
+      "source_path": "components/kernel/usercopy",
       "role": "kernel",
       "language": "c",
       "targets": [
@@ -2177,7 +2238,8 @@
       "family": "sim@0.1",
       "platform": "",
       "toolchain": "native",
-      "profile": "profiles/learning-os-host/system.yml"
+      "profile": "profiles/learning-os-host/system.yml",
+      "source_path": "profiles/learning-os-host"
     },
     {
       "package": "learning-os-qemu-0.1.0-src.tar.gz",
@@ -2202,7 +2264,8 @@
       "family": "unikernel@0.1",
       "platform": "qemu-q35",
       "toolchain": "native",
-      "profile": "profiles/learning-os-qemu/system.yml"
+      "profile": "profiles/learning-os-qemu/system.yml",
+      "source_path": "profiles/learning-os-qemu"
     },
     {
       "package": "learning-os-rust-0.1.0-src.tar.gz",
@@ -2227,7 +2290,8 @@
       "family": "sim@0.1",
       "platform": "",
       "toolchain": "rust",
-      "profile": "profiles/learning-os-rust-host/system.yml"
+      "profile": "profiles/learning-os-rust-host/system.yml",
+      "source_path": "profiles/learning-os-rust-host"
     },
     {
       "package": "platform-board-rk3568-0.1.0-src.tar.gz",
@@ -2250,6 +2314,7 @@
       "component": "board-rk3568",
       "component_ref": "platform/board-rk3568",
       "component_path": "components/platform/board-rk3568",
+      "source_path": "components/platform/board-rk3568",
       "role": "platform",
       "language": "c",
       "targets": [
@@ -2286,6 +2351,7 @@
       "component": "board-rpi5",
       "component_ref": "platform/board-rpi5",
       "component_path": "components/platform/board-rpi5",
+      "source_path": "components/platform/board-rpi5",
       "role": "platform",
       "language": "c",
       "targets": [
@@ -2328,7 +2394,8 @@
       "family": "microkernel@0.1",
       "platform": "raspi5-qemu",
       "toolchain": "aarch64-none-elf",
-      "profile": "profiles/raspi5-microkernel-qemu/system.yml"
+      "profile": "profiles/raspi5-microkernel-qemu/system.yml",
+      "source_path": "profiles/raspi5-microkernel-qemu"
     },
     {
       "package": "raspi5-microkernel-devices-0.1.0-src.tar.gz",
@@ -2353,7 +2420,8 @@
       "family": "microkernel@0.1",
       "platform": "raspi5-qemu",
       "toolchain": "aarch64-none-elf",
-      "profile": "profiles/raspi5-microkernel-devices-qemu/system.yml"
+      "profile": "profiles/raspi5-microkernel-devices-qemu/system.yml",
+      "source_path": "profiles/raspi5-microkernel-devices-qemu"
     },
     {
       "package": "raspi5-microkernel-userdrivers-qemu-0.1.0-src.tar.gz",
@@ -2378,7 +2446,8 @@
       "family": "microkernel@0.1",
       "platform": "raspi5-qemu",
       "toolchain": "aarch64-none-elf",
-      "profile": "profiles/raspi5-microkernel-userdrivers-qemu/system.yml"
+      "profile": "profiles/raspi5-microkernel-userdrivers-qemu/system.yml",
+      "source_path": "profiles/raspi5-microkernel-userdrivers-qemu"
     },
     {
       "package": "raspi5-qemu-0.1.0-src.tar.gz",
@@ -2403,7 +2472,8 @@
       "family": "baremetal@0.1",
       "platform": "raspi5-qemu",
       "toolchain": "aarch64-none-elf",
-      "profile": "profiles/raspi5-qemu/system.yml"
+      "profile": "profiles/raspi5-qemu/system.yml",
+      "source_path": "profiles/raspi5-qemu"
     },
     {
       "package": "rk3568-z96a-0.1.0-src.tar.gz",
@@ -2428,7 +2498,8 @@
       "family": "baremetal@0.1",
       "platform": "rk3568-z96a",
       "toolchain": "aarch64-none-elf",
-      "profile": "profiles/rk3568-z96a/system.yml"
+      "profile": "profiles/rk3568-z96a/system.yml",
+      "source_path": "profiles/rk3568-z96a"
     },
     {
       "package": "rpi5-0.1.0-src.tar.gz",
@@ -2453,7 +2524,8 @@
       "family": "microkernel@0.1",
       "platform": "rpi5",
       "toolchain": "aarch64-none-elf",
-      "profile": "profiles/rpi5/system.yml"
+      "profile": "profiles/rpi5/system.yml",
+      "source_path": "profiles/rpi5"
     },
     {
       "package": "runtime-context-arm64-0.1.0-src.tar.gz",
@@ -2476,6 +2548,7 @@
       "component": "context-arm64",
       "component_ref": "runtime/context-arm64",
       "component_path": "components/runtime/context-arm64",
+      "source_path": "components/runtime/context-arm64",
       "role": "runtime",
       "language": "c",
       "targets": [
@@ -2510,6 +2583,7 @@
       "component": "context-armv7m",
       "component_ref": "runtime/context-armv7m",
       "component_path": "components/runtime/context-armv7m",
+      "source_path": "components/runtime/context-armv7m",
       "role": "runtime",
       "language": "c",
       "targets": [
@@ -2544,6 +2618,7 @@
       "component": "context-riscv64",
       "component_ref": "runtime/context-riscv64",
       "component_path": "components/runtime/context-riscv64",
+      "source_path": "components/runtime/context-riscv64",
       "role": "runtime",
       "language": "c",
       "targets": [
@@ -2578,6 +2653,7 @@
       "component": "context-x86",
       "component_ref": "runtime/context-x86",
       "component_path": "components/runtime/context-x86",
+      "source_path": "components/runtime/context-x86",
       "role": "runtime",
       "language": "c",
       "targets": [
@@ -2612,6 +2688,7 @@
       "component": "iface",
       "component_ref": "runtime/iface",
       "component_path": "components/runtime/iface",
+      "source_path": "components/runtime/iface",
       "role": "runtime",
       "language": "c",
       "targets": [
@@ -2647,6 +2724,7 @@
       "component": "libuser",
       "component_ref": "runtime/libuser",
       "component_path": "components/runtime/libuser",
+      "source_path": "components/runtime/libuser",
       "role": "runtime",
       "language": "c",
       "targets": [
@@ -2681,6 +2759,7 @@
       "component": "loader-elf",
       "component_ref": "runtime/loader-elf",
       "component_path": "components/runtime/loader-elf",
+      "source_path": "components/runtime/loader-elf",
       "role": "runtime",
       "language": "c",
       "targets": [
@@ -2715,6 +2794,7 @@
       "component": "runtime-c",
       "component_ref": "runtime/runtime-c",
       "component_path": "components/runtime/runtime-c",
+      "source_path": "components/runtime/runtime-c",
       "role": "runtime",
       "language": "c",
       "targets": [
@@ -2749,6 +2829,7 @@
       "component": "runtime-core",
       "component_ref": "runtime/runtime-core",
       "component_path": "components/runtime/runtime-core",
+      "source_path": "components/runtime/runtime-core",
       "role": "runtime",
       "language": "c",
       "targets": [
@@ -2786,6 +2867,7 @@
       "component": "runtime-kernel",
       "component_ref": "runtime/runtime-kernel",
       "component_path": "components/runtime/runtime-kernel",
+      "source_path": "components/runtime/runtime-kernel",
       "role": "runtime",
       "language": "c",
       "targets": [
@@ -2826,6 +2908,7 @@
       "component": "runtime-user",
       "component_ref": "runtime/runtime-user",
       "component_path": "components/runtime/runtime-user",
+      "source_path": "components/runtime/runtime-user",
       "role": "runtime",
       "language": "c",
       "targets": [
@@ -2861,6 +2944,7 @@
       "component": "service-core",
       "component_ref": "runtime/service-core",
       "component_path": "components/runtime/service-core",
+      "source_path": "components/runtime/service-core",
       "role": "runtime",
       "language": "c",
       "targets": [
@@ -2898,6 +2982,7 @@
       "component": "agent",
       "component_ref": "services/agent",
       "component_path": "components/services/agent",
+      "source_path": "components/services/agent",
       "role": "service",
       "language": "c",
       "targets": [
@@ -2935,6 +3020,7 @@
       "component": "ai",
       "component_ref": "services/ai",
       "component_path": "components/services/ai",
+      "source_path": "components/services/ai",
       "role": "service",
       "language": "c",
       "targets": [
@@ -2971,6 +3057,7 @@
       "component": "audio",
       "component_ref": "services/audio",
       "component_path": "components/services/audio",
+      "source_path": "components/services/audio",
       "role": "service",
       "language": "c",
       "targets": [
@@ -3007,6 +3094,7 @@
       "component": "audit",
       "component_ref": "services/audit",
       "component_path": "components/services/audit",
+      "source_path": "components/services/audit",
       "role": "service",
       "language": "c",
       "targets": [
@@ -3043,6 +3131,7 @@
       "component": "block",
       "component_ref": "services/block",
       "component_path": "components/services/block",
+      "source_path": "components/services/block",
       "role": "service",
       "language": "c",
       "targets": [
@@ -3079,6 +3168,7 @@
       "component": "console-contract",
       "component_ref": "services/console-contract",
       "component_path": "components/services/console-contract",
+      "source_path": "components/services/console-contract",
       "role": "service",
       "language": "c",
       "targets": [
@@ -3113,6 +3203,7 @@
       "component": "device",
       "component_ref": "services/device",
       "component_path": "components/services/device",
+      "source_path": "components/services/device",
       "role": "service",
       "language": "c",
       "targets": [
@@ -3149,6 +3240,7 @@
       "component": "display",
       "component_ref": "services/display",
       "component_path": "components/services/display",
+      "source_path": "components/services/display",
       "role": "service",
       "language": "c",
       "targets": [
@@ -3185,6 +3277,7 @@
       "component": "embed",
       "component_ref": "services/embed",
       "component_path": "components/services/embed",
+      "source_path": "components/services/embed",
       "role": "service",
       "language": "c",
       "targets": [
@@ -3221,6 +3314,7 @@
       "component": "ext2",
       "component_ref": "services/ext2",
       "component_path": "components/services/ext2",
+      "source_path": "components/services/ext2",
       "role": "service",
       "language": "c",
       "targets": [
@@ -3257,6 +3351,7 @@
       "component": "fat32",
       "component_ref": "services/fat32",
       "component_path": "components/services/fat32",
+      "source_path": "components/services/fat32",
       "role": "service",
       "language": "c",
       "targets": [
@@ -3293,6 +3388,7 @@
       "component": "hello-service",
       "component_ref": "services/hello-service",
       "component_path": "components/services/hello-service",
+      "source_path": "components/services/hello-service",
       "role": "service",
       "language": "c",
       "targets": [
@@ -3327,6 +3423,7 @@
       "component": "init-contract",
       "component_ref": "services/init-contract",
       "component_path": "components/services/init-contract",
+      "source_path": "components/services/init-contract",
       "role": "service",
       "language": "c",
       "targets": [
@@ -3363,6 +3460,7 @@
       "component": "input",
       "component_ref": "services/input",
       "component_path": "components/services/input",
+      "source_path": "components/services/input",
       "role": "service",
       "language": "c",
       "targets": [
@@ -3399,6 +3497,7 @@
       "component": "installer",
       "component_ref": "services/installer",
       "component_path": "components/services/installer",
+      "source_path": "components/services/installer",
       "role": "service",
       "language": "c",
       "targets": [
@@ -3436,6 +3535,7 @@
       "component": "know",
       "component_ref": "services/know",
       "component_path": "components/services/know",
+      "source_path": "components/services/know",
       "role": "service",
       "language": "c",
       "targets": [
@@ -3472,6 +3572,7 @@
       "component": "learn",
       "component_ref": "services/learn",
       "component_path": "components/services/learn",
+      "source_path": "components/services/learn",
       "role": "service",
       "language": "c",
       "targets": [
@@ -3509,6 +3610,7 @@
       "component": "llm",
       "component_ref": "services/llm",
       "component_path": "components/services/llm",
+      "source_path": "components/services/llm",
       "role": "service",
       "language": "c",
       "targets": [
@@ -3545,6 +3647,7 @@
       "component": "net",
       "component_ref": "services/net",
       "component_path": "components/services/net",
+      "source_path": "components/services/net",
       "role": "service",
       "language": "c",
       "targets": [
@@ -3581,6 +3684,7 @@
       "component": "oafs",
       "component_ref": "services/oafs",
       "component_path": "components/services/oafs",
+      "source_path": "components/services/oafs",
       "role": "service",
       "language": "c",
       "targets": [
@@ -3618,6 +3722,7 @@
       "component": "policy",
       "component_ref": "services/policy",
       "component_path": "components/services/policy",
+      "source_path": "components/services/policy",
       "role": "service",
       "language": "c",
       "targets": [
@@ -3654,6 +3759,7 @@
       "component": "store",
       "component_ref": "services/store",
       "component_path": "components/services/store",
+      "source_path": "components/services/store",
       "role": "service",
       "language": "c",
       "targets": [
@@ -3691,6 +3797,7 @@
       "component": "syscall-mk",
       "component_ref": "services/syscall-mk",
       "component_path": "components/services/syscall-mk",
+      "source_path": "components/services/syscall-mk",
       "role": "service",
       "language": "c",
       "targets": [
@@ -3741,6 +3848,7 @@
       "component": "syscall-posix",
       "component_ref": "services/syscall-posix",
       "component_path": "components/services/syscall-posix",
+      "source_path": "components/services/syscall-posix",
       "role": "service",
       "language": "c",
       "targets": [
@@ -3788,6 +3896,7 @@
       "component": "tcpip",
       "component_ref": "services/tcpip",
       "component_path": "components/services/tcpip",
+      "source_path": "components/services/tcpip",
       "role": "service",
       "language": "c",
       "targets": [
@@ -3824,6 +3933,7 @@
       "component": "tls",
       "component_ref": "services/tls",
       "component_path": "components/services/tls",
+      "source_path": "components/services/tls",
       "role": "service",
       "language": "c",
       "targets": [
@@ -3860,6 +3970,7 @@
       "component": "update",
       "component_ref": "services/update",
       "component_path": "components/services/update",
+      "source_path": "components/services/update",
       "role": "service",
       "language": "c",
       "targets": [
@@ -3896,6 +4007,7 @@
       "component": "usb",
       "component_ref": "services/usb",
       "component_path": "components/services/usb",
+      "source_path": "components/services/usb",
       "role": "service",
       "language": "c",
       "targets": [
@@ -3932,6 +4044,7 @@
       "component": "vfs",
       "component_ref": "services/vfs",
       "component_path": "components/services/vfs",
+      "source_path": "components/services/vfs",
       "role": "service",
       "language": "c",
       "targets": [
@@ -3972,6 +4085,7 @@
       "component": "vision",
       "component_ref": "services/vision",
       "component_path": "components/services/vision",
+      "source_path": "components/services/vision",
       "role": "service",
       "language": "c",
       "targets": [
@@ -4010,7 +4124,8 @@
       "family": "baremetal@0.1",
       "platform": "stm32f407",
       "toolchain": "arm-none-eabi",
-      "profile": "profiles/stm32f407/system.yml"
+      "profile": "profiles/stm32f407/system.yml",
+      "source_path": "profiles/stm32f407"
     },
     {
       "package": "system-block-0.1.0-src.tar.gz",
@@ -4033,6 +4148,7 @@
       "component": "block",
       "component_ref": "system/block",
       "component_path": "components/system/block",
+      "source_path": "components/system/block",
       "role": "app",
       "language": "c",
       "targets": [
@@ -4068,6 +4184,7 @@
       "component": "clock",
       "component_ref": "system/clock",
       "component_path": "components/system/clock",
+      "source_path": "components/system/clock",
       "role": "app",
       "language": "c",
       "targets": [
@@ -4100,6 +4217,7 @@
       "component": "console",
       "component_ref": "system/console",
       "component_path": "components/system/console",
+      "source_path": "components/system/console",
       "role": "app",
       "language": "c",
       "targets": [
@@ -4134,6 +4252,7 @@
       "component": "init",
       "component_ref": "system/init",
       "component_path": "components/system/init",
+      "source_path": "components/system/init",
       "role": "app",
       "language": "c",
       "targets": [
@@ -4166,6 +4285,7 @@
       "component": "service",
       "component_ref": "system/service",
       "component_path": "components/system/service",
+      "source_path": "components/system/service",
       "role": "app",
       "language": "c",
       "targets": [
@@ -4202,6 +4322,7 @@
       "component": "vfs",
       "component_ref": "system/vfs",
       "component_path": "components/system/vfs",
+      "source_path": "components/system/vfs",
       "role": "app",
       "language": "c",
       "targets": [
@@ -4238,6 +4359,7 @@
       "component": "args",
       "component_ref": "user/args",
       "component_path": "components/user/args",
+      "source_path": "components/user/args",
       "role": "app",
       "language": "c",
       "targets": [
@@ -4269,6 +4391,7 @@
       "component": "blk-test",
       "component_ref": "user/blk-test",
       "component_path": "components/user/blk-test",
+      "source_path": "components/user/blk-test",
       "role": "app",
       "language": "c",
       "targets": [
@@ -4303,6 +4426,7 @@
       "component": "captest",
       "component_ref": "user/captest",
       "component_path": "components/user/captest",
+      "source_path": "components/user/captest",
       "role": "app",
       "language": "c",
       "targets": [
@@ -4335,6 +4459,7 @@
       "component": "cat",
       "component_ref": "user/cat",
       "component_path": "components/user/cat",
+      "source_path": "components/user/cat",
       "role": "app",
       "language": "c",
       "targets": [
@@ -4366,6 +4491,7 @@
       "component": "echo",
       "component_ref": "user/echo",
       "component_path": "components/user/echo",
+      "source_path": "components/user/echo",
       "role": "app",
       "language": "c",
       "targets": [
@@ -4397,6 +4523,7 @@
       "component": "forktest",
       "component_ref": "user/forktest",
       "component_path": "components/user/forktest",
+      "source_path": "components/user/forktest",
       "role": "app",
       "language": "c",
       "targets": [
@@ -4428,6 +4555,7 @@
       "component": "fs-api-demo",
       "component_ref": "user/fs-api-demo",
       "component_path": "components/user/fs-api-demo",
+      "source_path": "components/user/fs-api-demo",
       "role": "app",
       "language": "c",
       "targets": [
@@ -4459,6 +4587,7 @@
       "component": "fs-demo",
       "component_ref": "user/fs-demo",
       "component_path": "components/user/fs-demo",
+      "source_path": "components/user/fs-demo",
       "role": "app",
       "language": "c",
       "targets": [
@@ -4490,6 +4619,7 @@
       "component": "hello",
       "component_ref": "user/hello",
       "component_path": "components/user/hello",
+      "source_path": "components/user/hello",
       "role": "app",
       "language": "c",
       "targets": [
@@ -4522,6 +4652,7 @@
       "component": "leak",
       "component_ref": "user/leak",
       "component_path": "components/user/leak",
+      "source_path": "components/user/leak",
       "role": "app",
       "language": "c",
       "targets": [
@@ -4554,6 +4685,7 @@
       "component": "rofs",
       "component_ref": "user/rofs",
       "component_path": "components/user/rofs",
+      "source_path": "components/user/rofs",
       "role": "app",
       "language": "c",
       "targets": [
@@ -4586,6 +4718,7 @@
       "component": "sh",
       "component_ref": "user/sh",
       "component_path": "components/user/sh",
+      "source_path": "components/user/sh",
       "role": "app",
       "language": "c",
       "targets": [
@@ -4617,6 +4750,7 @@
       "component": "shell",
       "component_ref": "user/shell",
       "component_path": "components/user/shell",
+      "source_path": "components/user/shell",
       "role": "app",
       "language": "c",
       "targets": [
@@ -4649,6 +4783,7 @@
       "component": "shm",
       "component_ref": "user/shm",
       "component_path": "components/user/shm",
+      "source_path": "components/user/shm",
       "role": "app",
       "language": "c",
       "targets": [
@@ -4681,6 +4816,7 @@
       "component": "shm-peer",
       "component_ref": "user/shm-peer",
       "component_path": "components/user/shm-peer",
+      "source_path": "components/user/shm-peer",
       "role": "app",
       "language": "c",
       "targets": [
@@ -4713,6 +4849,7 @@
       "component": "sleep",
       "component_ref": "user/sleep",
       "component_path": "components/user/sleep",
+      "source_path": "components/user/sleep",
       "role": "app",
       "language": "c",
       "targets": [
@@ -4744,6 +4881,7 @@
       "component": "svctest",
       "component_ref": "user/svctest",
       "component_path": "components/user/svctest",
+      "source_path": "components/user/svctest",
       "role": "app",
       "language": "c",
       "targets": [
@@ -4776,6 +4914,7 @@
       "component": "vfs-demo",
       "component_ref": "user/vfs-demo",
       "component_path": "components/user/vfs-demo",
+      "source_path": "components/user/vfs-demo",
       "role": "app",
       "language": "c",
       "targets": [
@@ -4807,6 +4946,7 @@
       "component": "worker",
       "component_ref": "user/worker",
       "component_path": "components/user/worker",
+      "source_path": "components/user/worker",
       "role": "app",
       "language": "c",
       "targets": [
@@ -4839,6 +4979,7 @@
       "component": "xiaoai",
       "component_ref": "user/xiaoai",
       "component_path": "components/user/xiaoai",
+      "source_path": "components/user/xiaoai",
       "role": "app",
       "language": "c",
       "targets": [
@@ -4872,7 +5013,8 @@
       "family": "baremetal@0.1",
       "platform": "xiaoai-lx04-qemu",
       "toolchain": "aarch64-none-elf",
-      "profile": "profiles/xiaoai-lx04/system.yml"
+      "profile": "profiles/xiaoai-lx04/system.yml",
+      "source_path": "profiles/xiaoai-lx04"
     }
   ]
 }

@@ -167,6 +167,16 @@ osa hub index --repo https://git.example.com/team/osa-hub.git
 OSA_HUB_REPO=https://git.example.com/team/osa-hub.git osa hub index
 ```
 
+默认源码仓库地址为 `https://github.com/evilbinary/OS-Anything.git`，会写入
+`index.json` 的 `source_repository` 字段；页面“查看源码”链接会跳到对应
+GitHub `tree/main/<source_path>`。可通过 `--source-repo` 或 `OSA_SOURCE_REPO`
+覆盖：
+
+```bash
+osa hub index --source-repo https://git.example.com/team/OS-Anything.git
+OSA_SOURCE_REPO=https://git.example.com/team/OS-Anything.git osa hub index
+```
+
 ### 包预览图
 
 包可以携带一张预览图，显示在目录卡片和详情弹窗中。把图片放在：
