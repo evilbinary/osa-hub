@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "kind": "System",
+  "name": "rpi5",
+  "version": "0.1.0",
+  "ok": true,
+  "status": "passed",
+  "summary": "run rpi5: compose: ok; manual: ok",
+  "generated_at": "2026-12-18T07:28:03+00:00",
+  "checks": [
+    {
+      "id": "compose",
+      "ok": true,
+      "message": "composed rpi5@0.1.0 for metal with microkernel/aarch64-none-elf; plan written to E:\\workspace\\OS-Anything\\out\\rpi5\\0.1.0\\metal\\plan.yml; built 36 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\rpi5\\0.1.0\\metal\\image"
+    },
+    {
+      "id": "manual",
+      "ok": true,
+      "message": "metal image built; load it on the board and check the expected serial output"
+    }
+  ],
+  "preview_generated": false
+}

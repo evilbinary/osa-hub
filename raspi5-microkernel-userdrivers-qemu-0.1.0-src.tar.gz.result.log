@@ -2,9 +2,9 @@
 [osa] 解析 profile、构建组件 ...
 [osa] 构建完成：27 个组件
 [osa] 产物：E:\workspace\OS-Anything\out\raspi5-microkernel-userdrivers-qemu\0.1.0\qemu\image
-[osa] 启动 QEMU 验证（142 条断言）...
-[osa] verify-image: 142/142 expectations
-verify-image: 142/142 expectations
+[osa] 启动 QEMU 验证（143 条断言）...
+[osa] verify-image: 143/143 expectations
+verify-image: 143/143 expectations
 
    ____  _____     _    
   / __ \/ ____|   / \   
@@ -24,7 +24,7 @@ timer    62 MHz
 platform raspi5-qemu
 
 [oa] microkernel: boot
-[    0.003326] [INFO] microkernel: ram=1024 MiB cpus=2
+[    0.003128] [INFO] microkernel: ram=1024 MiB cpus=2
 [oa] microkernel: task init pid=1
 [oa] mk smp mmu ok
 [oa] mk smp gic ok
@@ -54,9 +54,9 @@ platform raspi5-qemu
 [captest] revoke cascade ok
 [oa] task exit pid=9 code=0
 [init] clock ticks 2
+[vfs] microkernel vfs online
 [init] clock sleep ok
 [init] ipc call/reply ok
-[vfs] microkernel vfs online
 [init] services ready
 [init] starting shell
 [oa] task exit pid=1 code=0
@@ -64,7 +64,7 @@ platform raspi5-qemu
 [shell] microkernel shell
 [shell] commands: help, echo, ticks, cpu, sleep, ps, services, ls, cat, mkdir, write, rm, pwd, cd, bin, exec, spawn, exit
 [shell] echo: microkernel shell
-[shell] ticks: 26
+[shell] ticks: 23
 [shell] ps:
 PID  PPID NAME      STATE     CPU LEVEL MEM     EXIT
 8    0    shell     runnable  1   user  544K    0
@@ -79,7 +79,7 @@ oa> help
 oa> echo shell input ok
 [shell] echo: shell input ok
 oa> ticks
-[shell] ticks: 155
+[shell] ticks: 119
 oa> cpu
 [shell] cpu: 1
 oa> ps
@@ -184,9 +184,9 @@ oa> spawn leak
 [shell] spawn /bin/leak pid=[oa] microkernel: task leak pid=1
 1
 oa> sleep 20
-[shell] sleep 20[leak] exit with fd open
+[shell] sleep [leak] exit with fd open
 [oa] task exit pid=1 code=0
- ms
+20 ms
 [shell] sleep ok
 oa> ls /
 [shell] ls /:
@@ -208,9 +208,9 @@ oa> spawn rofs
 [shell] spawn /bin/rofs pid=[oa] microkernel: task rofs pid=1
 1
 oa> sleep 100
-[rofs] mkdir denied
-[shell] sleep [rofs] derive denied
-100 ms
+[shell] sleep [rofs] mkdir denied
+100[rofs] derive denied
+ ms
 [rofs] child mkdir denied
 [rofs] parent mkdir allowed
 [rofs] child revoked
@@ -256,13 +256,13 @@ okoa> spawn shm
 [shell] spawn /bin/shm pid=[oa] microkernel: task shm pid=6
 [oa] microkernel: task shm-peer pid=7
 6
+oa> sleep 200
 [oa] task exit pid=7 code=0
-oa> [shm] notify ok
+[shell] sleep [shm] notify ok
 [shm-peer] async notify
 [shm-peer] async queued
-sleep 200
-[shm] peer ok cpu=[shell] sleep 0200
- ms
+200[shm] peer ok cpu= ms
+0
 [shm] page2 ok
 [shm] revoke ok
 [shm] remap denied
@@ -276,6 +276,7 @@ oa> [oa] microkernel: task clock pid=4
 [clock] microkernel clock online
 [oa] microkernel: task vfs pid=1
 [vfs] microkernel vfs online
+[svctest] block denied
 [oa] microkernel: task console pid=3
 [console] microkernel console online
 [svctest] clock ok

@@ -1,2 +1,4 @@
-vfs/vfs-fstab-unit ok 1.453s
+vfs/vfs-fstab-unit ok 1.641s
 vfs fstab tests: ok
+vfs/vfs-write-buffer-unit ok 0.641s
+vfs write buffer tests: ok

@@ -1,0 +1,6 @@
+[osa] 正在生成 OS：rk3568-z96a (metal) ...
+[osa] 解析 profile、构建组件 ...
+[osa] 构建完成：13 个组件
+[osa] 产物：E:\workspace\OS-Anything\out\rk3568-z96a\0.1.0\metal\image
+[osa] metal 镜像已生成；请按 LOAD.txt 在真机上验证
+run rk3568-z96a: compose: ok; manual: ok

@@ -4672,15 +4672,15 @@
       "description": "Raspberry Pi 5 风格 QEMU virt 上的 ARM64 微内核：用户态驱动变体，VFS 通过 block.v1 IPC 访问独立 EL0 block 服务，后者独占 virtio-blk。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 289584,
-      "sha256": "c447d8e31673ced35aa0176d0c5fa6e890e845411d081ab7befd39b544b55e58",
+      "size": 293185,
+      "sha256": "d31229e5dda59170eccfa824ec8979212f11ddf8f42cc76d76ad76684f1c2d33",
       "checksum_ok": true,
-      "preview": "previews/raspi5-microkernel-userdrivers-qemu-0.1.0-src-c447d8e3.png",
+      "preview": "previews/raspi5-microkernel-userdrivers-qemu-0.1.0-src-d31229e5.png",
       "result": {
         "ok": true,
         "status": "passed",
-        "summary": "verify-image: 142/142 expectations",
-        "generated_at": "2026-12-18T06:35:08+00:00",
+        "summary": "verify-image: 143/143 expectations",
+        "generated_at": "2026-12-18T07:34:55+00:00",
         "checks": [
           {
             "id": "compose",
@@ -4690,7 +4690,7 @@
           {
             "id": "verify",
             "ok": true,
-            "message": "verify-image: 142/142 expectations"
+            "message": "verify-image: 143/143 expectations"
           }
         ],
         "log": "raspi5-microkernel-userdrivers-qemu-0.1.0-src.tar.gz.result.log"
@@ -4807,11 +4807,29 @@
       "description": "Sunniwell Z96A RK3568 真机 bring-up：UART2 + GICv3 + generic timer PPI 27 + eMMC 读取；U-Boot loady/go 启动，串口输出 tick。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 82414,
-      "sha256": "f81e95266b3b65fa307c5d6b3d434fcb410d6727f0b23a96e62fb63cd79cb834",
+      "size": 83048,
+      "sha256": "652a52565d49361f0869f205c2acba7fe03487c380bbdb50e11b9af79013ebfb",
       "checksum_ok": true,
       "preview": null,
-      "result": null,
+      "result": {
+        "ok": true,
+        "status": "passed",
+        "summary": "run rk3568-z96a: compose: ok; manual: ok",
+        "generated_at": "2026-12-18T07:27:09+00:00",
+        "checks": [
+          {
+            "id": "compose",
+            "ok": true,
+            "message": "composed rk3568-z96a@0.1.0 for metal with baremetal/aarch64-none-elf; plan written to E:\\workspace\\OS-Anything\\out\\rk3568-z96a\\0.1.0\\metal\\plan.yml; built 13 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\rk3568-z96a\\0.1.0\\metal\\image"
+          },
+          {
+            "id": "manual",
+            "ok": true,
+            "message": "metal image built; load it on the board and check the expected serial output"
+          }
+        ],
+        "log": "rk3568-z96a-0.1.0-src.tar.gz.result.log"
+      },
       "binaries": [],
       "ok": true,
       "system": "rk3568-z96a",
@@ -4834,11 +4852,29 @@
       "description": "Raspberry Pi 5 / BCM2712 微内核 bring-up：Pi firmware 直载 kernel8.img，UART/GIC/MMU/CNTV timer/PCIe2/RP1/microSD MMC。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 257743,
-      "sha256": "e0924bdf7db8162c84e3e3deffa1cba93e0667c127720004c80bd1e81d8e2bc1",
+      "size": 260072,
+      "sha256": "9d1b57f25e868557bea11ea5a4a20d8f788a67254c9badfdc0988061eb64da98",
       "checksum_ok": true,
       "preview": null,
-      "result": null,
+      "result": {
+        "ok": true,
+        "status": "passed",
+        "summary": "run rpi5: compose: ok; manual: ok",
+        "generated_at": "2026-12-18T07:28:03+00:00",
+        "checks": [
+          {
+            "id": "compose",
+            "ok": true,
+            "message": "composed rpi5@0.1.0 for metal with microkernel/aarch64-none-elf; plan written to E:\\workspace\\OS-Anything\\out\\rpi5\\0.1.0\\metal\\plan.yml; built 36 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\rpi5\\0.1.0\\metal\\image"
+          },
+          {
+            "id": "manual",
+            "ok": true,
+            "message": "metal image built; load it on the board and check the expected serial output"
+          }
+        ],
+        "log": "rpi5-0.1.0-src.tar.gz.result.log"
+      },
       "binaries": [],
       "ok": true,
       "system": "rpi5",
@@ -6733,20 +6769,25 @@
       "description": "kernel direct 通用虚拟文件系统：vfs_node_ops_t 节点树、ramfs、挂载 OA-FS/FAT32/ext2。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 16779,
-      "sha256": "725e253e6c59677e05d893cf96c94d7b86807f29dffc2b45211fc5ce261e4ada",
+      "size": 19468,
+      "sha256": "c7745e4edf9c29b3512b190144becef63e564b6740e515a39aa918f0bf007450",
       "checksum_ok": true,
       "preview": null,
       "result": {
         "ok": true,
         "status": "passed",
-        "summary": "host tests: 1/1",
-        "generated_at": "2026-12-18T06:39:50+00:00",
+        "summary": "host tests: 2/2",
+        "generated_at": "2026-12-18T07:32:51+00:00",
         "checks": [
           {
             "id": "vfs-fstab-unit",
             "ok": true,
-            "message": "ok 1.453s"
+            "message": "ok 1.641s"
+          },
+          {
+            "id": "vfs-write-buffer-unit",
+            "ok": true,
+            "message": "ok 0.641s"
           }
         ],
         "log": "services-vfs-0.1.0-src.tar.gz.result.log"
@@ -6844,11 +6885,24 @@
       "description": "最小 Cortex-M4 裸机系统：boot-stm32 + console + USART2。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 56186,
-      "sha256": "51704ef52e688dc748e4a9e9dba11cd58e48e043a0eeaf58b76601b77c59a344",
+      "size": 56354,
+      "sha256": "c8455fb09ab88743ce6f4438c517ecdae6b2aaa85b92cb96a665d2cceeb6a354",
       "checksum_ok": true,
       "preview": null,
-      "result": null,
+      "result": {
+        "ok": true,
+        "status": "passed",
+        "summary": "manual verification passed",
+        "generated_at": "2026-12-18T07:36:15+00:00",
+        "checks": [
+          {
+            "id": "manual",
+            "ok": true,
+            "message": "target metal; boot-stm32/console-contract contract verification marked passed manually"
+          }
+        ],
+        "log": "stm32f407-hello-0.1.0-src.tar.gz.result.log"
+      },
       "binaries": [],
       "ok": true,
       "system": "stm32f407-hello",
@@ -7208,11 +7262,24 @@
       "description": "服务注册表进程：通过 IPC 提供 service.v1，负责注册、查找、owner 校验和 endpoint cap grant；核心逻辑来自 runtime/service-core 库。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 2201,
-      "sha256": "71e20e6f10c706cb623d98d7a910ef0c72d33c2f7e4015c78d4a778d2bc01ddd",
+      "size": 3349,
+      "sha256": "23944cd34aaf1507c432f4cbd42e6cfcd6cbdfc85038c722e2930f6cbf67bf79",
       "checksum_ok": true,
       "preview": null,
-      "result": null,
+      "result": {
+        "ok": true,
+        "status": "passed",
+        "summary": "host tests: 1/1",
+        "generated_at": "2026-12-18T07:32:59+00:00",
+        "checks": [
+          {
+            "id": "service-auth-unit",
+            "ok": true,
+            "message": "ok 1.328s"
+          }
+        ],
+        "log": "system-service-0.1.0-src.tar.gz.result.log"
+      },
       "binaries": [],
       "ok": true,
       "component": "service",
@@ -8419,11 +8486,11 @@
       "id": "svctest",
       "name": "svctest",
       "version": "0.1.0",
-      "description": "服务生命周期测试：依次重启 clock、vfs、console，验证客户端重新获取 cap 后旧端点仍可恢复使用。",
+      "description": "服务生命周期与授权测试：重启 clock/vfs/console，验证普通应用可访问通用服务且 block 服务请求被拒绝。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 1259,
-      "sha256": "928d6d6538293f29e29be6c11d19eb4a69a91df3706e44ae7f156379bb848211",
+      "size": 1328,
+      "sha256": "cdfeba0572b61a9b627519e74bb486ee75eb75479f3cb8306fe2122ca15cec75",
       "checksum_ok": true,
       "preview": null,
       "result": null,
