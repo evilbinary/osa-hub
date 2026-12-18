@@ -190,6 +190,7 @@
     return {
       families: stringList(compat.families),
       domain: stringList(compat.domain),
+      isa: stringList(compat.isa),
     };
   }
 
@@ -251,6 +252,7 @@
       pkg.system,
       ...compatibilityOf(pkg).families,
       ...compatibilityOf(pkg).domain,
+      ...compatibilityOf(pkg).isa,
       ...(pkg.targets || []),
       ...(pkg.provides || []),
       ...(pkg.requires || []),
@@ -508,6 +510,9 @@
       }
       if (compat.domain.length) {
         meta.appendChild(el("span", "chip chip-compat", `domain: ${compat.domain.join(", ")}`));
+      }
+      if (compat.isa.length) {
+        meta.appendChild(el("span", "chip chip-compat", `isa: ${compat.isa.join(", ")}`));
       }
     }
     if (meta.childElementCount) card.appendChild(meta);
@@ -906,6 +911,9 @@
       }
       if (compat.domain.length) {
         definition(grid, "Domain", compat.domain.join(", "));
+      }
+      if (compat.isa.length) {
+        definition(grid, "ISA", compat.isa.join(", "));
       }
     }
     box.appendChild(grid);
