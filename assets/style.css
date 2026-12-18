@@ -810,6 +810,7 @@ select {
 .theme-blue { --theme-accent: var(--accent); --theme-soft: var(--accent-soft); }
 .theme-green { --theme-accent: var(--green); --theme-soft: var(--green-soft); }
 .theme-pink { --theme-accent: var(--pink); --theme-soft: var(--pink-soft); }
+.theme-red { --theme-accent: var(--danger); --theme-soft: var(--danger-soft); }
 
 .theme-top {
   display: flex;

@@ -1,0 +1,60 @@
+[osa] 正在生成 OS：moss-550w (qemu) ...
+[osa] 解析 profile、构建组件 ...
+[osa] 源码未变化，跳过构建（缓存命中）
+[osa] 产物：E:\workspace\OS-Anything\out\moss-550w\0.1.0\qemu\image
+[osa] 启动 QEMU 验证（7 条断言）...
+[osa] verify-image: 7/7 expectations
+verify-image: 7/7 expectations
+
+   ____  _____     _    
+  / __ \/ ____|   / \   
+ | |  | | (___   / _ \  
+ | |__| |\___ \ / ___ \ 
+  \____/|_____//_/   \_\
+
+OS-Anything 0.1.0
+system   moss-550w
+project  https://github.com/evilbinary/OS-Anything
+author   evilbinary <rootntsd@gmail.com>
+board    Raspberry Pi 5 (QEMU virt)
+firmware QEMU
+cpu      Cortex-A76 x2 @ virtual
+memory   1024 MiB usable
+timer    62 MHz
+platform raspi5-qemu
+
+[oa] kernel-posix
+[oa] pmm ok, free pages=261799
+[oa] mmu ok, translate=1075146752
+[oa] block capacity=196608
+[oa] block counter=5
+[oa] ELF entry=1207959552, segments=2
+[oa] processes=1
+[oa] smp mmu ok
+[oa] smp gic ok
+[oa] smp cpu1 ready
+[oa] smp cpu1 id 1
+[oa] smp ipi ok
+[oa] smp timer ok
+[oa] smp lock ok
+[oa] timer IRQ 4 Hz, scheduling user processes
+
+      __  __  ___  ___  ___
+     |  \/  |/ _ \/ __|/ __|
+     | |\/| | (_) \__ \__ \
+     |_|  |_|\___/|___/|___/
+       550W QUANTUM COMPUTER
+
+[moss] 550W 量子计算机已唤醒
+[moss] 550W 您的 MOSS 系统正在生成中
+[moss] 加载量子核心 ... OK
+[moss] 构建记忆矩阵 ... OK
+[moss] 校准行星发动机 ... OK
+[moss] 挂载个人终端 ... OK
+[moss] 生成进度 [####################] 100%
+[moss] 550W 您的 MOSS 系统已生成
+[moss] MOSS: 您好，我是 MOSS。愿人类文明延续。
+[pid 1] exit
+[oa] all processes exited
+[pid 1] code 0
+screenshot: preview.png

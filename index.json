@@ -4,9 +4,9 @@
   "repository": "https://github.com/evilbinary/osa-hub.git",
   "source_repository": "https://github.com/evilbinary/OS-Anything.git",
   "counts": {
-    "total": 181,
-    "system": 18,
-    "component": 163
+    "total": 183,
+    "system": 19,
+    "component": 164
   },
   "packages": [
     {
@@ -4201,6 +4201,95 @@
       "toolchain": "rust",
       "profile": "profiles/learning-os-rust-host/system.yml",
       "source_path": "profiles/learning-os-rust-host"
+    },
+    {
+      "package": "moss-550w-0.1.0-src.tar.gz",
+      "download": "moss-550w-0.1.0-src.tar.gz",
+      "checksum": "moss-550w-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "System",
+      "id": "moss-550w",
+      "name": "moss-550w",
+      "version": "0.1.0",
+      "description": "550W / MOSS 主题案例 OS：ARM64 QEMU 上启动 kernel-posix，生成 MOSS 系统并输出“550W 您的 MOSS 系统正在生成中”。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 285075,
+      "sha256": "b7a96ba168cd3cbc646cba0eca31222f856e99ee033196d123ba306622cd5ae4",
+      "checksum_ok": true,
+      "preview": "previews/moss-550w-0.1.0-src-b7a96ba1.png",
+      "result": {
+        "ok": true,
+        "status": "passed",
+        "summary": "verify-image: 7/7 expectations",
+        "generated_at": "2026-12-18T03:39:08+00:00",
+        "checks": [
+          {
+            "id": "compose",
+            "ok": true,
+            "message": "composed moss-550w@0.1.0 for qemu with baremetal/aarch64-none-elf; plan written to E:\\workspace\\OS-Anything\\out\\moss-550w\\0.1.0\\qemu\\plan.yml; built 28 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\moss-550w\\0.1.0\\qemu\\image (cached: sources unchanged)"
+          },
+          {
+            "id": "verify",
+            "ok": true,
+            "message": "verify-image: 7/7 expectations"
+          }
+        ],
+        "log": "moss-550w-0.1.0-src.tar.gz.result.log"
+      },
+      "binaries": [],
+      "ok": true,
+      "system": "moss-550w",
+      "target": "qemu",
+      "family": "baremetal@0.1",
+      "platform": "raspi5-qemu",
+      "toolchain": "aarch64-none-elf",
+      "profile": "profiles/moss-550w/system.yml",
+      "source_path": "profiles/moss-550w"
+    },
+    {
+      "package": "moss-splash-0.1.0-src.tar.gz",
+      "download": "moss-splash-0.1.0-src.tar.gz",
+      "checksum": "moss-splash-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "moss-splash",
+      "name": "moss-splash",
+      "version": "0.1.0",
+      "description": "550W / MOSS 主题开机案例：输出量子计算机启动进度与“550W 您的 MOSS 系统正在生成中”。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 1185,
+      "sha256": "d9b5cffdd3e4f154517ed2f4b230a84804db43e27439a30efcc27595b191e383",
+      "checksum_ok": true,
+      "preview": null,
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "moss-splash",
+      "component_ref": "user/moss-splash",
+      "component_path": "components/user/moss-splash",
+      "source_path": "components/user/moss-splash",
+      "role": "app",
+      "language": "c",
+      "targets": [
+        "qemu"
+      ],
+      "target": "qemu",
+      "provides": [],
+      "requires": [],
+      "compatibility": {
+        "families": [
+          "baremetal"
+        ],
+        "domain": [
+          "process"
+        ],
+        "isa": [
+          "armv8a"
+        ]
+      },
+      "install_command": "osa install moss-splash@0.1.0"
     },
     {
       "package": "platform-board-rk3568-0.1.0-src.tar.gz",

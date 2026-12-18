@@ -123,6 +123,28 @@
         return /driver|display|audio|sound|net|tcpip|tls|usb|gpio|platform|board|spi|i2c|uart|sdcard|mmc|block|vfs|fat32|ext2|oafs|shell|console|input|keyboard|mouse/.test(text);
       },
     },
+    {
+      id: "moss",
+      name: "MOSS · 550W",
+      icon: "◉",
+      accent: "red",
+      tagline: "复刻《流浪地球》550W 量子计算机：开机生成 MOSS，并显示“550W 您的 MOSS 系统正在生成中”。",
+      prompt: "550W 您的 MOSS 系统正在生成中：做一个 MOSS 主题的量子计算机 OS",
+      keywords: ["moss", "550w", "流浪地球", "量子", "生成中", "moss-550w"],
+      match(pkg) {
+        const name = normalize(pkg.name);
+        const text = searchText(pkg);
+        if (pkg.kind === "System") {
+          return name.includes("moss") || text.includes("moss") || text.includes("550w");
+        }
+        return (
+          /moss-550w-splash|moss-splash/.test(name) ||
+          /^(libuser|musl|lwip|kernel-posix|syscall-posix|uart-pl011|virtio-blk|services-vfs)$/.test(name) ||
+          text.includes("moss") ||
+          text.includes("550w")
+        );
+      },
+    },
   ];
 
   const $ = (id) => document.getElementById(id);
