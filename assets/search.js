@@ -29,6 +29,22 @@
     return String(value ?? "").toLowerCase();
   }
 
+  function stringList(value) {
+    if (Array.isArray(value)) {
+      return value.map((item) => String(item ?? "").trim()).filter(Boolean);
+    }
+    const text = String(value ?? "").trim();
+    return text ? [text] : [];
+  }
+
+  function compatibilityOf(pkg) {
+    const compat = pkg && typeof pkg.compatibility === "object" ? pkg.compatibility : {};
+    return {
+      families: stringList(compat.families),
+      domain: stringList(compat.domain),
+    };
+  }
+
   function assetUrl(name) {
     const text = String(name || "");
     if (/^https?:\/\//i.test(text)) return text;
@@ -85,6 +101,8 @@
       pkg.component_path,
       pkg.profile,
       pkg.system,
+      ...compatibilityOf(pkg).families,
+      ...compatibilityOf(pkg).domain,
       ...(pkg.targets || []),
       ...(pkg.provides || []),
       ...(pkg.requires || []),
@@ -318,6 +336,13 @@
     } else {
       if (pkg.language) meta.appendChild(el("span", "chip", pkg.language));
       if (pkg.role) meta.appendChild(el("span", "chip", pkg.role));
+      const compat = compatibilityOf(pkg);
+      if (compat.families.length) {
+        meta.appendChild(el("span", "chip chip-compat", `family: ${compat.families.join(", ")}`));
+      }
+      if (compat.domain.length) {
+        meta.appendChild(el("span", "chip chip-compat", `domain: ${compat.domain.join(", ")}`));
+      }
     }
     if (meta.childElementCount) card.appendChild(meta);
 
@@ -527,6 +552,13 @@
       definition(grid, "Role", pkg.role);
       definition(grid, "Language", pkg.language);
       definition(grid, "Targets", (pkg.targets || []).join(", "));
+      const compat = compatibilityOf(pkg);
+      if (compat.families.length) {
+        definition(grid, "Families", compat.families.join(", "));
+      }
+      if (compat.domain.length) {
+        definition(grid, "Domain", compat.domain.join(", "));
+      }
     }
     box.appendChild(grid);
 
