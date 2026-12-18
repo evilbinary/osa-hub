@@ -1,13 +1,4 @@
-libuser/libuser-core-unit ok 0.976s
+libuser/libuser-core-unit ok 0.218s
 libuser core tests: ok
-libuser/libuser-ipc-fs-unit FAIL 0s
-compile failed
-Undefined symbols for architecture x86_64:
-  "_mk_cap_token", referenced from:
-      _fs_bulk_ensure in fs-d06b2b.o
-  "_mk_shm_create", referenced from:
-      _fs_bulk_ensure in fs-d06b2b.o
-  "_mk_shm_map", referenced from:
-      _fs_bulk_ensure in fs-d06b2b.o
-ld: symbol(s) not found for architecture x86_64
-clang: error: linker command failed with exit code 1 (use -v to see invocation)
+libuser/libuser-ipc-fs-unit ok 0.522s
+libuser ipc fs tests: ok

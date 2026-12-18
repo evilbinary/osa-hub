@@ -3,20 +3,20 @@
   "kind": "Component",
   "name": "vfs",
   "version": "0.1.0",
-  "ok": true,
-  "status": "passed",
-  "summary": "host tests: 2/2",
-  "generated_at": "2026-12-18T07:32:51+00:00",
+  "ok": false,
+  "status": "failed",
+  "summary": "host tests: 1/2",
+  "generated_at": "2026-12-18T18:10:01+00:00",
   "checks": [
     {
       "id": "vfs-fstab-unit",
       "ok": true,
-      "message": "ok 1.641s"
+      "message": "ok 0.463s"
     },
     {
       "id": "vfs-write-buffer-unit",
-      "ok": true,
-      "message": "ok 0.641s"
+      "ok": false,
+      "message": "FAIL 0s"
     }
   ]
 }

@@ -3,20 +3,20 @@
   "kind": "Component",
   "name": "libuser",
   "version": "0.1.0",
-  "ok": false,
-  "status": "failed",
-  "summary": "host tests: 1/2",
-  "generated_at": "2026-12-18T18:09:15+00:00",
+  "ok": true,
+  "status": "passed",
+  "summary": "host tests: 2/2",
+  "generated_at": "2026-12-18T18:10:01+00:00",
   "checks": [
     {
       "id": "libuser-core-unit",
       "ok": true,
-      "message": "ok 0.976s"
+      "message": "ok 0.218s"
     },
     {
       "id": "libuser-ipc-fs-unit",
-      "ok": false,
-      "message": "FAIL 0s"
+      "ok": true,
+      "message": "ok 0.522s"
     }
   ]
 }
