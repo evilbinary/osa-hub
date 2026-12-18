@@ -1,0 +1,17 @@
+[osa] 正在生成 OS：esp32-qemu (qemu) ...
+[osa] 解析 profile、构建组件 ...
+[osa] 源码未变化，跳过构建（缓存命中）
+[osa] 产物：E:\workspace\OS-Anything\out\esp32-qemu\0.1.0\qemu\image
+[osa] 启动 QEMU 验证（7 条断言）...
+[osa] verify-image: 7/7 expectations
+verify-image: 7/7 expectations
+Not initializing SPI Flash
+Warning: both -bios and -kernel arguments specified. Only loading the the -kernel file.
+[oa] esp32 qemu boot
+[oa] kernel
+[oa] irq ready
+[oa] pmm ok, free pages=53
+[oa] pmm alloc ok
+[oa] mmu ok
+[oa] timer irq 4 Hz
+screenshot: preview.png

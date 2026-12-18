@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "kind": "System",
+  "name": "esp32-qemu",
+  "version": "0.1.0",
+  "ok": true,
+  "status": "passed",
+  "summary": "verify-image: 7/7 expectations",
+  "generated_at": "2026-12-18T10:13:37+00:00",
+  "checks": [
+    {
+      "id": "compose",
+      "ok": true,
+      "message": "composed esp32-qemu@0.1.0 for qemu with baremetal/xtensa-esp32-elf; plan written to E:\\workspace\\OS-Anything\\out\\esp32-qemu\\0.1.0\\qemu\\plan.yml; built 11 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\esp32-qemu\\0.1.0\\qemu\\image (cached: sources unchanged)"
+    },
+    {
+      "id": "verify",
+      "ok": true,
+      "message": "verify-image: 7/7 expectations"
+    }
+  ],
+  "preview_generated": true
+}

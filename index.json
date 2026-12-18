@@ -4,9 +4,9 @@
   "repository": "https://github.com/evilbinary/osa-hub.git",
   "source_repository": "https://github.com/evilbinary/OS-Anything.git",
   "counts": {
-    "total": 187,
-    "system": 19,
-    "component": 168
+    "total": 194,
+    "system": 20,
+    "component": 174
   },
   "packages": [
     {
@@ -221,6 +221,48 @@
         "isa": []
       },
       "install_command": "osa install boot-armv8a-raspi3@0.1.0"
+    },
+    {
+      "package": "boot-boot-esp32-qemu-0.1.0-src.tar.gz",
+      "download": "boot-boot-esp32-qemu-0.1.0-src.tar.gz",
+      "checksum": "boot-boot-esp32-qemu-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "boot-esp32-qemu",
+      "name": "boot-esp32-qemu",
+      "version": "0.1.0",
+      "description": "QEMU esp32 启动入口（-kernel ELF）：Xtensa LX6 IRAM 全段链接、栈/BSS 初始化、UART0 和 ESP32 平台信息，跳转通用 baremetal kernel。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 1875,
+      "sha256": "657a2e065adf2f50465cdf11d13e4355f8ef4a608aff76204656771561479bb7",
+      "checksum_ok": true,
+      "preview": null,
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "boot-esp32-qemu",
+      "component_ref": "boot/boot-esp32-qemu",
+      "component_path": "components/boot/boot-esp32-qemu",
+      "source_path": "components/boot/boot-esp32-qemu",
+      "role": "boot",
+      "language": "c",
+      "targets": [
+        "qemu"
+      ],
+      "target": "qemu",
+      "provides": [
+        "boot.esp32-qemu"
+      ],
+      "requires": [
+        "kernel.v1"
+      ],
+      "compatibility": {
+        "families": [],
+        "domain": [],
+        "isa": []
+      },
+      "install_command": "osa install boot-esp32-qemu@0.1.0"
     },
     {
       "package": "boot-boot-multiboot-0.1.0-src.tar.gz",
@@ -1215,6 +1257,56 @@
       "install_command": "osa install hda@0.1.0"
     },
     {
+      "package": "drivers-intc-esp32-0.1.0-src.tar.gz",
+      "download": "drivers-intc-esp32-0.1.0-src.tar.gz",
+      "checksum": "drivers-intc-esp32-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "intc-esp32",
+      "name": "intc-esp32",
+      "version": "0.1.0",
+      "description": "ESP32 / ESP32-C3 最小中断控制器后端：为通用 kernel 提供 irq-controller.v1 接口（bring-up 阶段无外部中断路由）。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 1251,
+      "sha256": "18c592395e7406513b821cdf9159fad65fa22a7dc411fbed9495a1bce83ba5c1",
+      "checksum_ok": true,
+      "preview": null,
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "intc-esp32",
+      "component_ref": "drivers/intc-esp32",
+      "component_path": "components/drivers/intc-esp32",
+      "source_path": "components/drivers/intc-esp32",
+      "role": "driver",
+      "language": "c",
+      "targets": [
+        "qemu",
+        "metal"
+      ],
+      "target": "qemu,metal",
+      "provides": [
+        "irq-controller.v1"
+      ],
+      "requires": [
+        "cpu.v1"
+      ],
+      "compatibility": {
+        "families": [
+          "baremetal"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "rv32imc",
+          "esp32"
+        ]
+      },
+      "install_command": "osa install intc-esp32@0.1.0"
+    },
+    {
       "package": "drivers-intc-i8259-0.1.0-src.tar.gz",
       "download": "drivers-intc-i8259-0.1.0-src.tar.gz",
       "checksum": "drivers-intc-i8259-0.1.0-src.tar.gz.sha256",
@@ -1875,6 +1967,56 @@
       "install_command": "osa install timer-bcm2836@0.1.0"
     },
     {
+      "package": "drivers-timer-esp32-0.1.0-src.tar.gz",
+      "download": "drivers-timer-esp32-0.1.0-src.tar.gz",
+      "checksum": "drivers-timer-esp32-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "timer-esp32",
+      "name": "timer-esp32",
+      "version": "0.1.0",
+      "description": "ESP32 / ESP32-C3 QEMU bring-up 最小 timer 后端：提供 timer.v1 的 timer_init_with_irq/timer_backend_init 契约，占位等待硬件 TIMG 中断接入。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 1022,
+      "sha256": "0a307fc0130c8a6165280e4da2ef3da65601ed7aa4e7907c714107371c75cc55",
+      "checksum_ok": true,
+      "preview": null,
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "timer-esp32",
+      "component_ref": "drivers/timer-esp32",
+      "component_path": "components/drivers/timer-esp32",
+      "source_path": "components/drivers/timer-esp32",
+      "role": "driver",
+      "language": "c",
+      "targets": [
+        "qemu",
+        "metal"
+      ],
+      "target": "qemu,metal",
+      "provides": [],
+      "requires": [
+        "timer.v1",
+        "irq.v1",
+        "cpu.v1"
+      ],
+      "compatibility": {
+        "families": [
+          "baremetal"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "rv32imc",
+          "esp32"
+        ]
+      },
+      "install_command": "osa install timer-esp32@0.1.0"
+    },
+    {
       "package": "drivers-timer-pit-0.1.0-src.tar.gz",
       "download": "drivers-timer-pit-0.1.0-src.tar.gz",
       "checksum": "drivers-timer-pit-0.1.0-src.tar.gz.sha256",
@@ -2068,6 +2210,55 @@
         ]
       },
       "install_command": "osa install uart-dw-apb@0.1.0"
+    },
+    {
+      "package": "drivers-uart-esp32-0.1.0-src.tar.gz",
+      "download": "drivers-uart-esp32-0.1.0-src.tar.gz",
+      "checksum": "drivers-uart-esp32-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "uart-esp32",
+      "name": "uart-esp32",
+      "version": "0.1.0",
+      "description": "ESP32 UART0 @ 0x3ff40000 与 ESP32-C3 UART0 @ 0x60000000 轮询串口驱动，提供 serial.v1（QEMU APB FIFO 模型）。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 1904,
+      "sha256": "26d6b334648dd6b60b79a8e1efceda8fd06417666c3c2faecfa10a925bf9ad58",
+      "checksum_ok": true,
+      "preview": null,
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "uart-esp32",
+      "component_ref": "drivers/uart-esp32",
+      "component_path": "components/drivers/uart-esp32",
+      "source_path": "components/drivers/uart-esp32",
+      "role": "driver",
+      "language": "c",
+      "targets": [
+        "qemu",
+        "metal"
+      ],
+      "target": "qemu,metal",
+      "provides": [
+        "serial.v1"
+      ],
+      "requires": [],
+      "compatibility": {
+        "families": [
+          "baremetal",
+          "microkernel"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "rv32imc",
+          "esp32"
+        ]
+      },
+      "install_command": "osa install uart-esp32@0.1.0"
     },
     {
       "package": "drivers-uart-ns16550-0.1.0-src.tar.gz",
@@ -2515,6 +2706,51 @@
       "install_command": "osa install xhci@0.1.0"
     },
     {
+      "package": "esp32-qemu-0.1.0-src.tar.gz",
+      "download": "esp32-qemu-0.1.0-src.tar.gz",
+      "checksum": "esp32-qemu-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "System",
+      "id": "esp32-qemu",
+      "name": "esp32-qemu",
+      "version": "0.1.0",
+      "description": "ESP32（Xtensa LX6）QEMU 最小 baremetal 内核：Espressif QEMU esp32 + UART0 + PMM + nommu + timer bring-up 后端。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 103220,
+      "sha256": "cbe15be2064c06144aa8faf41d7fd98328ca1b79d02e5ed8e555e4000090a13b",
+      "checksum_ok": true,
+      "preview": "previews/esp32-qemu-0.1.0-src-cbe15be2.png",
+      "result": {
+        "ok": true,
+        "status": "passed",
+        "summary": "verify-image: 7/7 expectations",
+        "generated_at": "2026-12-18T10:13:37+00:00",
+        "checks": [
+          {
+            "id": "compose",
+            "ok": true,
+            "message": "composed esp32-qemu@0.1.0 for qemu with baremetal/xtensa-esp32-elf; plan written to E:\\workspace\\OS-Anything\\out\\esp32-qemu\\0.1.0\\qemu\\plan.yml; built 11 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\esp32-qemu\\0.1.0\\qemu\\image (cached: sources unchanged)"
+          },
+          {
+            "id": "verify",
+            "ok": true,
+            "message": "verify-image: 7/7 expectations"
+          }
+        ],
+        "log": "esp32-qemu-0.1.0-src.tar.gz.result.log"
+      },
+      "binaries": [],
+      "ok": true,
+      "system": "esp32-qemu",
+      "target": "qemu",
+      "family": "baremetal@0.1",
+      "platform": "esp32-qemu",
+      "toolchain": "xtensa-esp32-elf",
+      "profile": "profiles/esp32-qemu/system.yml",
+      "source_path": "profiles/esp32-qemu"
+    },
+    {
       "package": "kernel-aspace-arm64-0.1.0-src.tar.gz",
       "download": "kernel-aspace-arm64-0.1.0-src.tar.gz",
       "checksum": "kernel-aspace-arm64-0.1.0-src.tar.gz.sha256",
@@ -2578,8 +2814,8 @@
       "description": "内核安全能力表：按 pid/type/object 维护 rights、parent token、派生和递归撤销；IPC/IRQ/SHM 共用。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 3697,
-      "sha256": "5d6ac75173859b456317f3f43d30d04c4fd6c3eb4bb6c49f5eff0a3b180ca743",
+      "size": 3728,
+      "sha256": "3d52921a874fd1924c667376d6e73df6c816c4e973d1c0261b7fac3151e92960",
       "checksum_ok": true,
       "preview": null,
       "result": {
@@ -2627,6 +2863,8 @@
           "armv7a",
           "armv8a",
           "rv64gc",
+          "rv32imc",
+          "esp32",
           "i686",
           "x86_64"
         ]
@@ -2645,8 +2883,8 @@
       "description": "多架构 CPU 原语：按 platform.arch 选择 arm64 / riscv64 / x86_64 / arm 实现，提供 cpu.v1；arm 同时支持 ARMv5TE（ARM926）与 ARMv7-A（Cortex-A7/A9）。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 3609,
-      "sha256": "f779ae1403b474962c4391c0b32185b9627fee67831884ec1bcf20e6cde0c8af",
+      "size": 3971,
+      "sha256": "294c38d610869d5c200573e57fddde330993f2d8d9c14128b707b48d17988d38",
       "checksum_ok": true,
       "preview": null,
       "result": null,
@@ -2680,6 +2918,8 @@
           "armv7a",
           "armv8a",
           "rv64gc",
+          "rv32imc",
+          "esp32",
           "i686",
           "x86_64"
         ]
@@ -3032,6 +3272,55 @@
       "install_command": "osa install exception-x86-64@0.1.0"
     },
     {
+      "package": "kernel-exception-xtensa-0.1.0-src.tar.gz",
+      "download": "kernel-exception-xtensa-0.1.0-src.tar.gz",
+      "checksum": "kernel-exception-xtensa-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "exception-xtensa",
+      "name": "exception-xtensa",
+      "version": "0.1.0",
+      "description": "ESP32 Xtensa LX6 异常入口适配：exception.v1 最小分发、帧构造和异常开关，用于早期 bring-up。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 1329,
+      "sha256": "ba04031cc991ea4da9a38d26b00d374c9d5e22a42595bd30ff6bd5fc9fe874df",
+      "checksum_ok": true,
+      "preview": null,
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "exception-xtensa",
+      "component_ref": "kernel/exception-xtensa",
+      "component_path": "components/kernel/exception-xtensa",
+      "source_path": "components/kernel/exception-xtensa",
+      "role": "kernel",
+      "language": "c",
+      "targets": [
+        "qemu",
+        "metal"
+      ],
+      "target": "qemu,metal",
+      "provides": [
+        "exception.v1"
+      ],
+      "requires": [
+        "cpu.v1"
+      ],
+      "compatibility": {
+        "families": [
+          "baremetal"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "esp32"
+        ]
+      },
+      "install_command": "osa install exception-xtensa@0.1.0"
+    },
+    {
       "package": "kernel-ipc-0.1.0-src.tar.gz",
       "download": "kernel-ipc-0.1.0-src.tar.gz",
       "checksum": "kernel-ipc-0.1.0-src.tar.gz.sha256",
@@ -3096,8 +3385,8 @@
       "description": "可移植 IRQ 核心：注册、分发、使能和 EOI，提供 irq.v1。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 1873,
-      "sha256": "0e3a1b58c4f26e6fc967152a328d3256ff0de238c614575da294249eef7cfd1d",
+      "size": 1904,
+      "sha256": "39e3e86283437ddd418b506fe3170ff62c9d0d892a58234eaed8b1ccede0a2a1",
       "checksum_ok": true,
       "preview": null,
       "result": null,
@@ -3134,6 +3423,8 @@
           "armv7a",
           "armv8a",
           "rv64gc",
+          "rv32imc",
+          "esp32",
           "i686",
           "x86_64"
         ]
@@ -3152,8 +3443,8 @@
       "description": "通用 baremetal 内核主体：从 boot_info 接管，初始化 serial/irq/pmm/mmu/timer；板级地址由 boot/platform/driver 提供。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 2596,
-      "sha256": "ef3192644e8b35e4469fc1e8b21392104b08a9ad067b1d6c44b55db2d6abe787",
+      "size": 2630,
+      "sha256": "288c10c349bc04c94e0eb054359b60d0d3960472bb1869d6839ac9bb529e5cb7",
       "checksum_ok": true,
       "preview": null,
       "result": null,
@@ -3195,6 +3486,8 @@
           "armv7a",
           "armv8a",
           "rv64gc",
+          "rv32imc",
+          "esp32",
           "i686",
           "x86_64"
         ]
@@ -3534,6 +3827,55 @@
       "install_command": "osa install mmu-armv8a@0.1.0"
     },
     {
+      "package": "kernel-mmu-nommu-0.1.0-src.tar.gz",
+      "download": "kernel-mmu-nommu-0.1.0-src.tar.gz",
+      "checksum": "kernel-mmu-nommu-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "mmu-nommu",
+      "name": "mmu-nommu",
+      "version": "0.1.0",
+      "description": "无 MMU/无分页架构的最小 mmu.v1 后端：identity translate、enable/disable 为 no-op，用于 ESP32/ESP32-C3 bring-up。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 926,
+      "sha256": "050b6d217ccd981cfe9c3f214eb17ada254f549c7f457bb0f105f07c127b32c6",
+      "checksum_ok": true,
+      "preview": null,
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "mmu-nommu",
+      "component_ref": "kernel/mmu-nommu",
+      "component_path": "components/kernel/mmu-nommu",
+      "source_path": "components/kernel/mmu-nommu",
+      "role": "kernel",
+      "language": "c",
+      "targets": [
+        "qemu",
+        "metal"
+      ],
+      "target": "qemu,metal",
+      "provides": [
+        "mmu.v1"
+      ],
+      "requires": [],
+      "compatibility": {
+        "families": [
+          "baremetal",
+          "microkernel"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "rv32imc",
+          "esp32"
+        ]
+      },
+      "install_command": "osa install mmu-nommu@0.1.0"
+    },
+    {
       "package": "kernel-mmu-riscv64-0.1.0-src.tar.gz",
       "download": "kernel-mmu-riscv64-0.1.0-src.tar.gz",
       "checksum": "kernel-mmu-riscv64-0.1.0-src.tar.gz.sha256",
@@ -3755,8 +4097,8 @@
       "description": "物理页分配器：按 oa_mem_map_t 动态管理可用 RAM；内核/DTB 为 reserved 区域，metadata 自动放入空闲页。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 2648,
-      "sha256": "6ffae718d2c1a9ea8cd710de5ffcd74ae2f678ab5b301e7feb2a1d9a2c1f0f6d",
+      "size": 2694,
+      "sha256": "d7c035be192196808e9bf06da1d03a93838db2c58700a030eeb67c4108bd800c",
       "checksum_ok": true,
       "preview": null,
       "result": null,
@@ -3790,6 +4132,8 @@
           "armv7a",
           "armv8a",
           "rv64gc",
+          "rv32imc",
+          "esp32",
           "i686",
           "x86_64"
         ]
@@ -4020,8 +4364,8 @@
       "description": "可移植 tick 核心：频率、ticks、handler 和启停，硬件 ISR 或 sim 循环驱动。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 1262,
-      "sha256": "6211cb79ff3e8948e2e190cb372f3010974841d74d97759d96fd4b6bff203af1",
+      "size": 1292,
+      "sha256": "01c8eb43daacfecbfa0fe4ae13381ba8f9d147916f3619c1b3e8a55b6832311d",
       "checksum_ok": true,
       "preview": null,
       "result": null,
@@ -4056,6 +4400,8 @@
           "armv7a",
           "armv8a",
           "rv64gc",
+          "rv32imc",
+          "esp32",
           "i686",
           "x86_64"
         ]
@@ -5258,8 +5604,8 @@
       "description": "freestanding C runtime 实现：遵循 system/shared/libs/libc/libc.v1.yml 的 mem/string 标准，供裸机内核和 firmware 链接。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 1613,
-      "sha256": "a854df838a400a9a03acfb1591f8b45eaea7cadb7b21f62316a7459254c0924c",
+      "size": 1629,
+      "sha256": "ed925e06f7b669532a836dfdc84379ede895bb82c8d37d46225c3647e1135901",
       "checksum_ok": true,
       "preview": null,
       "result": null,
