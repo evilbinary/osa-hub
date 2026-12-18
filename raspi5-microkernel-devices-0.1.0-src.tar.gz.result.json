@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "kind": "System",
+  "name": "raspi5-microkernel-devices",
+  "version": "0.1.0",
+  "ok": true,
+  "status": "passed",
+  "summary": "verify-image: 79/79 expectations",
+  "generated_at": "2026-12-18T07:18:39+00:00",
+  "checks": [
+    {
+      "id": "compose",
+      "ok": true,
+      "message": "composed raspi5-microkernel-devices@0.1.0 for qemu with microkernel/aarch64-none-elf; plan written to E:\\workspace\\OS-Anything\\out\\raspi5-microkernel-devices\\0.1.0\\qemu\\plan.yml; built 27 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\raspi5-microkernel-devices\\0.1.0\\qemu\\image"
+    },
+    {
+      "id": "verify",
+      "ok": true,
+      "message": "verify-image: 79/79 expectations"
+    }
+  ],
+  "preview_generated": false
+}

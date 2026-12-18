@@ -1,0 +1,190 @@
+[osa] 正在生成 OS：raspi5-microkernel-devices (qemu) ...
+[osa] 解析 profile、构建组件 ...
+[osa] 构建完成：27 个组件
+[osa] 产物：E:\workspace\OS-Anything\out\raspi5-microkernel-devices\0.1.0\qemu\image
+[osa] 启动 QEMU 验证（79 条断言）...
+[osa] verify-image: 79/79 expectations
+verify-image: 79/79 expectations
+
+   ____  _____     _    
+  / __ \/ ____|   / \   
+ | |  | | (___   / _ \  
+ | |__| |\___ \ / ___ \ 
+  \____/|_____//_/   \_\
+
+OS-Anything 0.1.0
+system   raspi5-microkernel-devices
+project  https://github.com/evilbinary/OS-Anything
+author   evilbinary <rootntsd@gmail.com>
+board    Raspberry Pi 5 (QEMU virt)
+firmware QEMU
+cpu      Cortex-A76 x2 @ virtual
+memory   1024 MiB usable
+timer    62 MHz
+platform raspi5-qemu
+
+[oa] microkernel: boot
+[    0.002731] [INFO] microkernel: ram=1024 MiB cpus=2
+[oa] microkernel: task init pid=1
+[oa] mk smp mmu ok
+[oa] mk smp gic ok
+[oa] mk smp cpu1 ready
+[oa] mk smp cpu1 id 1
+[oa] mk smp ipi ok
+[oa] mk smp user cpu1
+[oa] microkernel: task service pid=2
+[oa] microkernel: task console pid=3
+[console] microkernel console online
+[oa] microkernel: task clock pid=4
+[oa] microkernel: task block pid=5
+[clock] microkernel clock online
+[oa] microkernel: task block2 pid=6
+[oa] microkernel: task vfs pid=7
+[block2] block service online
+[oa] microkernel: task worker pid=8
+[block] block service online
+[oa] microkernel: task shell pid=9
+[block2] capacity 131072 sectors
+[oa] microkernel: task captest pid=10
+[block] capacity 32768 sectors
+[worker] microkernel client online
+[block] capacity 16384 sectors
+[captest] try wait ok
+[init] microkernel service manager
+[worker] client exiting
+[captest] cap transfer ok
+[oa] task exit pid=8 code=0
+[init] console ipc online
+[captest] revoke cascade ok
+[init] clock ticks [oa] task exit pid=10 code=0
+7
+[vfs] microkernel vfs online
+[init] clock sleep ok
+[init] ipc call/reply ok
+[init] services ready
+[init] starting shell
+[oa] task exit pid=1 code=0
+[shell] services online
+[shell] microkernel shell
+[shell] commands: help, echo, ticks, cpu, sleep, ps, services, ls, cat, mkdir, write, rm, pwd, cd, bin, exec, spawn, exit
+[shell] echo: microkernel shell
+[shell] ticks: 29
+[shell] ps:
+PID  PPID NAME      STATE     CPU LEVEL MEM     EXIT
+9    0    shell     runnable  1   user  544K    0
+7    0    vfs       blocked   0   user  284K    0
+6    0    block2    blocked   0   user  76K     0
+5    0    block     blocked   0   user  76K     0
+4    0    clock     blocked   0   user  24K     0
+3    0    console   blocked   0   user  16K     0
+2    0    service   blocked   0   user  20K     0
+[shell] ready
+oa> ps
+[shell] ps:
+PID  PPID NAME      STATE     CPU LEVEL MEM     EXIT
+9    0    shell     runnable  1   user  544K    0
+7    0    vfs       blocked   0   user  284K    0
+6    0    block2    blocked   0   user  76K     0
+5    0    block     blocked   0   user  76K     0
+4    0    clock     blocked   0   user  24K     0
+3    0    console   blocked   0   user  16K     0
+2    0    service   blocked   0   user  20K     0
+oa> services
+[shell] services:
+console v1
+clock v1
+block2 v1
+block v1
+vfs v1
+oa> services check block
+[shell] block running v1
+oa> services check block2
+[shell] block2 running v1
+oa> ls /
+[shell] ls /:
+  fat/
+  mnt/
+  bin/
+  ext2/
+  etc/
+  motd
+  hello.txt
+oa> cat /hello.txt
+hello from microkernel vfs
+oa> ls /ext2
+[shell] ls /ext2:
+  bin/
+  etc/
+  hello.txt
+  motd
+  data.bin
+  big.bin
+oa> cat /ext2/hello.txt
+hello from ext2
+oa> ls /fat
+[shell] ls /fat:
+  hello.txt
+  motd.txt
+  data.bin
+  Long File Name.txt
+  b.txt
+oa> cat /fat/hello.txt
+hello from fat32
+oa> ls /mnt
+[shell] ls /mnt:
+  hello.txt
+  motd
+  data.bin
+  r.txt
+oa> cat /mnt/hello.txt
+hello from oafs2
+oa> cat /etc/fstab
+# target source
+/bin /ext2/bin
+# device mountpoint fs
+data0 /mnt oafs2
+extra0 /fat fat32
+oa> services restart block
+[oa] microkernel: task block pid=1
+[shell] restart block pid=1
+[block] block service online
+oa> [block] capacity 32768 sectors
+[block] capacity 16384 sectors
+sleep 200
+[shell] sleep 200 ms
+[shell] sleep ok
+oa> services check block
+[shell] block running v1
+oa> write /mnt/r.txt restart-ok
+[shell] wrote 10 bytes
+oa> cat /mnt/r.txt
+restart-okoa> services restart block2
+[oa] microkernel: task block2 pid=5
+[shell] restart block2 pid=5
+[block2] block service online
+oa> [block2] capacity 131072 sectors
+sleep 200
+[shell] sleep 200 ms
+[shell] sleep ok
+oa> services check block2
+[shell] block2 running v1
+oa> write /fat/b.txt block2-ok
+[shell] wrote 9 bytes
+oa> cat /fat/b.txt
+block2-okoa> spawn blk-test
+[shell] spawn /bin/blk-test pid=[oa] microkernel: task blk-test pid=6
+6[blk-test] missing rejected
+
+oa> sleep 200
+[shell] sleep [blk-test] data0 capacity=32768
+200 ms
+[blk-test] raw0 capacity=16384
+[blk-test] extra0 capacity=131072
+[blk-test] data0 super ok
+[blk-test] extra0 boot ok
+[blk-test] raw0 rw ok
+[blk-test] handles ok
+[blk-test] done
+[oa] task exit pid=6 code=0
+[shell] sleep ok
+oa>

@@ -4627,11 +4627,29 @@
       "description": "ARM64 微内核多 block 设备部署：root 直接内嵌在 VFS；block 进程托管 data0/raw0；block2 进程托管 extra0；应用通过 block.v1 handle 访问全部设备。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 291005,
-      "sha256": "0ca127544c681e94357c5742e59084f82fcb7094dcdd2f66508e4477e3070fba",
+      "size": 293384,
+      "sha256": "6b61713daa8ee8fdc8334b45bea54c512a9141809f1c1715a8ed0baca72d6e10",
       "checksum_ok": true,
-      "preview": "previews/raspi5-microkernel-devices-0.1.0-src-0ca12754.png",
-      "result": null,
+      "preview": "previews/raspi5-microkernel-devices-0.1.0-src-6b61713d.png",
+      "result": {
+        "ok": true,
+        "status": "passed",
+        "summary": "verify-image: 79/79 expectations",
+        "generated_at": "2026-12-18T07:18:39+00:00",
+        "checks": [
+          {
+            "id": "compose",
+            "ok": true,
+            "message": "composed raspi5-microkernel-devices@0.1.0 for qemu with microkernel/aarch64-none-elf; plan written to E:\\workspace\\OS-Anything\\out\\raspi5-microkernel-devices\\0.1.0\\qemu\\plan.yml; built 27 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\raspi5-microkernel-devices\\0.1.0\\qemu\\image"
+          },
+          {
+            "id": "verify",
+            "ok": true,
+            "message": "verify-image: 79/79 expectations"
+          }
+        ],
+        "log": "raspi5-microkernel-devices-0.1.0-src.tar.gz.result.log"
+      },
       "binaries": [],
       "ok": true,
       "system": "raspi5-microkernel-devices",
