@@ -86,6 +86,13 @@ body {
   line-height: 1.55;
 }
 
+html.dialog-open,
+body.dialog-open,
+html:has(dialog[open]),
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
 a {
   color: var(--accent);
   text-decoration: none;
@@ -1877,6 +1884,7 @@ select:disabled {
   width: 100%;
   height: clamp(220px, calc(100vh - 250px), 900px);
   overflow: auto;
+  overscroll-behavior: contain;
   border-radius: 10px;
   background: #0b1120;
   scrollbar-width: thin;
@@ -1916,44 +1924,8 @@ select:disabled {
   max-height: none;
   border-radius: 10px;
   background: #0b1120;
-  cursor: zoom-in;
-  user-select: none;
-}
-
-.image-dialog-viewport.is-zoomed img {
-  cursor: zoom-out;
-}
-
-.image-dialog-zoom {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 12px;
-}
-
-.image-dialog-zoom .button {
-  min-width: 32px;
-  min-height: 28px;
-  padding: 0 9px;
-}
-
-.image-dialog-zoom .button:disabled {
-  opacity: 0.45;
   cursor: default;
-}
-
-.image-dialog-zoom .button:disabled:hover {
-  border-color: var(--border);
-  color: var(--text);
-}
-
-.image-zoom-level {
-  min-width: 52px;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
+  user-select: none;
 }
 
 .image-dialog-card p {

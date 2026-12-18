@@ -67,6 +67,13 @@ body {
   line-height: 1.55;
 }
 
+html.dialog-open,
+body.dialog-open,
+html:has(dialog[open]),
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
 a {
   color: var(--accent);
   text-decoration: none;
@@ -574,14 +581,53 @@ select:disabled {
   gap: 10px;
 }
 
-.image-dialog-card img {
-  display: block;
-  max-width: 100%;
-  max-height: calc(100vh - 110px);
-  width: auto;
-  height: auto;
+.image-dialog-viewport {
+  display: flex;
+  width: 100%;
+  height: clamp(220px, calc(100vh - 250px), 900px);
+  overflow: auto;
+  overscroll-behavior: contain;
   border-radius: 10px;
   background: #0b1120;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+.image-dialog-viewport::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.image-dialog-viewport::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.image-dialog-viewport::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--scrollbar-thumb);
+  background-clip: padding-box;
+}
+
+.image-dialog-viewport::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+  background-clip: padding-box;
+}
+
+.image-dialog-viewport::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.image-dialog-viewport img {
+  display: block;
+  flex: none;
+  margin: auto;
+  max-width: none;
+  max-height: none;
+  border-radius: 10px;
+  background: #0b1120;
+  cursor: default;
+  user-select: none;
 }
 
 .image-dialog-card p {

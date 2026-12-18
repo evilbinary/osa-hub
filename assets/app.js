@@ -411,24 +411,20 @@
     }
   }
 
-  const IMAGE_ZOOM_STEP = 1.25;
   const IMAGE_ZOOM_MAX = 5;
   let imageFitScale = 1;
   let imageZoomScale = 1;
 
-  function imageViewportEl() {
-    return $("image-dialog-viewport");
+  function syncDialogScrollLock() {
+    const open = Array.from(document.querySelectorAll("dialog")).some(
+      (dialog) => dialog.open
+    );
+    document.documentElement.classList.toggle("dialog-open", open);
+    document.body.classList.toggle("dialog-open", open);
   }
 
-  function updateImageZoomUi() {
-    const vp = imageViewportEl();
-    const level = $("image-zoom-level");
-    if (level) level.textContent = `${Math.round(imageZoomScale * 100)}%`;
-    if (vp) vp.classList.toggle("is-zoomed", imageZoomScale > imageFitScale + 0.001);
-    const zoomIn = $("image-zoom-in");
-    const zoomOut = $("image-zoom-out");
-    if (zoomIn) zoomIn.disabled = imageZoomScale >= IMAGE_ZOOM_MAX - 0.001;
-    if (zoomOut) zoomOut.disabled = imageZoomScale <= imageFitScale + 0.001;
+  function imageViewportEl() {
+    return $("image-dialog-viewport");
   }
 
   function computeImageFitScale() {
@@ -462,7 +458,6 @@
     const newH = vp.scrollHeight;
     vp.scrollLeft = Math.max(0, contentX * newW - ax * vp.clientWidth);
     vp.scrollTop = Math.max(0, contentY * newH - ay * vp.clientHeight);
-    updateImageZoomUi();
   }
 
   function resetImageZoom() {
@@ -477,7 +472,6 @@
     applyImageZoom(imageFitScale);
     vp.scrollLeft = 0;
     vp.scrollTop = 0;
-    updateImageZoomUi();
   }
 
   function zoomImageBy(factor, anchor) {
@@ -502,7 +496,7 @@
     $("image-copy-url").textContent = "复制图片地址";
     imageFitScale = 1;
     imageZoomScale = 1;
-    if (!dialog.open) dialog.showModal();
+    if (!dialog.open) { dialog.showModal(); syncDialogScrollLock(); }
     if (img.complete && img.naturalWidth) {
       resetImageZoom();
     } else {
@@ -1168,7 +1162,7 @@
     state.open = packageKey(pkg);
     renderDetail(pkg);
     const dialog = $("detail-dialog");
-    if (!dialog.open) dialog.showModal();
+    if (!dialog.open) { dialog.showModal(); syncDialogScrollLock(); }
     writeURL(true);
   }
 
@@ -1282,7 +1276,7 @@
       promptDialogText = buildAgentPrompt(text, theme);
       if (promptBox) promptBox.textContent = promptDialogText;
       if (copyButton) copyButton.textContent = "复制提示词";
-      if (!dialog.open) dialog.showModal();
+      if (!dialog.open) { dialog.showModal(); syncDialogScrollLock(); }
     }
 
     async function runPrompt() {
@@ -1404,47 +1398,32 @@
     imageImg.addEventListener("load", () => {
       if (imageDialog.open && state.imagePkg) resetImageZoom();
     });
-    imageImg.addEventListener("click", () => {
-      if (!imageFitScale) return;
-      if (imageZoomScale > imageFitScale + 0.001) {
-        resetImageZoom();
-      } else {
-        applyImageZoom(imageFitScale >= 0.999 ? 2 : 1);
-      }
-    });
-    $("image-zoom-in").addEventListener("click", () =>
-      zoomImageBy(IMAGE_ZOOM_STEP)
-    );
-    $("image-zoom-out").addEventListener("click", () =>
-      zoomImageBy(1 / IMAGE_ZOOM_STEP)
-    );
-    $("image-zoom-reset").addEventListener("click", resetImageZoom);
-    imageVp.addEventListener(
+    imageDialog.addEventListener(
       "wheel",
       (event) => {
-        if (!(event.ctrlKey || event.metaKey)) return;
+        if (!imageDialog.open || !event.deltaY) return;
         event.preventDefault();
         const rect = imageVp.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
+        let ax = 0.5;
+        let ay = 0.5;
+        if (
+          rect.width &&
+          rect.height &&
+          event.clientX >= rect.left &&
+          event.clientX <= rect.right &&
+          event.clientY >= rect.top &&
+          event.clientY <= rect.bottom
+        ) {
+          ax = (event.clientX - rect.left) / rect.width;
+          ay = (event.clientY - rect.top) / rect.height;
+        }
         zoomImageBy(event.deltaY < 0 ? 1.15 : 1 / 1.15, {
-          x: Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width)),
-          y: Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height)),
+          x: Math.max(0, Math.min(1, ax)),
+          y: Math.max(0, Math.min(1, ay)),
         });
       },
       { passive: false }
     );
-    imageDialog.addEventListener("keydown", (event) => {
-      if (event.key === "+" || event.key === "=") {
-        event.preventDefault();
-        zoomImageBy(IMAGE_ZOOM_STEP);
-      } else if (event.key === "-" || event.key === "_") {
-        event.preventDefault();
-        zoomImageBy(1 / IMAGE_ZOOM_STEP);
-      } else if (event.key === "0") {
-        event.preventDefault();
-        resetImageZoom();
-      }
-    });
     window.addEventListener("resize", () => {
       if (!imageDialog.open || !state.imagePkg) return;
       const wasFit = Math.abs(imageZoomScale - imageFitScale) < 0.001;
@@ -1529,6 +1508,11 @@
   }
 
   async function init() {
+    document.querySelectorAll("dialog").forEach((dialog) => {
+      dialog.addEventListener("toggle", syncDialogScrollLock);
+      dialog.addEventListener("close", syncDialogScrollLock);
+    });
+    syncDialogScrollLock();
     readURL();
     bindEvents();
     try {
@@ -1554,7 +1538,7 @@
     if (pkg) {
       renderDetail(pkg);
       const dialog = $("detail-dialog");
-      if (!dialog.open) dialog.showModal();
+      if (!dialog.open) { dialog.showModal(); syncDialogScrollLock(); }
     } else if (state.open) {
       state.open = null;
       writeURL(false);
