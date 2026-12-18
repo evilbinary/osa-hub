@@ -1,0 +1,284 @@
+[osa] 正在生成 OS：raspi5-microkernel-userdrivers-qemu (qemu) ...
+[osa] 解析 profile、构建组件 ...
+[osa] 构建完成：27 个组件
+[osa] 产物：E:\workspace\OS-Anything\out\raspi5-microkernel-userdrivers-qemu\0.1.0\qemu\image
+[osa] 启动 QEMU 验证（142 条断言）...
+[osa] verify-image: 142/142 expectations
+verify-image: 142/142 expectations
+
+   ____  _____     _    
+  / __ \/ ____|   / \   
+ | |  | | (___   / _ \  
+ | |__| |\___ \ / ___ \ 
+  \____/|_____//_/   \_\
+
+OS-Anything 0.1.0
+system   raspi5-microkernel-userdrivers-qemu
+project  https://github.com/evilbinary/OS-Anything
+author   evilbinary <rootntsd@gmail.com>
+board    Raspberry Pi 5 (QEMU virt)
+firmware QEMU
+cpu      Cortex-A76 x2 @ virtual
+memory   1024 MiB usable
+timer    62 MHz
+platform raspi5-qemu
+
+[oa] microkernel: boot
+[    0.003326] [INFO] microkernel: ram=1024 MiB cpus=2
+[oa] microkernel: task init pid=1
+[oa] mk smp mmu ok
+[oa] mk smp gic ok
+[oa] mk smp cpu1 ready
+[oa] mk smp cpu1 id 1
+[oa] mk smp ipi ok
+[oa] mk smp user cpu1
+[oa] microkernel: task service pid=2
+[oa] microkernel: task console pid=3
+[console] microkernel console online
+[oa] microkernel: task clock pid=4
+[oa] microkernel: task block pid=5
+[clock] microkernel clock online
+[oa] microkernel: task vfs pid=6
+[oa] microkernel: task worker pid=7
+[block] block service online
+[oa] microkernel: task shell pid=8
+[block] capacity 196608 sectors
+[oa] microkernel: task captest pid=9
+[worker] microkernel client online
+[worker] client exiting
+[captest] try wait ok
+[oa] task exit pid=7 code=0
+[init] microkernel service manager
+[captest] cap transfer ok
+[init] console ipc online
+[captest] revoke cascade ok
+[oa] task exit pid=9 code=0
+[init] clock ticks 2
+[init] clock sleep ok
+[init] ipc call/reply ok
+[vfs] microkernel vfs online
+[init] services ready
+[init] starting shell
+[oa] task exit pid=1 code=0
+[shell] services online
+[shell] microkernel shell
+[shell] commands: help, echo, ticks, cpu, sleep, ps, services, ls, cat, mkdir, write, rm, pwd, cd, bin, exec, spawn, exit
+[shell] echo: microkernel shell
+[shell] ticks: 26
+[shell] ps:
+PID  PPID NAME      STATE     CPU LEVEL MEM     EXIT
+8    0    shell     runnable  1   user  544K    0
+6    0    vfs       blocked   0   user  240K    0
+5    0    block     blocked   0   user  76K     0
+4    0    clock     blocked   0   user  24K     0
+3    0    console   blocked   0   user  16K     0
+2    0    service   blocked   0   user  20K     0
+[shell] ready
+oa> help
+[shell] commands: help, echo, ticks, cpu, sleep, ps, services, ls, cat, mkdir, write, rm, pwd, cd, bin, exec, spawn, exit
+oa> echo shell input ok
+[shell] echo: shell input ok
+oa> ticks
+[shell] ticks: 155
+oa> cpu
+[shell] cpu: 1
+oa> ps
+[shell] ps:
+PID  PPID NAME      STATE     CPU LEVEL MEM     EXIT
+8    0    shell     runnable  1   user  544K    0
+6    0    vfs       blocked   0   user  240K    0
+5    0    block     blocked   0   user  76K     0
+4    0    clock     blocked   0   user  24K     0
+3    0    console   blocked   0   user  16K     0
+2    0    service   blocked   0   user  20K     0
+oa> services
+[shell] services:
+console v1
+clock v1
+block v1
+vfs v1
+oa> services check block
+[shell] block running v1
+oa> ls /
+[shell] ls /:
+  after-block.txt
+  after.txt
+  persist-mk.txt
+  rofs-parent2/
+  rofs-parent/
+  tmp/
+  bin/
+  ext2/
+  fat/
+  mnt/
+  etc/
+  motd
+  hello.txt
+oa> cat /hello.txt
+hello from microkernel vfs
+oa> mkdir /tmp
+[shell] mkdir /tmp
+oa> mkdir /tmp/oa-test
+[shell] mkdir /tmp/oa-test
+oa> write /tmp/oa-test/note.txt hi-vfs
+[shell] wrote 6 bytes
+oa> cat /tmp/oa-test/note.txt
+hi-vfsoa> cd /etc
+[shell] cwd: /etc
+oa> pwd
+[shell] cwd: /etc
+oa> cat version
+OS-Anything microkernel vfs 0.1oa> cd /
+[shell] cwd: /
+oa> ls /ext2
+[shell] ls /ext2:
+  bin/
+  etc/
+  hello.txt
+  motd
+  data.bin
+  big.bin
+oa> cat /ext2/hello.txt
+hello from ext2
+oa> ls /fat
+[shell] ls /fat:
+  hello.txt
+  motd.txt
+  data.bin
+  Long File Name.txt
+oa> cat /fat/hello.txt
+hello from fat32
+oa> bin
+[shell] bin: /bin
+oa> cat /etc/fstab
+# target source
+/bin /ext2/bin
+oa> ls /bin
+[shell] ls /bin:
+  console
+  clock
+  init
+  vfs
+  block
+  worker
+  service
+  hello
+  leak
+  rofs
+  shm
+  shm-peer
+  shell
+  svc-restart
+  svctest
+oa> hello
+[shell] exec /bin/hello
+[oa] microkernel: task hello pid=1
+oa> [hello] spawned task running
+[oa] task exit pid=1 code=0
+spawn hello
+[shell] spawn /bin/hello pid=[oa] microkernel: task hello pid=1
+1[hello] spawned task running
+[oa] task exit pid=1 code=0
+
+oa> spawn leak
+[shell] spawn /bin/leak pid=[oa] microkernel: task leak pid=1
+1
+oa> sleep 20
+[shell] sleep 20[leak] exit with fd open
+[oa] task exit pid=1 code=0
+ ms
+[shell] sleep ok
+oa> ls /
+[shell] ls /:
+[vfs] client gone pid=1
+  after-block.txt
+  after.txt
+  persist-mk.txt
+  rofs-parent2/
+  rofs-parent/
+  tmp/
+  bin/
+  ext2/
+  fat/
+  mnt/
+  etc/
+  motd
+  hello.txt
+oa> spawn rofs
+[shell] spawn /bin/rofs pid=[oa] microkernel: task rofs pid=1
+1
+oa> sleep 100
+[rofs] mkdir denied
+[shell] sleep [rofs] derive denied
+100 ms
+[rofs] child mkdir denied
+[rofs] parent mkdir allowed
+[rofs] child revoked
+[rofs] revoked call denied
+[rofs] parent still allowed
+[oa] task exit pid=1 code=0
+[shell] sleep ok
+oa> write /persist-mk.txt before-stop
+[vfs] client gone pid=1
+[shell] wrote 11 bytes
+oa> services stop vfs
+[shell] stop vfs ok
+oa> services check vfs
+[shell] vfs missing
+oa> services start vfs
+[oa] microkernel: task vfs pid=1
+[shell] start vfs pid=1
+oa> sleep 200
+[shell] sleep 200 ms
+[vfs] microkernel vfs online
+[shell] sleep ok
+oa> services check vfs
+[shell] vfs running v1
+oa> cat /persist-mk.txt
+before-stopoa> write /after.txt ok
+[shell] wrote 2 bytes
+oa> cat /after.txt
+okoa> services restart block
+[oa] microkernel: task block pid=5
+[shell] restart block pid=5
+[block] block service online
+oa> [block] capacity 196608 sectors
+sleep 200
+[shell] sleep 200 ms
+[shell] sleep ok
+oa> services check block
+[shell] block running v1
+oa> cat /after.txt
+okoa> write /after-block.txt ok
+[shell] wrote 2 bytes
+oa> cat /after-block.txt
+okoa> spawn shm
+[shell] spawn /bin/shm pid=[oa] microkernel: task shm pid=6
+[oa] microkernel: task shm-peer pid=7
+6
+[oa] task exit pid=7 code=0
+oa> [shm] notify ok
+[shm-peer] async notify
+[shm-peer] async queued
+sleep 200
+[shm] peer ok cpu=[shell] sleep 0200
+ ms
+[shm] page2 ok
+[shm] revoke ok
+[shm] remap denied
+[oa] task exit pid=6 code=0
+[shell] sleep ok
+oa> spawn svctest
+[shell] spawn /bin/svctest pid=[oa] microkernel: task svctest pid=6
+6[svctest] start
+
+oa> [oa] microkernel: task clock pid=4
+[clock] microkernel clock online
+[oa] microkernel: task vfs pid=1
+[vfs] microkernel vfs online
+[oa] microkernel: task console pid=3
+[console] microkernel console online
+[svctest] clock ok
+[svctest] vfs ok
+[svctest] console ok
+[oa] task exit pid=6 code=0

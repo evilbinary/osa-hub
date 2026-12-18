@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "kind": "Component",
+  "name": "sched",
+  "version": "0.1.0",
+  "ok": true,
+  "status": "passed",
+  "summary": "host tests: 1/1",
+  "generated_at": "2026-12-18T06:39:05+00:00",
+  "checks": [
+    {
+      "id": "sched-pid-unit",
+      "ok": true,
+      "message": "ok 1.375s"
+    }
+  ]
+}

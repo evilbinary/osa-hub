@@ -1,0 +1,4 @@
+lvgl/lvgl-render-unit ok 41.157s
+[lvgl-test] display 320x180 flushes=23 checksum=0e553809
+[lvgl-test] screenshot out/lvgl-preview.png bytes=176103
+[lvgl-test] done

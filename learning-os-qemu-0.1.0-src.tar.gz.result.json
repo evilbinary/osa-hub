@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "kind": "System",
+  "name": "learning-os-qemu",
+  "version": "0.1.0",
+  "ok": true,
+  "status": "passed",
+  "summary": "verify-image: 13/13 expectations",
+  "generated_at": "2026-12-18T06:26:34+00:00",
+  "checks": [
+    {
+      "id": "compose",
+      "ok": true,
+      "message": "composed learning-os-qemu@0.1.0 for qemu with unikernel/native; plan written to E:\\workspace\\OS-Anything\\out\\learning-os-qemu\\0.1.0\\qemu\\plan.yml; built 9 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\learning-os-qemu\\0.1.0\\qemu\\image"
+    },
+    {
+      "id": "verify",
+      "ok": true,
+      "message": "verify-image: 13/13 expectations"
+    }
+  ],
+  "preview_generated": false
+}

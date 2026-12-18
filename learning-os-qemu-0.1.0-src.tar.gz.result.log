@@ -1,0 +1,43 @@
+[osa] 正在生成 OS：learning-os-qemu (qemu) ...
+[osa] 解析 profile、构建组件 ...
+[osa] 构建完成：9 个组件
+[osa] 产物：E:\workspace\OS-Anything\out\learning-os-qemu\0.1.0\qemu\image
+[osa] 启动 QEMU 验证（13 条断言）...
+[osa] verify-image: 13/13 expectations
+verify-image: 13/13 expectations
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1,0x1)/Ata(Primary,Master,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1,0x1)/Ata(Primary,Master,0x0)
+
+   ____  _____     _    
+  / __ \/ ____|   / \   
+ | |  | | (___   / _ \  
+ | |__| |\___ \ / ___ \ 
+  \____/|_____//_/   \_\
+
+OS-Anything 0.1.0
+system   learning-os-qemu
+project  https://github.com/evilbinary/OS-Anything
+author   evilbinary <rootntsd@gmail.com>
+board    QEMU q35 (x86_64)
+firmware UEFI
+cpu      x86-64 x1 @ virtual
+platform qemu-q35
+
+[oa] boot: UEFI unikernel
+[oa] unikernel: sched + paging
+[oa] runtime mem ok
+{"component":"sched","workload":"bursty","ok":true,"tasks":8,"completed":8,"makespan":37,"throughput":216.216,"avg_latency_ms":7.000,"p99_latency_ms":37.000,"max_wait_ms":7.000,"max_wait_short_ms":3.000,"fairness":0.7408}
+{"component":"paging","workload":"hot-cold","ok":true,"pages":32,"frames":8,"accesses":70,"hits":54,"faults":16,"fault_rate":0.2285}
+[oa] metrics done
+[oa] unikernel: app start
+argc 3
+argv[0] args
+argv[1] hello
+argv[2] a b
+hi-unikernel
+hello from microkernel vfs
+fs-api: hello from microkernel vfs
+fs-api: dirent note.txt
+fs-api: ok
+[oa] unikernel: app exit 0
+[oa] halt

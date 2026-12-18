@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "Component",
+  "name": "libuser",
+  "version": "0.1.0",
+  "ok": true,
+  "status": "passed",
+  "summary": "host tests: 2/2",
+  "generated_at": "2026-12-18T06:39:28+00:00",
+  "checks": [
+    {
+      "id": "libuser-core-unit",
+      "ok": true,
+      "message": "ok 1.422s"
+    },
+    {
+      "id": "libuser-ipc-fs-unit",
+      "ok": true,
+      "message": "ok 0.625s"
+    }
+  ]
+}

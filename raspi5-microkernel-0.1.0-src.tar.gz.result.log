@@ -1,0 +1,294 @@
+[osa] 正在生成 OS：raspi5-microkernel (qemu) ...
+[osa] 解析 profile、构建组件 ...
+[osa] 构建完成：32 个组件
+[osa] 产物：E:\workspace\OS-Anything\out\raspi5-microkernel\0.1.0\qemu\image
+[osa] 启动 QEMU 验证（157 条断言）...
+[osa] verify-image: 157/157 expectations
+[osa] 无头产物已导出：lvgl-preview.png (176103 bytes, guest /ext2/lvgl-ui.png)
+[osa] 无头产物已导出：yui-preview.ppm (172815 bytes, guest /ext2/yui-ui.ppm)
+verify-image: 157/157 expectations
+
+   ____  _____     _    
+  / __ \/ ____|   / \   
+ | |  | | (___   / _ \  
+ | |__| |\___ \ / ___ \ 
+  \____/|_____//_/   \_\
+
+OS-Anything 0.1.0
+system   raspi5-microkernel
+project  https://github.com/evilbinary/OS-Anything
+author   evilbinary <rootntsd@gmail.com>
+board    Raspberry Pi 5 (QEMU virt)
+firmware QEMU
+cpu      Cortex-A76 x2 @ virtual
+memory   1024 MiB usable
+timer    62 MHz
+platform raspi5-qemu
+
+[oa] microkernel: boot
+[    0.003251] [INFO] microkernel: ram=1024 MiB cpus=2
+[oa] microkernel: task init pid=1
+[oa] mk smp mmu ok
+[oa] mk smp gic ok
+[oa] mk smp cpu1 ready
+[oa] mk smp cpu1 id 1
+[oa] mk smp ipi ok
+[oa] mk smp user cpu1
+[oa] microkernel: task service pid=2
+[oa] microkernel: task console pid=3
+[console] microkernel console online
+[oa] microkernel: task clock pid=4
+[oa] microkernel: task vfs pid=5
+[oa] microkernel: task worker pid=6
+[clock] microkernel clock online
+[oa] microkernel: task shell pid=7
+[worker] microkernel client online
+[oa] microkernel: task captest pid=8
+[worker] client exiting
+[oa] task exit pid=6 code=0
+[captest] try wait ok
+[init] microkernel service manager
+[captest] cap transfer ok
+[init] console ipc online
+[captest] revoke cascade ok
+[oa] task exit pid=8 code=0
+[init] clock ticks [vfs] microkernel vfs online
+7
+[init] clock sleep ok
+[init] ipc call/reply ok
+[init] services ready
+[init] starting shell
+[oa] task exit pid=1 code=0
+[shell] services online
+[shell] microkernel shell
+[shell] commands: help, echo, ticks, cpu, sleep, ps, services, ls, cat, mkdir, write, rm, pwd, cd, bin, exec, spawn, exit
+[shell] echo: microkernel shell
+[shell] ticks: 31
+[shell] ps:
+PID  PPID NAME      STATE     CPU LEVEL MEM     EXIT
+7    0    shell     runnable  1   user  544K    0
+5    0    vfs       blocked   0   user  276K    0
+4    0    clock     blocked   0   user  24K     0
+3    0    console   blocked   0   user  16K     0
+2    0    service   blocked   0   user  20K     0
+[shell] ready
+oa> help
+[shell] commands: help, echo, ticks, cpu, sleep, ps, services, ls, cat, mkdir, write, rm, pwd, cd, bin, exec, spawn, exit
+oa> echo shell input ok
+[shell] echo: shell input ok
+oa> ticks
+[shell] ticks: 149
+oa> cpu
+[shell] cpu: 1
+oa> ps
+[shell] ps:
+PID  PPID NAME      STATE     CPU LEVEL MEM     EXIT
+7    0    shell     runnable  1   user  544K    0
+5    0    vfs       blocked   0   user  276K    0
+4    0    clock     blocked   0   user  24K     0
+3    0    console   blocked   0   user  16K     0
+2    0    service   blocked   0   user  20K     0
+oa> services
+[shell] services:
+console v1
+clock v1
+vfs v1
+oa> ls /
+[shell] ls /:
+  after.txt
+  persist-mk.txt
+  rofs-parent2/
+  rofs-parent/
+  tmp/
+  bin/
+  ext2/
+  fat/
+  mnt/
+  etc/
+  motd
+  hello.txt
+oa> cat /hello.txt
+hello from microkernel vfs
+oa> mkdir /tmp
+[shell] mkdir /tmp
+oa> mkdir /tmp/oa-test
+[shell] mkdir /tmp/oa-test
+oa> write /tmp/oa-test/note.txt hi-vfs
+[shell] wrote 6 bytes
+oa> cat /tmp/oa-test/note.txt
+hi-vfsoa> cd /etc
+[shell] cwd: /etc
+oa> pwd
+[shell] cwd: /etc
+oa> cat version
+OS-Anything microkernel vfs 0.1oa> cd /
+[shell] cwd: /
+oa> ls /ext2
+[shell] ls /ext2:
+  bin/
+  etc/
+  hello.txt
+  motd
+  data.bin
+  big.bin
+  notelf
+  lvgl-ui.png
+  yui-ui.ppm
+oa> cat /ext2/hello.txt
+hello from ext2
+oa> ls /fat
+[shell] ls /fat:
+  hello.txt
+  motd.txt
+  data.bin
+  Long File Name.txt
+oa> cat /fat/hello.txt
+hello from fat32
+oa> bin
+[shell] bin: /bin
+oa> cat /etc/fstab
+# target source
+/bin /ext2/bin
+oa> ls /bin
+[shell] ls /bin:
+  console
+  clock
+  init
+  vfs
+  worker
+  service
+  hello
+  leak
+  rofs
+  shm
+  shm-peer
+  shell
+  musl-test
+  lvgl-test
+  yui-test
+oa> hello
+[shell] exec /bin/hello
+[oa] microkernel: task hello pid=1
+oa> [hello] spawned task running
+[oa] task exit pid=1 code=0
+spawn hello
+[shell] spawn /bin/hello pid=[oa] microkernel: task hello pid=1
+1[hello] spawned task running
+[oa] task exit pid=1 code=0
+
+oa> spawn leak
+[shell] spawn /bin/leak pid=[oa] microkernel: task leak pid=1
+1
+oa> sleep 20
+[shell] sleep 20[leak] exit with fd open
+[oa] task exit pid=1 code=0
+ ms
+[shell] sleep ok
+oa> ls /
+[shell] ls /:
+[vfs] client gone pid=1
+  after.txt
+  persist-mk.txt
+  rofs-parent2/
+  rofs-parent/
+  tmp/
+  bin/
+  ext2/
+  fat/
+  mnt/
+  etc/
+  motd
+  hello.txt
+oa> spawn rofs
+[shell] spawn /bin/rofs pid=[oa] microkernel: task rofs pid=1
+1
+oa> sleep 100
+[shell] sleep [rofs] mkdir denied
+100[rofs] derive denied
+ ms
+[rofs] child mkdir denied
+[rofs] parent mkdir allowed
+[rofs] child revoked
+[rofs] revoked call denied
+[rofs] parent still allowed
+[oa] task exit pid=1 code=0
+[shell] sleep ok
+oa> write /persist-mk.txt before-stop
+[vfs] client gone pid=1
+[shell] wrote 11 bytes
+oa> services stop vfs
+[shell] stop vfs ok
+oa> services check vfs
+[shell] vfs missing
+oa> services start vfs
+[oa] microkernel: task vfs pid=1
+[shell] start vfs pid=1
+oa> sleep 200
+[shell] sleep 200 ms
+[vfs] microkernel vfs online
+[shell] sleep ok
+oa> services check vfs
+[shell] vfs running v1
+oa> cat /persist-mk.txt
+before-stopoa> write /after.txt ok
+[shell] wrote 2 bytes
+oa> cat /after.txt
+okoa> spawn shm
+[shell] spawn /bin/shm pid=[oa] microkernel: task shm pid=5
+[oa] microkernel: task shm-peer pid=6
+5
+oa> sleep 200
+[oa] task exit pid=6 code=0
+[shell] sleep [shm] notify ok
+[shm-peer] async notify
+[shm-peer] async queued
+200[shm] peer ok cpu= ms
+0
+[shm] page2 ok
+[shm] revoke ok
+[shm] remap denied
+[oa] task exit pid=5 code=0
+[shell] sleep ok
+oa> spawn musl-test
+[shell] spawn /bin/musl-test pid=[oa] microkernel: task musl-test pid=5
+5[musl-test] snprintf 42 str=musl dec=42 
+oa> hex=0xbeef long=1234567890sleep 200
+[musl-test] string len=11 cmp=-1 find=mu[shell] sleep sl200[musl-test] memmove=ababcd memcmp=0 ms
+[musl-test] qsort=1,2,3,4,5[musl-test] strtol=-42 end=! atoi=123[musl-test] malloc=malloc z=0[musl-test] ctype M u 1 1[musl-test] done
+[oa] task exit pid=5 code=0
+[shell] sleep ok
+oa> spawn lvgl-test
+[shell] spawn /bin/lvgl-test pid=[oa] microkernel: task lvgl-test pid=5
+5
+oa> sleep 300
+[shell] sleep 300[lvgl-test] backend memory
+ ms
+[lvgl-test] display 320x180 flushes=23
+[lvgl-test] checksum=240465929
+[lvgl-test] pixels ok
+[shell] sleep ok
+oa> spawn yui-test
+[shell] spawn /bin/yui-test pid=[oa] microkernel: task yui-test pid=6
+6
+oa> [yui-test] backend memory
+sleep 400
+[yui-test] render 320x180
+[shell] sleep [yui-test] go rect=30,122 112x24
+400 ms
+[shell] sleep ok
+oa> exec /ext2/notelf
+[shell] exec /ext2/notelf
+[oa] microkernel: loader failed for notelf
+[shell] exec error
+oa> echo bad elf alive
+[shell] echo: bad elf alive
+oa> [yui-test] pixels ok
+[yui-test] tap ok id=go
+[yui-test] checksum=1950619134
+[lvgl-test] screenshot /ext2/lvgl-ui.png bytes=176103
+[lvgl-test] done
+[oa] task exit pid=5 code=0
+[vfs] client gone pid=5
+[yui-test] screenshot /ext2/yui-ui.ppm bytes=172815
+[yui-test] done
+[oa] task exit pid=6 code=0

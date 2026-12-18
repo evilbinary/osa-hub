@@ -1,0 +1,45 @@
+[osa] 正在生成 OS：x86-qemu (qemu) ...
+[osa] 解析 profile、构建组件 ...
+[osa] 构建完成：11 个组件
+[osa] 产物：E:\workspace\OS-Anything\out\x86-qemu\0.1.0\qemu\image
+[osa] 启动 QEMU 验证（7 条断言）...
+[osa] verify-image: 7/7 expectations
+verify-image: 7/7 expectations
+
+   ____  _____     _    
+  / __ \/ ____|   / \   
+ | |  | | (___   / _ \  
+ | |__| |\___ \ / ___ \ 
+  \____/|_____//_/   \_\
+
+OS-Anything 0.1.0
+system   x86-qemu
+project  https://github.com/evilbinary/OS-Anything
+author   evilbinary <rootntsd@gmail.com>
+board    QEMU pc (i440fx)
+firmware QEMU PVH
+cpu      x86 x1 @ virtual
+memory   128 MiB usable
+timer    1 MHz
+platform x86-qemu
+
+platform x86-qemu
+[oa] kernel
+[oa] irq ready
+[oa] pmm ok, free pages=32468
+[oa] pmm alloc ok
+[oa] mmu ok
+[oa] timer irq 4 Hz
+[oa] tick 4
+[oa] tick 8
+[oa] tick 12
+[oa] tick 16
+[oa] tick 20
+[oa] tick 24
+[oa] tick 28
+[oa] tick 32
+[oa] tick 36
+[oa] tick 40
+[oa] tick 44
+[oa] tick 48
+[oa] tick 52

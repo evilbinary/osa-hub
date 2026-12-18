@@ -1,0 +1,69 @@
+[osa] 正在生成 OS：xiaoai-lx04 (qemu) ...
+[osa] 解析 profile、构建组件 ...
+[osa] 构建完成：28 个组件
+[osa] 产物：E:\workspace\OS-Anything\out\xiaoai-lx04\0.1.0\qemu\image
+[osa] 启动 QEMU 验证（19 条断言）...
+[osa] verify-image: 19/19 expectations
+verify-image: 19/19 expectations
+
+   ____  _____     _    
+  / __ \/ ____|   / \   
+ | |  | | (___   / _ \  
+ | |__| |\___ \ / ___ \ 
+  \____/|_____//_/   \_\
+
+OS-Anything 0.1.0
+system   xiaoai-lx04
+project  https://github.com/evilbinary/OS-Anything
+author   evilbinary <rootntsd@gmail.com>
+board    XiaoAi LX04 (QEMU virt) (MT8167A class)
+firmware QEMU
+cpu      Cortex-A35 x4 @ 1.5GHz
+memory   1024 MiB usable
+timer    62 MHz
+platform xiaoai-lx04-qemu
+
+[oa] kernel-posix
+[oa] pmm ok, free pages=261732
+[oa] mmu ok, translate=1075421184
+[oa] block capacity=196608
+[oa] block counter=77
+[oa] ELF entry=1207959552, segments=2
+[oa] processes=1
+[oa] smp cpu_on failed 18446744073709551614
+[oa] timer IRQ 4 Hz, scheduling user processes
+[sh] OS-Anything shell
+[sh] boot script
+[xiaoai] storage: boot counter ok count=77
+[xiaoai] Xiao Ai LX04 system 0.1.0
+[xiaoai] soc MT8167A cpu 4x Cortex-A35 ram 1GiB storage 4GiB
+[xiaoai] display 3.97in 800x480 touch
+[xiaoai] audio mic-array speaker
+[xiaoai] network wifi-2.4/5g bt
+[xiaoai] wake word: 小爱同学
+[xiaoai] you> 小爱同学
+[xiaoai] xiaoai> 我在
+[xiaoai] wake word ok
+[xiaoai] you> 今天天气怎么样
+[xiaoai] xiaoai> 今天晴，22°C，适合出门。
+[xiaoai] weather ok
+[xiaoai] you> 播放音乐
+[xiaoai] xiaoai> 正在播放《星际漫游》。
+[xiaoai] music ok
+[xiaoai] you> 打开客厅灯
+[xiaoai] xiaoai> 已打开客厅灯。
+[xiaoai] home ok
+[xiaoai] you> 现在几点
+[xiaoai] xiaoai> 系统已运行 1 tick
+[xiaoai] time ok
+[xiaoai] demo done
+[pid 2] exit
+[sh] exit 0
+[xiaoai] status model=LX04 soc=MT8167A ram=1GiB storage=4GiB display=3.97in touch=yes mic=array speaker=yes
+[pid 2] exit
+[sh] exit 0
+PID PPID STATE    EXIT
+1 0 runnable 0 *
+xiaoai shell ready
+[sh] ready
+oa>

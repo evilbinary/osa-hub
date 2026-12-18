@@ -1,0 +1,59 @@
+[osa] 正在生成 OS：basic-os-qemu (qemu) ...
+[osa] 解析 profile、构建组件 ...
+[osa] 构建完成：11 个组件
+[osa] 产物：E:\workspace\OS-Anything\out\basic-os-qemu\0.1.0\qemu\image
+[osa] 启动 QEMU 验证（7 条断言）...
+[osa] verify-image: 7/7 expectations
+verify-image: 7/7 expectations
+
+   ____  _____     _    
+  / __ \/ ____|   / \   
+ | |  | | (___   / _ \  
+ | |__| |\___ \ / ___ \ 
+  \____/|_____//_/   \_\
+
+OS-Anything 0.1.0
+system   basic-os-qemu
+project  https://github.com/evilbinary/OS-Anything
+author   evilbinary <rootntsd@gmail.com>
+board    Raspberry Pi 5 (QEMU virt)
+firmware QEMU
+cpu      Cortex-A76 x2 @ virtual
+memory   1024 MiB usable
+timer    62 MHz
+platform raspi5-qemu
+
+[oa] kernel
+[oa] irq ready
+[oa] pmm ok, free pages=261969
+[oa] pmm alloc ok
+[oa] mmu ok
+[oa] timer irq 4 Hz
+[oa] tick 4
+[oa] tick 8
+[oa] tick 12
+[oa] tick 16
+[oa] tick 20
+[oa] tick 24
+[oa] tick 28
+[oa] tick 32
+[oa] tick 36
+[oa] tick 40
+[oa] tick 44
+[oa] tick 48
+[oa] tick 52
+[oa] tick 56
+[oa] tick 60
+[oa] tick 64
+[oa] tick 68
+[oa] tick 72
+[oa] tick 76
+[oa] tick 80
+[oa] tick 84
+[oa] tick 88
+[oa] tick 92
+[oa] tick 96
+[oa] tick 100
+[oa] tick 104
+[oa] tick 108
+[oa] tick 112

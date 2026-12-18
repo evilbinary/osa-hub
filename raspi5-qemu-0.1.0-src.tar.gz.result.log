@@ -1,0 +1,334 @@
+[osa] 正在生成 OS：raspi5-qemu (qemu) ...
+[osa] 解析 profile、构建组件 ...
+[osa] 源码未变化，跳过构建（缓存命中）
+[osa] 产物：E:\workspace\OS-Anything\out\raspi5-qemu\0.1.0\qemu\image
+[osa] 启动 QEMU 验证（106 条断言）...
+[osa] verify-image: 106/106 expectations
+[osa] 无头产物已导出：lvgl-preview.png (176103 bytes, guest /ext2/lvgl-ui.png)
+[osa] 无头产物已导出：yui-preview.ppm (172815 bytes, guest /ext2/yui-ui.ppm)
+verify-image: 106/106 expectations
+
+   ____  _____     _    
+  / __ \/ ____|   / \   
+ | |  | | (___   / _ \  
+ | |__| |\___ \ / ___ \ 
+  \____/|_____//_/   \_\
+
+OS-Anything 0.1.0
+system   raspi5-qemu
+project  https://github.com/evilbinary/OS-Anything
+author   evilbinary <rootntsd@gmail.com>
+board    Raspberry Pi 5 (QEMU virt)
+firmware QEMU
+cpu      Cortex-A76 x2 @ virtual
+memory   1024 MiB usable
+timer    62 MHz
+platform raspi5-qemu
+
+[oa] kernel-posix
+[oa] pmm ok, free pages=261732
+[oa] mmu ok, translate=1075421184
+[oa] block capacity=196608
+[oa] block counter=2
+[oa] ELF entry=1207959552, segments=2
+[oa] processes=1
+[oa] smp mmu ok
+[oa] smp gic ok
+[oa] smp cpu1 ready
+[oa] smp cpu1 id 1
+[oa] smp ipi ok
+[oa] smp timer ok
+[oa] smp lock ok
+[oa] timer IRQ 4 Hz, scheduling user processes
+[sh] OS-Anything shell
+[sh] boot script
+hello from posix
+[worker] hello fd 3
+hello from microkernel vfs
+[worker] mkdir -2
+[worker] vfs create/write/seek/read
+[worker] stat type -2 size -1
+[worker] append size 0
+[worker] excl -2
+[worker] dir type 0
+[worker] rmdir -2 gone -2
+[worker] unlink -2 reopen -2
+[worker] mkdir work -2
+[worker] cwd /
+[worker] rel stat 1 size 14
+[worker] rel unlink 0
+[worker] rmdir cwd -2
+[worker] cwd up / rmdir work -2
+[worker] cwd home /
+[worker] persist 2
+[worker] mnt hello: hello from oafs2
+[worker] mnt stat type 1 size 17
+[worker] mnt entry 1 hello.txt
+[worker] mnt entry 1 motd
+[worker] mnt entry 1 data.bin
+[worker] mnt entry 1 persist.bin
+[worker] mnt note: oafs2 writable
+[worker] mnt unlink 0 gone -2
+[worker] mnt persist 2
+[worker] mnt mkdir 0 type 2 rmdir 0 gone -2
+[worker] mnt chdir 0 cwd /mnt
+[worker] mnt rel: hello from oafs2
+[worker] mnt back /
+[worker] fat hello: hello from fat32
+[worker] fat long: hello from long fat32 name
+[worker] fat entry 1 hello.txt
+[worker] fat entry 1 motd.txt
+[worker] fat entry 1 data.bin
+[worker] fat entry 1 Long File Name.txt
+[worker] fat note: fat writable
+[worker] fat unlink 0 gone -2
+[worker] fat persist 2
+[worker] fat mkdir 0 type 2 rmdir 0 gone -2
+[worker] fat lfn: fat lfn writable
+[worker] fat mkdir 0 type 2 rmdir 0
+[worker] fat dir entries 40
+[worker] fat dir entries 40
+[worker] fat dir done 0
+[worker] ext2 hello: hello from ext2
+[worker] ext2 big: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcde
+[worker] ext2 big size 102400
+[worker] ext2 entry 2 bin
+[worker] ext2 entry 2 etc
+[worker] ext2 entry 1 hello.txt
+[worker] ext2 entry 1 motd
+[worker] ext2 note: ext2 writable
+[worker] ext2 unlink 0 gone -2
+[worker] ext2 persist 2
+[worker] ext2 mkdir 0 type 2 rmdir 0 gone -2
+[worker] ext2 dir grow 0
+[worker] ext2 dir entries 104
+[worker] ext2 dir entries 104
+[worker] ext2 dir done 0
+[worker] ext2 huge: bcdef0123456789a
+[worker] ext2 huge write: double-write789a
+[worker] ext2 huge size 5243003
+[pid 2 magic 20482 mmap 40962] EL0
+[pid 2 magic 20482 mmap 40962] EL0
+[pid 2 magic 20482 mmap 40962] EL0
+[pid 2 magic 20482 mmap 40962] EL0
+[worker] exit code 42
+[pid 2] exit
+[sh] exit 42
+argc 3
+argv[0] args
+argv[1] one
+argv[2] two
+env PATH=/ext2
+env HOME=/
+[pid 2] exit
+[sh] exit 0
+exec: error -22
+fork before
+fork cpu 0
+fork parent value 1
+fork cwd /
+fork mmap child 8738
+fork child value 2
+fork data child 2 bss 7
+fork mmap2 child 1214255104
+fork deep stack ok
+fork cwd /
+[pid 3] exit
+fork mmap parent 4369
+fork wait 0
+fork data parent 1 bss 0
+fork mmap2 parent 1214255104
+fork deep stack ok
+[pid 3] fault
+fork code kill -1
+fork mmap multi 1214259200 unmap 0
+fork mmap reuse 1214259200
+[pid 3] fault
+fork munmap kill -1
+[pid 3] killed
+fork kill 0 code -9
+[pid 3] exit
+[pid 4] exit
+[pid 3] exit
+[pid 4] exit
+[pid 3] exit
+[pid 4] exit
+[pid 3] exit
+[pid 4] exit
+[pid 3] exit
+[pid 4] exit
+[pid 3] exit
+[pid 4] exit
+fork orphan 6 ok
+[pid 3] self-kill
+fork self-kill -9
+[pid 3] sigpipe
+fork sigpipe -13
+fork sig seen
+[pid 3] exit
+fork sig 0 code 0 act 0
+fork sigpipe handled 13 -32
+[pid 3] exit
+fork sigpipe2 0
+fork sig blocked 0
+fork sig unblocked 10
+fork eintr -4 10
+[pid 3] exit
+fork eintr exit 0 kill 0
+[pid 3] killed
+fork blocked kill 0 -15
+[pid 3] exit
+fork stop 0 cont 0 code 0
+[pid 3] fault
+fork mprotect kill -1
+fork mprotect rw 13107
+fork filemap filemap-data
+fork filemap rw F f
+fork sharedmap S
+fork msync M
+fork fstat 0 1 10
+fork bigmap ABC
+fork dup 4 dup-data
+[pid 3] exit
+fork dup2 dup2-ok
+[pid 3] exit
+[pid 3] exit
+[pid 3] exit
+[pid 3] exit
+[pid 3] exit
+[pid 3] exit
+[pid 3] exit
+[pid 3] exit
+fork stress 8 ok
+[pid 2] exit
+[sh] exit 0
+[pid 2] exit
+pipe works
+[pid 3] exit
+[pid 2] exit
+[pid 3] exit
+multi stage
+[pid 4] exit
+[pid 2] exit
+hello from ext2
+[pid 3] exit
+[pid 2] exit
+[pid 3] exit
+stage file
+[pid 2] exit
+[sh] exit 0
+[pid 2] exit
+[sh] exit 0
+argc 2
+argv[0] args
+argv[1] redir
+env PATH=/ext2
+env HOME=/
+[pid 2] exit
+[sh] exit 0
+argc 2
+argv[0] args
+argv[1] stderr
+env PATH=/ext2
+env HOME=/
+[pid 2] exit
+[sh] exit 0
+args stderr line
+[pid 2] exit
+[sh] exit 0
+d bin
+d etc
+- hello.txt
+- motd
+- data.bin
+- big.bin
+- hello
+- sh
+- args
+- echo
+- cat
+- forktest
+- sleep
+- musl-test
+- lvgl-test
+- yui-test
+- BAD.ELF
+- boot.sh
+- HUGE.BIN
+- PERSIST.BIN
+- BIGMAP.BIN
+- stage.out
+- args.out
+- args.err
+- shell.txt
+- lvgl-ui.png
+- yui-ui.ppm
+hello from ext2
+shell says hi
+type 1 size 14
+d bin
+d etc
+- hello.txt
+- motd
+- data.bin
+- big.bin
+- hello
+- sh
+- args
+- echo
+- cat
+- forktest
+- sleep
+- musl-test
+- lvgl-test
+- yui-test
+- BAD.ELF
+- boot.sh
+- HUGE.BIN
+- PERSIST.BIN
+- BIGMAP.BIN
+- stage.out
+- args.out
+- args.err
+- shell.txt
+- lvgl-ui.png
+- yui-ui.ppm
+[musl-test] snprintf 42 str=musl dec=42 hex=0xbeef long=1234567890
+[musl-test] string len=11 cmp=-1 find=musl
+[musl-test] memmove=ababcd memcmp=0
+[musl-test] qsort=1,2,3,4,5
+[musl-test] strtol=-42 end=! atoi=123
+[musl-test] malloc=malloc z=0
+[musl-test] ctype M u 1 1
+[musl-test] done
+[pid 2] exit
+[sh] exit 0
+[lvgl-test] backend memory
+[lvgl-test] display 320x180 flushes=23
+[lvgl-test] checksum=240465929
+[lvgl-test] pixels ok
+[lvgl-test] screenshot /ext2/lvgl-ui.png bytes=176103
+[lvgl-test] done
+[pid 2] exit
+[sh] exit 0
+[yui-test] backend memory
+[yui-test] render 320x180
+[yui-test] go rect=30,122 112x24
+[yui-test] pixels ok
+[yui-test] tap ok id=go
+[yui-test] checksum=1950619134
+[yui-test] screenshot /ext2/yui-ui.ppm bytes=172815
+[yui-test] done
+[pid 2] exit
+[sh] exit 0
+[1] started
+[1] running 2
+[1] stopped
+[1] stopped 2
+[1] running
+[oa] smp user cpu1
+sleep cpu 1
+[pid 2] exit
+[1] done
+[sh] ready
+oa>

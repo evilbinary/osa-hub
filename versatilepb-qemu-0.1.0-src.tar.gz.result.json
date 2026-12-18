@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "kind": "System",
+  "name": "versatilepb-qemu",
+  "version": "0.1.0",
+  "ok": true,
+  "status": "passed",
+  "summary": "verify-image: 7/7 expectations",
+  "generated_at": "2026-12-18T06:28:18+00:00",
+  "checks": [
+    {
+      "id": "compose",
+      "ok": true,
+      "message": "composed versatilepb-qemu@0.1.0 for qemu with baremetal/arm-none-eabi; plan written to E:\\workspace\\OS-Anything\\out\\versatilepb-qemu\\0.1.0\\qemu\\plan.yml; built 11 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\versatilepb-qemu\\0.1.0\\qemu\\image"
+    },
+    {
+      "id": "verify",
+      "ok": true,
+      "message": "verify-image: 7/7 expectations"
+    }
+  ],
+  "preview_generated": false
+}

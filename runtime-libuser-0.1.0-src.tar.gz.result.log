@@ -1,0 +1,4 @@
+libuser/libuser-core-unit ok 1.422s
+libuser core tests: ok
+libuser/libuser-ipc-fs-unit ok 0.625s
+libuser ipc fs tests: ok

@@ -1,0 +1,6 @@
+yui/yui-render-unit ok 6.016s
+[yui-test] go rect=30,122 112x24
+[yui-test] pixels bg=25835 btn=1912 fill=2790 cyan=1638
+[yui-test] tap handled=1 clicks=1 checksum=f44415fe
+[yui-test] preview out/yui-preview.ppm bytes=172815
+[yui-test] done

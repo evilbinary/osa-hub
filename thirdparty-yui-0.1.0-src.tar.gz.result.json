@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "kind": "Component",
+  "name": "yui",
+  "version": "0.1.0",
+  "ok": true,
+  "status": "passed",
+  "summary": "host tests: 1/1",
+  "generated_at": "2026-12-18T06:40:56+00:00",
+  "checks": [
+    {
+      "id": "yui-render-unit",
+      "ok": true,
+      "message": "ok 6.016s"
+    }
+  ]
+}

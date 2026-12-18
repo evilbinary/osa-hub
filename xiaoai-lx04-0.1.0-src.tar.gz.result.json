@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "kind": "System",
+  "name": "xiaoai-lx04",
+  "version": "0.1.0",
+  "ok": true,
+  "status": "passed",
+  "summary": "verify-image: 19/19 expectations",
+  "generated_at": "2026-12-18T06:30:11+00:00",
+  "checks": [
+    {
+      "id": "compose",
+      "ok": true,
+      "message": "composed xiaoai-lx04@0.1.0 for qemu with baremetal/aarch64-none-elf; plan written to E:\\workspace\\OS-Anything\\out\\xiaoai-lx04\\0.1.0\\qemu\\plan.yml; built 28 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\xiaoai-lx04\\0.1.0\\qemu\\image"
+    },
+    {
+      "id": "verify",
+      "ok": true,
+      "message": "verify-image: 19/19 expectations"
+    }
+  ],
+  "preview_generated": false
+}
