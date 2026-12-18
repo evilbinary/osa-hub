@@ -4,9 +4,9 @@
   "repository": "https://github.com/evilbinary/osa-hub.git",
   "source_repository": "https://github.com/evilbinary/OS-Anything.git",
   "counts": {
-    "total": 197,
+    "total": 198,
     "system": 21,
-    "component": 176
+    "component": 177
   },
   "packages": [
     {
@@ -2801,28 +2801,28 @@
       "id": "esp32-qemu",
       "name": "esp32-qemu",
       "version": "0.1.0",
-      "description": "ESP32（Xtensa LX6）QEMU 最小 baremetal 内核：Espressif QEMU esp32 + UART0 + PMM + nommu + timer bring-up 后端。",
+      "description": "ESP32（Xtensa LX6）QEMU 最小 baremetal 内核：Espressif QEMU esp32 + UART0 + PMM + nommu + context.v1 协作式多任务自测 + timer bring-up 后端。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 103220,
-      "sha256": "cbe15be2064c06144aa8faf41d7fd98328ca1b79d02e5ed8e555e4000090a13b",
+      "size": 106840,
+      "sha256": "2e3017fb57fa0f5f8e615af4ba4d75e75c02b2bddfdb129566790872a897cb01",
       "checksum_ok": true,
-      "preview": "previews/esp32-qemu-0.1.0-src-cbe15be2.png",
+      "preview": "previews/esp32-qemu-0.1.0-src-2e3017fb.png",
       "result": {
         "ok": true,
         "status": "passed",
-        "summary": "verify-image: 7/7 expectations",
-        "generated_at": "2026-12-18T10:13:37+00:00",
+        "summary": "verify-image: 8/8 expectations",
+        "generated_at": "2026-12-18T10:50:04+00:00",
         "checks": [
           {
             "id": "compose",
             "ok": true,
-            "message": "composed esp32-qemu@0.1.0 for qemu with baremetal/xtensa-esp32-elf; plan written to E:\\workspace\\OS-Anything\\out\\esp32-qemu\\0.1.0\\qemu\\plan.yml; built 11 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\esp32-qemu\\0.1.0\\qemu\\image (cached: sources unchanged)"
+            "message": "composed esp32-qemu@0.1.0 for qemu with baremetal/xtensa-esp32-elf; plan written to E:\\workspace\\OS-Anything\\out\\esp32-qemu\\0.1.0\\qemu\\plan.yml; built 12 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\esp32-qemu\\0.1.0\\qemu\\image (cached: sources unchanged)"
           },
           {
             "id": "verify",
             "ok": true,
-            "message": "verify-image: 7/7 expectations"
+            "message": "verify-image: 8/8 expectations"
           }
         ],
         "log": "esp32-qemu-0.1.0-src.tar.gz.result.log"
@@ -3579,8 +3579,8 @@
       "description": "通用 baremetal 内核主体：从 boot_info 接管，初始化 serial/irq/pmm/mmu/timer；板级地址由 boot/platform/driver 提供。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 2630,
-      "sha256": "288c10c349bc04c94e0eb054359b60d0d3960472bb1869d6839ac9bb529e5cb7",
+      "size": 2645,
+      "sha256": "b63bdac10e85eedbdfc57fbf69c720bff38f4b070de128d7bc35f43d9f8b478e",
       "checksum_ok": true,
       "preview": null,
       "result": null,
@@ -5569,6 +5569,55 @@
         ]
       },
       "install_command": "osa install context-x86@0.1.0"
+    },
+    {
+      "package": "runtime-context-xtensa-0.1.0-src.tar.gz",
+      "download": "runtime-context-xtensa-0.1.0-src.tar.gz",
+      "checksum": "runtime-context-xtensa-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "context-xtensa",
+      "name": "context-xtensa",
+      "version": "0.1.0",
+      "description": "Xtensa LX6（ESP32 call0 ABI）任务上下文：协作式切换、trap frame 模型与 context.v1 扩展；用于 esp32-qemu 多任务。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 4198,
+      "sha256": "a226da325ed14a497974191866226b86befbbb34d0f8bbc6ac6ece1265c524ea",
+      "checksum_ok": true,
+      "preview": null,
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "context-xtensa",
+      "component_ref": "runtime/context-xtensa",
+      "component_path": "components/runtime/context-xtensa",
+      "source_path": "components/runtime/context-xtensa",
+      "role": "runtime",
+      "language": "c",
+      "targets": [
+        "qemu",
+        "metal"
+      ],
+      "target": "qemu,metal",
+      "provides": [
+        "context.v1"
+      ],
+      "requires": [
+        "cpu.v1"
+      ],
+      "compatibility": {
+        "families": [
+          "baremetal"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "esp32"
+        ]
+      },
+      "install_command": "osa install context-xtensa@0.1.0"
     },
     {
       "package": "runtime-iface-0.1.0-src.tar.gz",
