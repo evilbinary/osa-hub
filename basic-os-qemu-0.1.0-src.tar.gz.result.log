@@ -1,10 +1,10 @@
 [osa] 正在生成 OS：basic-os-qemu (qemu) ...
 [osa] 解析 profile、构建组件 ...
-[osa] 构建完成：11 个组件
+[osa] 构建完成：12 个组件
 [osa] 产物：E:\workspace\OS-Anything\out\basic-os-qemu\0.1.0\qemu\image
-[osa] 启动 QEMU 验证（7 条断言）...
-[osa] verify-image: 7/7 expectations
-verify-image: 7/7 expectations
+[osa] 启动 QEMU 验证（8 条断言）...
+[osa] verify-image: 8/8 expectations
+verify-image: 8/8 expectations
 
    ____  _____     _    
   / __ \/ ____|   / \   
@@ -25,9 +25,12 @@ platform raspi5-qemu
 
 [oa] kernel
 [oa] irq ready
-[oa] pmm ok, free pages=261969
+[oa] pmm ok, free pages=261965
 [oa] pmm alloc ok
 [oa] mmu ok
+[oa] context A
+[oa] context B
+[oa] context ok, capacity=128 caps=0xf
 [oa] timer irq 4 Hz
 [oa] tick 4
 [oa] tick 8
@@ -56,4 +59,3 @@ platform raspi5-qemu
 [oa] tick 100
 [oa] tick 104
 [oa] tick 108
-[oa] tick 112

@@ -1,12 +1,12 @@
 [osa] 正在生成 OS：raspi5-microkernel (qemu) ...
 [osa] 解析 profile、构建组件 ...
-[osa] 构建完成：32 个组件
+[osa] 构建完成：33 个组件
 [osa] 产物：E:\workspace\OS-Anything\out\raspi5-microkernel\0.1.0\qemu\image
-[osa] 启动 QEMU 验证（157 条断言）...
-[osa] verify-image: 157/157 expectations
+[osa] 启动 QEMU 验证（158 条断言）...
+[osa] verify-image: 158/158 expectations
 [osa] 无头产物已导出：lvgl-preview.png (176103 bytes, guest /ext2/lvgl-ui.png)
 [osa] 无头产物已导出：yui-preview.ppm (172815 bytes, guest /ext2/yui-ui.ppm)
-verify-image: 157/157 expectations
+verify-image: 158/158 expectations
 
    ____  _____     _    
   / __ \/ ____|   / \   
@@ -26,7 +26,8 @@ timer    62 MHz
 platform raspi5-qemu
 
 [oa] microkernel: boot
-[    0.003251] [INFO] microkernel: ram=1024 MiB cpus=2
+[    0.003854] [INFO] microkernel: ram=1024 MiB cpus=2
+[oa] context ok capacity=128 caps=0xf
 [oa] microkernel: task init pid=1
 [oa] mk smp mmu ok
 [oa] mk smp gic ok
@@ -52,8 +53,8 @@ platform raspi5-qemu
 [init] console ipc online
 [captest] revoke cascade ok
 [oa] task exit pid=8 code=0
-[init] clock ticks [vfs] microkernel vfs online
-7
+[vfs] microkernel vfs online
+[init] clock ticks 9
 [init] clock sleep ok
 [init] ipc call/reply ok
 [init] services ready
@@ -63,7 +64,7 @@ platform raspi5-qemu
 [shell] microkernel shell
 [shell] commands: help, echo, ticks, cpu, sleep, ps, services, ls, cat, mkdir, write, rm, pwd, cd, bin, exec, spawn, exit
 [shell] echo: microkernel shell
-[shell] ticks: 31
+[shell] ticks: 30
 [shell] ps:
 PID  PPID NAME      STATE     CPU LEVEL MEM     EXIT
 7    0    shell     runnable  1   user  544K    0
@@ -77,7 +78,7 @@ oa> help
 oa> echo shell input ok
 [shell] echo: shell input ok
 oa> ticks
-[shell] ticks: 149
+[shell] ticks: 116
 oa> cpu
 [shell] cpu: 1
 oa> ps
@@ -173,9 +174,9 @@ oa> [hello] spawned task running
 [oa] task exit pid=1 code=0
 spawn hello
 [shell] spawn /bin/hello pid=[oa] microkernel: task hello pid=1
-1[hello] spawned task running
+1
+[hello] spawned task running
 [oa] task exit pid=1 code=0
-
 oa> spawn leak
 [shell] spawn /bin/leak pid=[oa] microkernel: task leak pid=1
 1
@@ -203,9 +204,9 @@ oa> spawn rofs
 [shell] spawn /bin/rofs pid=[oa] microkernel: task rofs pid=1
 1
 oa> sleep 100
-[shell] sleep [rofs] mkdir denied
-100[rofs] derive denied
- ms
+[rofs] mkdir denied
+[shell] sleep [rofs] derive denied
+100 ms
 [rofs] child mkdir denied
 [rofs] parent mkdir allowed
 [rofs] child revoked
@@ -237,13 +238,13 @@ okoa> spawn shm
 [shell] spawn /bin/shm pid=[oa] microkernel: task shm pid=5
 [oa] microkernel: task shm-peer pid=6
 5
-oa> sleep 200
 [oa] task exit pid=6 code=0
-[shell] sleep [shm] notify ok
+oa> [shm] notify ok
 [shm-peer] async notify
 [shm-peer] async queued
-200[shm] peer ok cpu= ms
-0
+sleep 200
+[shm] peer ok cpu=[shell] sleep 0200
+ ms
 [shm] page2 ok
 [shm] revoke ok
 [shm] remap denied
@@ -251,8 +252,8 @@ oa> sleep 200
 [shell] sleep ok
 oa> spawn musl-test
 [shell] spawn /bin/musl-test pid=[oa] microkernel: task musl-test pid=5
-5[musl-test] snprintf 42 str=musl dec=42 
-oa> hex=0xbeef long=1234567890sleep 200
+5
+[musl-test] snprintf 42 str=musl dec=42 oa> hex=0xbeef long=1234567890sleep 200
 [musl-test] string len=11 cmp=-1 find=mu[shell] sleep sl200[musl-test] memmove=ababcd memcmp=0 ms
 [musl-test] qsort=1,2,3,4,5[musl-test] strtol=-42 end=! atoi=123[musl-test] malloc=malloc z=0[musl-test] ctype M u 1 1[musl-test] done
 [oa] task exit pid=5 code=0
@@ -261,8 +262,8 @@ oa> spawn lvgl-test
 [shell] spawn /bin/lvgl-test pid=[oa] microkernel: task lvgl-test pid=5
 5
 oa> sleep 300
-[shell] sleep 300[lvgl-test] backend memory
- ms
+[shell] sleep 300 ms
+[lvgl-test] backend memory
 [lvgl-test] display 320x180 flushes=23
 [lvgl-test] checksum=240465929
 [lvgl-test] pixels ok

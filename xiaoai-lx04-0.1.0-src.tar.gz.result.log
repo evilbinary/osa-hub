@@ -2,9 +2,9 @@
 [osa] 解析 profile、构建组件 ...
 [osa] 构建完成：28 个组件
 [osa] 产物：E:\workspace\OS-Anything\out\xiaoai-lx04\0.1.0\qemu\image
-[osa] 启动 QEMU 验证（19 条断言）...
-[osa] verify-image: 19/19 expectations
-verify-image: 19/19 expectations
+[osa] 启动 QEMU 验证（20 条断言）...
+[osa] verify-image: 20/20 expectations
+verify-image: 20/20 expectations
 
    ____  _____     _    
   / __ \/ ____|   / \   
@@ -24,17 +24,18 @@ timer    62 MHz
 platform xiaoai-lx04-qemu
 
 [oa] kernel-posix
-[oa] pmm ok, free pages=261732
-[oa] mmu ok, translate=1075421184
+[oa] pmm ok, free pages=261729
+[oa] mmu ok, translate=1075433472
 [oa] block capacity=196608
-[oa] block counter=77
+[oa] block counter=2
+[oa] context ok capacity=128 caps=0xf
 [oa] ELF entry=1207959552, segments=2
 [oa] processes=1
 [oa] smp cpu_on failed 18446744073709551614
 [oa] timer IRQ 4 Hz, scheduling user processes
 [sh] OS-Anything shell
 [sh] boot script
-[xiaoai] storage: boot counter ok count=77
+[xiaoai] storage: boot counter ok count=2
 [xiaoai] Xiao Ai LX04 system 0.1.0
 [xiaoai] soc MT8167A cpu 4x Cortex-A35 ram 1GiB storage 4GiB
 [xiaoai] display 3.97in 800x480 touch

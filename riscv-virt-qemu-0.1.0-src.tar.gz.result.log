@@ -1,10 +1,10 @@
 [osa] 正在生成 OS：riscv-virt-qemu (qemu) ...
 [osa] 解析 profile、构建组件 ...
-[osa] 构建完成：11 个组件
+[osa] 构建完成：12 个组件
 [osa] 产物：E:\workspace\OS-Anything\out\riscv-virt-qemu\0.1.0\qemu\image
-[osa] 启动 QEMU 验证（7 条断言）...
-[osa] verify-image: 7/7 expectations
-verify-image: 7/7 expectations
+[osa] 启动 QEMU 验证（8 条断言）...
+[osa] verify-image: 8/8 expectations
+verify-image: 8/8 expectations
 
 OpenSBI v1.7
    ____                    _____ ____ _____
@@ -89,9 +89,12 @@ platform riscv-virt-qemu
 platform riscv-virt-qemu
 [oa] kernel
 [oa] irq ready
-[oa] pmm ok, free pages=32213
+[oa] pmm ok, free pages=32209
 [oa] pmm alloc ok
 [oa] mmu ok
+[oa] context A
+[oa] context B
+[oa] context ok, capacity=128 caps=0xf
 [oa] timer irq 4 Hz
 [oa] tick 4
 [oa] tick 8
@@ -111,4 +114,3 @@ platform riscv-virt-qemu
 [oa] tick 64
 [oa] tick 68
 [oa] tick 72
-[oa] tick 76

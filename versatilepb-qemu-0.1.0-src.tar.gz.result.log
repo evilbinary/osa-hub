@@ -43,3 +43,5 @@ platform versatilepb-qemu
 [oa] tick 44
 [oa] tick 48
 [oa] tick 52
+[oa] tick 56
+[oa] tick 60

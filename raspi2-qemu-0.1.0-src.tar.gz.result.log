@@ -42,4 +42,3 @@ platform raspi2-qemu
 [oa] tick 40
 [oa] tick 44
 [oa] tick 48
-[oa] tick 52

@@ -5,8 +5,8 @@
   "version": "0.1.0",
   "ok": true,
   "status": "passed",
-  "summary": "verify-image: 19/19 expectations",
-  "generated_at": "2026-12-18T06:30:11+00:00",
+  "summary": "verify-image: 20/20 expectations",
+  "generated_at": "2026-12-18T08:45:13+00:00",
   "checks": [
     {
       "id": "compose",
@@ -16,7 +16,7 @@
     {
       "id": "verify",
       "ok": true,
-      "message": "verify-image: 19/19 expectations"
+      "message": "verify-image: 20/20 expectations"
     }
   ],
   "preview_generated": false

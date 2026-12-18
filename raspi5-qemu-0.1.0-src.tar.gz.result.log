@@ -1,12 +1,12 @@
 [osa] 正在生成 OS：raspi5-qemu (qemu) ...
 [osa] 解析 profile、构建组件 ...
-[osa] 源码未变化，跳过构建（缓存命中）
+[osa] 构建完成：28 个组件
 [osa] 产物：E:\workspace\OS-Anything\out\raspi5-qemu\0.1.0\qemu\image
-[osa] 启动 QEMU 验证（106 条断言）...
-[osa] verify-image: 106/106 expectations
+[osa] 启动 QEMU 验证（107 条断言）...
+[osa] verify-image: 107/107 expectations
 [osa] 无头产物已导出：lvgl-preview.png (176103 bytes, guest /ext2/lvgl-ui.png)
 [osa] 无头产物已导出：yui-preview.ppm (172815 bytes, guest /ext2/yui-ui.ppm)
-verify-image: 106/106 expectations
+verify-image: 107/107 expectations
 
    ____  _____     _    
   / __ \/ ____|   / \   
@@ -26,10 +26,11 @@ timer    62 MHz
 platform raspi5-qemu
 
 [oa] kernel-posix
-[oa] pmm ok, free pages=261732
-[oa] mmu ok, translate=1075421184
+[oa] pmm ok, free pages=261729
+[oa] mmu ok, translate=1075433472
 [oa] block capacity=196608
 [oa] block counter=2
+[oa] context ok capacity=128 caps=0xf
 [oa] ELF entry=1207959552, segments=2
 [oa] processes=1
 [oa] smp mmu ok

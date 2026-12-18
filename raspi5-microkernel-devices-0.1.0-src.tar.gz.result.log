@@ -1,10 +1,10 @@
 [osa] 正在生成 OS：raspi5-microkernel-devices (qemu) ...
 [osa] 解析 profile、构建组件 ...
-[osa] 构建完成：27 个组件
+[osa] 构建完成：28 个组件
 [osa] 产物：E:\workspace\OS-Anything\out\raspi5-microkernel-devices\0.1.0\qemu\image
-[osa] 启动 QEMU 验证（79 条断言）...
-[osa] verify-image: 79/79 expectations
-verify-image: 79/79 expectations
+[osa] 启动 QEMU 验证（80 条断言）...
+[osa] verify-image: 80/80 expectations
+verify-image: 80/80 expectations
 
    ____  _____     _    
   / __ \/ ____|   / \   
@@ -24,7 +24,8 @@ timer    62 MHz
 platform raspi5-qemu
 
 [oa] microkernel: boot
-[    0.002731] [INFO] microkernel: ram=1024 MiB cpus=2
+[    0.002703] [INFO] microkernel: ram=1024 MiB cpus=2
+[oa] context ok capacity=128 caps=0xf
 [oa] microkernel: task init pid=1
 [oa] mk smp mmu ok
 [oa] mk smp gic ok
@@ -37,18 +38,18 @@ platform raspi5-qemu
 [console] microkernel console online
 [oa] microkernel: task clock pid=4
 [oa] microkernel: task block pid=5
-[clock] microkernel clock online
 [oa] microkernel: task block2 pid=6
+[clock] microkernel clock online
 [oa] microkernel: task vfs pid=7
-[block2] block service online
-[oa] microkernel: task worker pid=8
 [block] block service online
-[oa] microkernel: task shell pid=9
-[block2] capacity 131072 sectors
-[oa] microkernel: task captest pid=10
+[oa] microkernel: task worker pid=8
 [block] capacity 32768 sectors
-[worker] microkernel client online
+[oa] microkernel: task shell pid=9
+[block2] block service online
+[oa] microkernel: task captest pid=10
 [block] capacity 16384 sectors
+[worker] microkernel client online
+[block2] capacity 131072 sectors
 [captest] try wait ok
 [init] microkernel service manager
 [worker] client exiting
@@ -57,7 +58,7 @@ platform raspi5-qemu
 [init] console ipc online
 [captest] revoke cascade ok
 [init] clock ticks [oa] task exit pid=10 code=0
-7
+8
 [vfs] microkernel vfs online
 [init] clock sleep ok
 [init] ipc call/reply ok
@@ -68,7 +69,7 @@ platform raspi5-qemu
 [shell] microkernel shell
 [shell] commands: help, echo, ticks, cpu, sleep, ps, services, ls, cat, mkdir, write, rm, pwd, cd, bin, exec, spawn, exit
 [shell] echo: microkernel shell
-[shell] ticks: 29
+[shell] ticks: 31
 [shell] ps:
 PID  PPID NAME      STATE     CPU LEVEL MEM     EXIT
 9    0    shell     runnable  1   user  544K    0
@@ -93,8 +94,8 @@ oa> services
 [shell] services:
 console v1
 clock v1
-block2 v1
 block v1
+block2 v1
 vfs v1
 oa> services check block
 [shell] block running v1
@@ -176,8 +177,8 @@ block2-okoa> spawn blk-test
 6[blk-test] missing rejected
 
 oa> sleep 200
-[shell] sleep [blk-test] data0 capacity=32768
-200 ms
+[shell] sleep 200 ms
+[blk-test] data0 capacity=32768
 [blk-test] raw0 capacity=16384
 [blk-test] extra0 capacity=131072
 [blk-test] data0 super ok

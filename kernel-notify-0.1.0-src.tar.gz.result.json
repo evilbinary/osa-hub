@@ -6,12 +6,12 @@
   "ok": true,
   "status": "passed",
   "summary": "host tests: 1/1",
-  "generated_at": "2026-12-18T06:39:20+00:00",
+  "generated_at": "2026-12-18T08:42:25+00:00",
   "checks": [
     {
       "id": "notify-unit",
       "ok": true,
-      "message": "ok 1.421s"
+      "message": "ok 5.985s"
     }
   ]
 }

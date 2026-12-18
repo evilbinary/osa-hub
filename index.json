@@ -21,25 +21,25 @@
       "description": "最小 baremetal OS：通用 kernel + PL011 + PMM + MMU + GICv2 + ARM generic timer。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 132240,
-      "sha256": "b8add03a31e4393f91e970e80c16a56f962f83324e3522d9ff77218fb0439188",
+      "size": 138557,
+      "sha256": "fa56a4b123d4ed4cbd2c8e54433ae8ed9d0dd5db329b4aae7902aabf84174108",
       "checksum_ok": true,
-      "preview": "previews/basic-os-qemu-0.1.0-src-b8add03a.png",
+      "preview": "previews/basic-os-qemu-0.1.0-src-fa56a4b1.png",
       "result": {
         "ok": true,
         "status": "passed",
-        "summary": "verify-image: 7/7 expectations",
-        "generated_at": "2026-12-18T06:21:13+00:00",
+        "summary": "verify-image: 8/8 expectations",
+        "generated_at": "2026-12-18T08:43:33+00:00",
         "checks": [
           {
             "id": "compose",
             "ok": true,
-            "message": "composed basic-os-qemu@0.1.0 for qemu with baremetal/aarch64-none-elf; plan written to E:\\workspace\\OS-Anything\\out\\basic-os-qemu\\0.1.0\\qemu\\plan.yml; built 11 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\basic-os-qemu\\0.1.0\\qemu\\image"
+            "message": "composed basic-os-qemu@0.1.0 for qemu with baremetal/aarch64-none-elf; plan written to E:\\workspace\\OS-Anything\\out\\basic-os-qemu\\0.1.0\\qemu\\plan.yml; built 12 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\basic-os-qemu\\0.1.0\\qemu\\image"
           },
           {
             "id": "verify",
             "ok": true,
-            "message": "verify-image: 7/7 expectations"
+            "message": "verify-image: 8/8 expectations"
           }
         ],
         "log": "basic-os-qemu-0.1.0-src.tar.gz.result.log"
@@ -2745,8 +2745,8 @@
       "description": "AArch64 异常入口：VBAR_EL1 向量表、exception frame、SVC/IRQ 和 EL0 fault 隔离。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 2389,
-      "sha256": "7a720a46cd42f76dda7472b1e122899a7426f35582f799487bb501146108bf9c",
+      "size": 1739,
+      "sha256": "3e0873bf093304f0394fd4ee5a949d478bbeba1db77df79725e760d9c723799a",
       "checksum_ok": true,
       "preview": null,
       "result": null,
@@ -2767,7 +2767,8 @@
         "exception.v1"
       ],
       "requires": [
-        "cpu.v1"
+        "cpu.v1",
+        "context.v1"
       ],
       "compatibility": {
         "families": [
@@ -2893,8 +2894,8 @@
       "description": "RISC-V 64 S-mode 异常/中断入口：stvec 向量、trap frame 保存/恢复和异常分发，提供 exception.v1。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 1963,
-      "sha256": "fc2e5fcc2f9405a453b7f1196e72bfb14dd1354165065bf58600976447cc4f66",
+      "size": 1568,
+      "sha256": "080244f2a85b04f8b1f13dcf3ff1149fcbb53e82e3c925eb9633013f110ea995",
       "checksum_ok": true,
       "preview": null,
       "result": null,
@@ -2915,7 +2916,8 @@
         "exception.v1"
       ],
       "requires": [
-        "cpu.v1"
+        "cpu.v1",
+        "context.v1"
       ],
       "compatibility": {
         "families": [
@@ -2991,8 +2993,8 @@
       "description": "x86-64 异常/中断入口：IDT 门描述符表、trap frame 保存/恢复、iretq 返回，提供 exception.v1。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 2466,
-      "sha256": "9810e885f70a0d53599d604be46ebb92e7fc9008506682e65f96b1095120d60f",
+      "size": 2366,
+      "sha256": "60a1d55002bd5ad3bcc961944dfcb4026f48cca46624a58303cf1adaf75f432d",
       "checksum_ok": true,
       "preview": null,
       "result": null,
@@ -3013,7 +3015,8 @@
         "exception.v1"
       ],
       "requires": [
-        "cpu.v1"
+        "cpu.v1",
+        "context.v1"
       ],
       "compatibility": {
         "families": [
@@ -3040,8 +3043,8 @@
       "description": "同步端点 IPC：消息路由、端点能力、cap token 派生/撤销、call/recv/reply、阻塞与唤醒。通过 ipc.v1 可替换。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 3715,
-      "sha256": "f16937c72eb68e354aa926dff14f1b37eac20ab43c2abc1104539ae0dabb4a69",
+      "size": 3689,
+      "sha256": "22aa9e25b473dcc2a84369c7efe1bf196e5f20d17697a1f8b128711236e4207c",
       "checksum_ok": true,
       "preview": null,
       "result": null,
@@ -3149,8 +3152,8 @@
       "description": "通用 baremetal 内核主体：从 boot_info 接管，初始化 serial/irq/pmm/mmu/timer；板级地址由 boot/platform/driver 提供。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 2115,
-      "sha256": "f19d4cda11dc7ed6dac956a067fc52816bd35ba5d75de998a1a30e58b3865d58",
+      "size": 2596,
+      "sha256": "ef3192644e8b35e4469fc1e8b21392104b08a9ad067b1d6c44b55db2d6abe787",
       "checksum_ok": true,
       "preview": null,
       "result": null,
@@ -3210,8 +3213,8 @@
       "description": "QEMU ARM64 POSIX/shell 内核：在通用 kernel.v1 上组合 process/aspace/posix/vfs/shell；不含板级 MMIO 地址。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 3091,
-      "sha256": "4b462cf0c9eec635b873bfbf18aa3bc4870a6180732f048f43d8feddaba8b916",
+      "size": 3246,
+      "sha256": "1adfb46db73b86fad109927f8aed683bbd36ee63a27a3db411baa27a1958a3aa",
       "checksum_ok": true,
       "preview": null,
       "result": null,
@@ -3241,6 +3244,7 @@
         "aspace.v1",
         "loader.v1",
         "process.v1",
+        "context.v1",
         "syscall.v1",
         "usercopy.v1",
         "posix.v1",
@@ -3323,8 +3327,8 @@
       "description": "ARM64 QEMU 微内核：只做 EL0 任务、地址空间、定时抢占和同步 IPC；串口/时钟/init 是用户态服务。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 4250,
-      "sha256": "b657cdd1bf0e020e71b46cb8fad71b4cb5fa87c13a592f2c5df47de839675a22",
+      "size": 4408,
+      "sha256": "e772a5a2b169e84e6393f2ac364f22801979b4e6eb1efe4c3b65eb99453c409b",
       "checksum_ok": true,
       "preview": null,
       "result": null,
@@ -3358,6 +3362,7 @@
         "loader.v1",
         "process.v1",
         "sched.v1",
+        "context.v1",
         "syscall.v1",
         "mk.syscall.v1",
         "timer.v1",
@@ -3687,20 +3692,20 @@
       "description": "异步 notification 对象：bitset 信号、阻塞等待、多等待者和 cap 授权；通过 notify.v1 提供。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 3042,
-      "sha256": "67194d48d7e87ba63c5ae8f66752b24f7b74269b619a48a12d27b33e8333b522",
+      "size": 3025,
+      "sha256": "3abcbbd9c03c466247e6c3d1c933052958eb03d161be52221d0739413e9b46cf",
       "checksum_ok": true,
       "preview": null,
       "result": {
         "ok": true,
         "status": "passed",
         "summary": "host tests: 1/1",
-        "generated_at": "2026-12-18T06:39:20+00:00",
+        "generated_at": "2026-12-18T08:42:25+00:00",
         "checks": [
           {
             "id": "notify-unit",
             "ok": true,
-            "message": "ok 1.421s"
+            "message": "ok 5.985s"
           }
         ],
         "log": "kernel-notify-0.1.0-src.tar.gz.result.log"
@@ -3803,8 +3808,8 @@
       "description": "动态 EL0 进程表：PID、名称、parent/child、runnable/blocked/dead、per-PID 内核栈和 trap frame，数量只受内存限制。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 4013,
-      "sha256": "bc340b1cfa7096f45be7fc6dffb37f64a3aa115e78583e0d7b21d2b80144d780",
+      "size": 4475,
+      "sha256": "365b8ca07af1fbfa76f07727d59592a0f377255953cd6d9ca0fa9fec0d96613c",
       "checksum_ok": true,
       "preview": null,
       "result": null,
@@ -3826,7 +3831,7 @@
       ],
       "requires": [
         "cpu.v1",
-        "exception.v1",
+        "context.v1",
         "aspace.v1",
         "pmm.v1"
       ],
@@ -4302,25 +4307,25 @@
       "description": "550W / MOSS 主题案例 OS：ARM64 QEMU 上启动 kernel-posix，生成 MOSS 系统并输出“550W 您的 MOSS 系统正在生成中”。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 285075,
-      "sha256": "b7a96ba168cd3cbc646cba0eca31222f856e99ee033196d123ba306622cd5ae4",
+      "size": 295914,
+      "sha256": "6e1e1395a18d97810a62fa1d20b6b30755ffcfdee51c8dc546a1c2c32961cfcb",
       "checksum_ok": true,
-      "preview": "previews/moss-550w-0.1.0-src-b7a96ba1.png",
+      "preview": "previews/moss-550w-0.1.0-src-6e1e1395.png",
       "result": {
         "ok": true,
         "status": "passed",
-        "summary": "verify-image: 7/7 expectations",
-        "generated_at": "2026-12-18T03:39:08+00:00",
+        "summary": "verify-image: 8/8 expectations",
+        "generated_at": "2026-12-18T08:43:42+00:00",
         "checks": [
           {
             "id": "compose",
             "ok": true,
-            "message": "composed moss-550w@0.1.0 for qemu with baremetal/aarch64-none-elf; plan written to E:\\workspace\\OS-Anything\\out\\moss-550w\\0.1.0\\qemu\\plan.yml; built 28 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\moss-550w\\0.1.0\\qemu\\image (cached: sources unchanged)"
+            "message": "composed moss-550w@0.1.0 for qemu with baremetal/aarch64-none-elf; plan written to E:\\workspace\\OS-Anything\\out\\moss-550w\\0.1.0\\qemu\\plan.yml; built 28 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\moss-550w\\0.1.0\\qemu\\image"
           },
           {
             "id": "verify",
             "ok": true,
-            "message": "verify-image: 7/7 expectations"
+            "message": "verify-image: 8/8 expectations"
           }
         ],
         "log": "moss-550w-0.1.0-src.tar.gz.result.log"
@@ -4492,15 +4497,15 @@
       "description": "ARMv7-A（Cortex-A7）QEMU Raspberry Pi 2B 最小 baremetal OS：PL011 UART0 + BCM2836 CNTV 定时器 + BCM2835 中断控制器 + PMM + MMU + baremetal kernel。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 128691,
-      "sha256": "fa24ba6ab82d34706dae09432e51875a8adb633f122cc1c59690212d54827800",
+      "size": 130278,
+      "sha256": "95f03f09ea10e283956c43a798b781060e8a93820a588578b4ef95c706bc3009",
       "checksum_ok": true,
-      "preview": "previews/raspi2-qemu-0.1.0-src-fa24ba6a.png",
+      "preview": "previews/raspi2-qemu-0.1.0-src-95f03f09.png",
       "result": {
         "ok": true,
         "status": "passed",
         "summary": "verify-image: 7/7 expectations",
-        "generated_at": "2026-12-18T06:26:59+00:00",
+        "generated_at": "2026-12-18T08:45:41+00:00",
         "checks": [
           {
             "id": "compose",
@@ -4537,25 +4542,25 @@
       "description": "ARMv8-A（Cortex-A53）QEMU Raspberry Pi 3B 最小 baremetal OS：PL011 UART0 + BCM2837 CNTV 定时器 + BCM2835 中断控制器 + PMM + MMU + baremetal kernel。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 131584,
-      "sha256": "0593a356d6ba660743c1697665c41a396f38b7a4e8a6bae49e914c173f5ec2dd",
+      "size": 137964,
+      "sha256": "d27e66fe51804c3160f1a797b715d67e006d89677d557ab49ae2668f686c5d35",
       "checksum_ok": true,
-      "preview": "previews/raspi3-qemu-0.1.0-src-0593a356.png",
+      "preview": "previews/raspi3-qemu-0.1.0-src-d27e66fe.png",
       "result": {
         "ok": true,
         "status": "passed",
-        "summary": "verify-image: 7/7 expectations",
-        "generated_at": "2026-12-18T06:27:24+00:00",
+        "summary": "verify-image: 8/8 expectations",
+        "generated_at": "2026-12-18T08:44:12+00:00",
         "checks": [
           {
             "id": "compose",
             "ok": true,
-            "message": "composed raspi3-qemu@0.1.0 for qemu with baremetal/aarch64-none-elf; plan written to E:\\workspace\\OS-Anything\\out\\raspi3-qemu\\0.1.0\\qemu\\plan.yml; built 11 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\raspi3-qemu\\0.1.0\\qemu\\image"
+            "message": "composed raspi3-qemu@0.1.0 for qemu with baremetal/aarch64-none-elf; plan written to E:\\workspace\\OS-Anything\\out\\raspi3-qemu\\0.1.0\\qemu\\plan.yml; built 12 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\raspi3-qemu\\0.1.0\\qemu\\image"
           },
           {
             "id": "verify",
             "ok": true,
-            "message": "verify-image: 7/7 expectations"
+            "message": "verify-image: 8/8 expectations"
           }
         ],
         "log": "raspi3-qemu-0.1.0-src.tar.gz.result.log"
@@ -4582,25 +4587,25 @@
       "description": "Raspberry Pi 5 风格 QEMU virt 上的 ARM64 微内核：特权内核只做任务/地址空间/IPC/定时抢占，console/clock/init 是 EL0 服务。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 285466,
-      "sha256": "6db7d098eb1773bb691523dd55850ad15eb0da4c57ef9617380a31b8cb887e15",
+      "size": 295750,
+      "sha256": "68fb908dfff9f390a828fce4c693721f776c8f115e10a9579c53ebf166a84a9a",
       "checksum_ok": true,
-      "preview": "previews/raspi5-microkernel-0.1.0-src-6db7d098.png",
+      "preview": "previews/raspi5-microkernel-0.1.0-src-68fb908d.png",
       "result": {
         "ok": true,
         "status": "passed",
-        "summary": "verify-image: 157/157 expectations",
-        "generated_at": "2026-12-18T06:38:42+00:00",
+        "summary": "verify-image: 158/158 expectations",
+        "generated_at": "2026-12-18T08:47:26+00:00",
         "checks": [
           {
             "id": "compose",
             "ok": true,
-            "message": "composed raspi5-microkernel@0.1.0 for qemu with microkernel/aarch64-none-elf; plan written to E:\\workspace\\OS-Anything\\out\\raspi5-microkernel\\0.1.0\\qemu\\plan.yml; built 32 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\raspi5-microkernel\\0.1.0\\qemu\\image"
+            "message": "composed raspi5-microkernel@0.1.0 for qemu with microkernel/aarch64-none-elf; plan written to E:\\workspace\\OS-Anything\\out\\raspi5-microkernel\\0.1.0\\qemu\\plan.yml; built 33 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\raspi5-microkernel\\0.1.0\\qemu\\image"
           },
           {
             "id": "verify",
             "ok": true,
-            "message": "verify-image: 157/157 expectations"
+            "message": "verify-image: 158/158 expectations"
           }
         ],
         "log": "raspi5-microkernel-0.1.0-src.tar.gz.result.log"
@@ -4627,25 +4632,25 @@
       "description": "ARM64 微内核多 block 设备部署：root 直接内嵌在 VFS；block 进程托管 data0/raw0；block2 进程托管 extra0；应用通过 block.v1 handle 访问全部设备。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 293384,
-      "sha256": "6b61713daa8ee8fdc8334b45bea54c512a9141809f1c1715a8ed0baca72d6e10",
+      "size": 304398,
+      "sha256": "d483f07182e99dfc059322adb47130defd96da5312ad222f90911ef8ac68fc6c",
       "checksum_ok": true,
-      "preview": "previews/raspi5-microkernel-devices-0.1.0-src-6b61713d.png",
+      "preview": "previews/raspi5-microkernel-devices-0.1.0-src-d483f071.png",
       "result": {
         "ok": true,
         "status": "passed",
-        "summary": "verify-image: 79/79 expectations",
-        "generated_at": "2026-12-18T07:18:39+00:00",
+        "summary": "verify-image: 80/80 expectations",
+        "generated_at": "2026-12-18T08:51:22+00:00",
         "checks": [
           {
             "id": "compose",
             "ok": true,
-            "message": "composed raspi5-microkernel-devices@0.1.0 for qemu with microkernel/aarch64-none-elf; plan written to E:\\workspace\\OS-Anything\\out\\raspi5-microkernel-devices\\0.1.0\\qemu\\plan.yml; built 27 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\raspi5-microkernel-devices\\0.1.0\\qemu\\image"
+            "message": "composed raspi5-microkernel-devices@0.1.0 for qemu with microkernel/aarch64-none-elf; plan written to E:\\workspace\\OS-Anything\\out\\raspi5-microkernel-devices\\0.1.0\\qemu\\plan.yml; built 28 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\raspi5-microkernel-devices\\0.1.0\\qemu\\image"
           },
           {
             "id": "verify",
             "ok": true,
-            "message": "verify-image: 79/79 expectations"
+            "message": "verify-image: 80/80 expectations"
           }
         ],
         "log": "raspi5-microkernel-devices-0.1.0-src.tar.gz.result.log"
@@ -4672,25 +4677,25 @@
       "description": "Raspberry Pi 5 风格 QEMU virt 上的 ARM64 微内核：用户态驱动变体，VFS 通过 block.v1 IPC 访问独立 EL0 block 服务，后者独占 virtio-blk。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 293185,
-      "sha256": "d31229e5dda59170eccfa824ec8979212f11ddf8f42cc76d76ad76684f1c2d33",
+      "size": 300605,
+      "sha256": "a3425536cbfd3a5be91a7054bd2b26a9cf7daabe126452a00af95bca0b1c8c8f",
       "checksum_ok": true,
-      "preview": "previews/raspi5-microkernel-userdrivers-qemu-0.1.0-src-d31229e5.png",
+      "preview": "previews/raspi5-microkernel-userdrivers-qemu-0.1.0-src-a3425536.png",
       "result": {
         "ok": true,
         "status": "passed",
-        "summary": "verify-image: 143/143 expectations",
-        "generated_at": "2026-12-18T07:34:55+00:00",
+        "summary": "verify-image: 144/144 expectations",
+        "generated_at": "2026-12-18T08:49:22+00:00",
         "checks": [
           {
             "id": "compose",
             "ok": true,
-            "message": "composed raspi5-microkernel-userdrivers-qemu@0.1.0 for qemu with microkernel/aarch64-none-elf; plan written to E:\\workspace\\OS-Anything\\out\\raspi5-microkernel-userdrivers-qemu\\0.1.0\\qemu\\plan.yml; built 27 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\raspi5-microkernel-userdrivers-qemu\\0.1.0\\qemu\\image"
+            "message": "composed raspi5-microkernel-userdrivers-qemu@0.1.0 for qemu with microkernel/aarch64-none-elf; plan written to E:\\workspace\\OS-Anything\\out\\raspi5-microkernel-userdrivers-qemu\\0.1.0\\qemu\\plan.yml; built 28 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\raspi5-microkernel-userdrivers-qemu\\0.1.0\\qemu\\image"
           },
           {
             "id": "verify",
             "ok": true,
-            "message": "verify-image: 143/143 expectations"
+            "message": "verify-image: 144/144 expectations"
           }
         ],
         "log": "raspi5-microkernel-userdrivers-qemu-0.1.0-src.tar.gz.result.log"
@@ -4717,25 +4722,25 @@
       "description": "Raspberry Pi 5 class ARM64 QEMU 组合：shell + ext2 程序加载，timer tick + sched + 独立地址空间。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 295579,
-      "sha256": "6a6b636e13d00501222019c5b03c664c1ae94114573a73c8a4cab97414390a2e",
+      "size": 303788,
+      "sha256": "916f0b9ef91d0dfe47648b5fc1436e10c164b684b089c795bcdc5741f6230ebe",
       "checksum_ok": true,
-      "preview": "previews/raspi5-qemu-0.1.0-src-6a6b636e.png",
+      "preview": "previews/raspi5-qemu-0.1.0-src-916f0b9e.png",
       "result": {
         "ok": true,
         "status": "passed",
-        "summary": "verify-image: 106/106 expectations",
-        "generated_at": "2026-12-18T06:23:08+00:00",
+        "summary": "verify-image: 107/107 expectations",
+        "generated_at": "2026-12-18T08:46:22+00:00",
         "checks": [
           {
             "id": "compose",
             "ok": true,
-            "message": "composed raspi5-qemu@0.1.0 for qemu with baremetal/aarch64-none-elf; plan written to E:\\workspace\\OS-Anything\\out\\raspi5-qemu\\0.1.0\\qemu\\plan.yml; built 28 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\raspi5-qemu\\0.1.0\\qemu\\image (cached: sources unchanged)"
+            "message": "composed raspi5-qemu@0.1.0 for qemu with baremetal/aarch64-none-elf; plan written to E:\\workspace\\OS-Anything\\out\\raspi5-qemu\\0.1.0\\qemu\\plan.yml; built 28 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\raspi5-qemu\\0.1.0\\qemu\\image"
           },
           {
             "id": "verify",
             "ok": true,
-            "message": "verify-image: 106/106 expectations"
+            "message": "verify-image: 107/107 expectations"
           }
         ],
         "log": "raspi5-qemu-0.1.0-src.tar.gz.result.log"
@@ -4762,25 +4767,25 @@
       "description": "RISC-V 64（RV64GC）QEMU virt 最小 baremetal OS：OpenSBI + NS16550A UART0 + SBI timer + Sv39 MMU + PMM + baremetal kernel。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 129387,
-      "sha256": "57fe6539c163066f1541fdbf83630f744493ed9ced07cd1df64acf16cc5d566f",
+      "size": 136030,
+      "sha256": "a5e57f216804dac0d211a7d7d9c683905754ba967802b092e214aab5023e7301",
       "checksum_ok": true,
-      "preview": "previews/riscv-virt-qemu-0.1.0-src-57fe6539.png",
+      "preview": "previews/riscv-virt-qemu-0.1.0-src-a5e57f21.png",
       "result": {
         "ok": true,
         "status": "passed",
-        "summary": "verify-image: 7/7 expectations",
-        "generated_at": "2026-12-18T06:27:53+00:00",
+        "summary": "verify-image: 8/8 expectations",
+        "generated_at": "2026-12-18T08:44:48+00:00",
         "checks": [
           {
             "id": "compose",
             "ok": true,
-            "message": "composed riscv-virt-qemu@0.1.0 for qemu with baremetal/riscv64-none-elf; plan written to E:\\workspace\\OS-Anything\\out\\riscv-virt-qemu\\0.1.0\\qemu\\plan.yml; built 11 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\riscv-virt-qemu\\0.1.0\\qemu\\image"
+            "message": "composed riscv-virt-qemu@0.1.0 for qemu with baremetal/riscv64-none-elf; plan written to E:\\workspace\\OS-Anything\\out\\riscv-virt-qemu\\0.1.0\\qemu\\plan.yml; built 12 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\riscv-virt-qemu\\0.1.0\\qemu\\image"
           },
           {
             "id": "verify",
             "ok": true,
-            "message": "verify-image: 7/7 expectations"
+            "message": "verify-image: 8/8 expectations"
           }
         ],
         "log": "riscv-virt-qemu-0.1.0-src.tar.gz.result.log"
@@ -4807,20 +4812,20 @@
       "description": "Sunniwell Z96A RK3568 真机 bring-up：UART2 + GICv3 + generic timer PPI 27 + eMMC 读取；U-Boot loady/go 启动，串口输出 tick。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 83048,
-      "sha256": "652a52565d49361f0869f205c2acba7fe03487c380bbdb50e11b9af79013ebfb",
+      "size": 89215,
+      "sha256": "77dc53298ebd196ae8ca10b8cd645ed38579cc4424ef513fe77301e4fb5ae3ac",
       "checksum_ok": true,
       "preview": null,
       "result": {
         "ok": true,
         "status": "passed",
-        "summary": "run rk3568-z96a: compose: ok; manual: ok",
-        "generated_at": "2026-12-18T07:27:09+00:00",
+        "summary": "run: compose: ok; manual: ok",
+        "generated_at": "2026-12-18T08:51:51+00:00",
         "checks": [
           {
             "id": "compose",
             "ok": true,
-            "message": "composed rk3568-z96a@0.1.0 for metal with baremetal/aarch64-none-elf; plan written to E:\\workspace\\OS-Anything\\out\\rk3568-z96a\\0.1.0\\metal\\plan.yml; built 13 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\rk3568-z96a\\0.1.0\\metal\\image"
+            "message": "composed rk3568-z96a@0.1.0 for metal with baremetal/aarch64-none-elf; plan written to E:\\workspace\\OS-Anything\\out\\rk3568-z96a\\0.1.0\\metal\\plan.yml; built 14 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\rk3568-z96a\\0.1.0\\metal\\image"
           },
           {
             "id": "manual",
@@ -4852,20 +4857,20 @@
       "description": "Raspberry Pi 5 / BCM2712 微内核 bring-up：Pi firmware 直载 kernel8.img，UART/GIC/MMU/CNTV timer/PCIe2/RP1/microSD MMC。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 260072,
-      "sha256": "9d1b57f25e868557bea11ea5a4a20d8f788a67254c9badfdc0988061eb64da98",
+      "size": 270392,
+      "sha256": "bb5747479355ccff982da89332bfe54426639bdb314c53575a073a7b242b7118",
       "checksum_ok": true,
       "preview": null,
       "result": {
         "ok": true,
         "status": "passed",
-        "summary": "run rpi5: compose: ok; manual: ok",
-        "generated_at": "2026-12-18T07:28:03+00:00",
+        "summary": "run: compose: ok; manual: ok",
+        "generated_at": "2026-12-18T08:51:48+00:00",
         "checks": [
           {
             "id": "compose",
             "ok": true,
-            "message": "composed rpi5@0.1.0 for metal with microkernel/aarch64-none-elf; plan written to E:\\workspace\\OS-Anything\\out\\rpi5\\0.1.0\\metal\\plan.yml; built 36 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\rpi5\\0.1.0\\metal\\image"
+            "message": "composed rpi5@0.1.0 for metal with microkernel/aarch64-none-elf; plan written to E:\\workspace\\OS-Anything\\out\\rpi5\\0.1.0\\metal\\plan.yml; built 37 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\rpi5\\0.1.0\\metal\\image"
           },
           {
             "id": "manual",
@@ -4894,11 +4899,11 @@
       "id": "context-arm64",
       "name": "context-arm64",
       "version": "0.1.0",
-      "description": "AArch64 协作式上下文切换，提供 context.v1。",
+      "description": "AArch64 完整任务上下文：EL0/EL1 trap frame、FP/SIMD、per-CPU current、aspace 绑定，提供 context.v1 扩展。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 1983,
-      "sha256": "635d2e2f9fa88e880ee72704f49da17d2e18912e5071d2a1b9410862755abfbb",
+      "size": 5704,
+      "sha256": "8a8a07e4eff010f7fcecc70d625cf525925bcd594be509c50f39b650f3ef4ba4",
       "checksum_ok": true,
       "preview": null,
       "result": null,
@@ -4918,10 +4923,13 @@
       "provides": [
         "context.v1"
       ],
-      "requires": [],
+      "requires": [
+        "cpu.v1"
+      ],
       "compatibility": {
         "families": [
-          "baremetal"
+          "baremetal",
+          "microkernel"
         ],
         "domain": [
           "kernel"
@@ -4941,11 +4949,11 @@
       "id": "context-armv7m",
       "name": "context-armv7m",
       "version": "0.1.0",
-      "description": "Cortex-M 协作式上下文切换；目前只有契约。",
+      "description": "Cortex-M 完整任务上下文：硬件/软件异常帧模型、协作式切换与 per-task 上下文；当前无 Cortex-M 内核/boot 集成。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 574,
-      "sha256": "21b06e0ea499aeb948d64a183c3c87716b7e7c6c9e5a1ec76698462f6a65c11f",
+      "size": 4215,
+      "sha256": "c8661b948c78791c2a8403a668383525800b7a96f46d01d6b524192d1729465a",
       "checksum_ok": true,
       "preview": null,
       "result": null,
@@ -4967,9 +4975,16 @@
       ],
       "requires": [],
       "compatibility": {
-        "families": [],
-        "domain": [],
-        "isa": []
+        "families": [
+          "baremetal"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "armv7m",
+          "armv7e-m"
+        ]
       },
       "install_command": "osa install context-armv7m@0.1.0"
     },
@@ -4982,11 +4997,11 @@
       "id": "context-riscv64",
       "name": "context-riscv64",
       "version": "0.1.0",
-      "description": "RISC-V 64 协作式上下文切换；目前只有契约。",
+      "description": "RISC-V 64 完整任务上下文：S/U trap frame、FP 状态、per-CPU current 与地址空间绑定，提供 context.v1 扩展。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 579,
-      "sha256": "24441e3413494dde6fb0651bc67d69b24f80fea8ecb185a797fa63c6926b14bf",
+      "size": 5678,
+      "sha256": "cdb3b46e3df21e9c6f36198a8f996bdb381655e03506c91eb626e789a9010f50",
       "checksum_ok": true,
       "preview": null,
       "result": null,
@@ -5006,11 +5021,20 @@
       "provides": [
         "context.v1"
       ],
-      "requires": [],
+      "requires": [
+        "cpu.v1"
+      ],
       "compatibility": {
-        "families": [],
-        "domain": [],
-        "isa": []
+        "families": [
+          "baremetal",
+          "microkernel"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "rv64gc"
+        ]
       },
       "install_command": "osa install context-riscv64@0.1.0"
     },
@@ -5023,11 +5047,11 @@
       "id": "context-x86",
       "name": "context-x86",
       "version": "0.1.0",
-      "description": "x86_64 协作式上下文切换；目前只有契约。",
+      "description": "x86_64 完整任务上下文：trap frame、per-CPU current 与地址空间绑定，提供 context.v1 扩展；FPU/SIMD 状态暂未启用。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 566,
-      "sha256": "b7f5d19ae2834bc409be98ad948f70518280870e6ec3cb5fad55c4a34deeaf61",
+      "size": 4693,
+      "sha256": "17a3361815b3c8c153f6c56348df209638b86a8682f320c381550dc060a032d1",
       "checksum_ok": true,
       "preview": null,
       "result": null,
@@ -5047,11 +5071,20 @@
       "provides": [
         "context.v1"
       ],
-      "requires": [],
+      "requires": [
+        "cpu.v1"
+      ],
       "compatibility": {
-        "families": [],
-        "domain": [],
-        "isa": []
+        "families": [
+          "baremetal",
+          "microkernel"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "x86_64"
+        ]
       },
       "install_command": "osa install context-x86@0.1.0"
     },
@@ -6474,8 +6507,8 @@
       "description": "微内核 syscall ABI 与 handler：IPC、clock、ps、wait、yield、exit、spawn 分发。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 7504,
-      "sha256": "4b896303d765f56a6856d1879590cad4677fbb34f0b044a3ccd649a48ceee76d",
+      "size": 7494,
+      "sha256": "b607c52c6ca4b6b5a26dd109c1364ebf21250fd02bbd208ca4e9b3a8e1afb1be",
       "checksum_ok": true,
       "preview": null,
       "result": null,
@@ -6537,8 +6570,8 @@
       "description": "最小 POSIX personality：open/read/write/lseek/mkdir/unlink/rmdir/stat/getdents/chdir/getcwd/wait/mmap/getpid/spawn/execve/pipe/fork/exit/pid/ticks/poweroff/ps。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 11363,
-      "sha256": "9dd5978f2e76928e869aa77874ad11c0140745f5867e289dda7338b7ecac138d",
+      "size": 11451,
+      "sha256": "6301500167717363f9ad0727b6acfa5acde3c64cb9d9f006fac32ff4ff4cde44",
       "checksum_ok": true,
       "preview": null,
       "result": null,
@@ -6561,6 +6594,7 @@
       "requires": [
         "syscall.v1",
         "process.v1",
+        "context.v1",
         "aspace.v1",
         "pmm.v1",
         "serial.v1",
@@ -8713,15 +8747,15 @@
       "description": "ARMv5TE（ARM926EJ-S）QEMU Versatile/PB 最小 baremetal OS：PL011 UART0 + PL190 VIC + SP804 timer + PMM + MMU + baremetal kernel。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 128074,
-      "sha256": "ae5ce049266bc746b74975c38a70d9b838e3b338876eaf895dff4a4901189bee",
+      "size": 129670,
+      "sha256": "3e2a08b52f4629411cbd7a0c2f1b64ec22058d044912f565f0450435910ff03d",
       "checksum_ok": true,
-      "preview": "previews/versatilepb-qemu-0.1.0-src-ae5ce049.png",
+      "preview": "previews/versatilepb-qemu-0.1.0-src-3e2a08b5.png",
       "result": {
         "ok": true,
         "status": "passed",
         "summary": "verify-image: 7/7 expectations",
-        "generated_at": "2026-12-18T06:28:18+00:00",
+        "generated_at": "2026-12-18T08:46:07+00:00",
         "checks": [
           {
             "id": "compose",
@@ -8758,25 +8792,25 @@
       "description": "x86-64 QEMU q35 最小 baremetal OS：PVH 启动 + COM1 UART + 8259A PIC + PIT 定时器 + 4 级分页 MMU + PMM + baremetal kernel。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 130266,
-      "sha256": "eaa18dc0671759549ddf776110b484a74b56997adc22451b4e1fde06047c9461",
+      "size": 136066,
+      "sha256": "9d9c8d5943e708258d180a700fdf789d4e1d88c66c62d1b2d813ef84e2b7cab0",
       "checksum_ok": true,
-      "preview": "previews/x86-64-qemu-0.1.0-src-eaa18dc0.png",
+      "preview": "previews/x86-64-qemu-0.1.0-src-9d9c8d59.png",
       "result": {
         "ok": true,
         "status": "passed",
-        "summary": "verify-image: 7/7 expectations",
-        "generated_at": "2026-12-18T06:28:41+00:00",
+        "summary": "verify-image: 8/8 expectations",
+        "generated_at": "2026-12-18T08:45:27+00:00",
         "checks": [
           {
             "id": "compose",
             "ok": true,
-            "message": "composed x86-64-qemu@0.1.0 for qemu with baremetal/x86-64-none-elf; plan written to E:\\workspace\\OS-Anything\\out\\x86-64-qemu\\0.1.0\\qemu\\plan.yml; built 11 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\x86-64-qemu\\0.1.0\\qemu\\image"
+            "message": "composed x86-64-qemu@0.1.0 for qemu with baremetal/x86-64-none-elf; plan written to E:\\workspace\\OS-Anything\\out\\x86-64-qemu\\0.1.0\\qemu\\plan.yml; built 12 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\x86-64-qemu\\0.1.0\\qemu\\image"
           },
           {
             "id": "verify",
             "ok": true,
-            "message": "verify-image: 7/7 expectations"
+            "message": "verify-image: 8/8 expectations"
           }
         ],
         "log": "x86-64-qemu-0.1.0-src.tar.gz.result.log"
@@ -8803,15 +8837,15 @@
       "description": "x86（i686）QEMU pc 最小 baremetal OS：PVH 启动 + COM1 UART + 8259A PIC + PIT 定时器 + 分页 MMU + PMM + baremetal kernel。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 126609,
-      "sha256": "4c35d9cc660fe4548129ec22fbba1e4d1d5e0e9d36b4844d18d7f03337ed1274",
+      "size": 128262,
+      "sha256": "ad0c98f4032ae15f3d12f7f64f60a667eb07a854a7617b284bfd5d378a80ffac",
       "checksum_ok": true,
-      "preview": "previews/x86-qemu-0.1.0-src-4c35d9cc.png",
+      "preview": "previews/x86-qemu-0.1.0-src-ad0c98f4.png",
       "result": {
         "ok": true,
         "status": "passed",
         "summary": "verify-image: 7/7 expectations",
-        "generated_at": "2026-12-18T06:29:06+00:00",
+        "generated_at": "2026-12-18T08:46:35+00:00",
         "checks": [
           {
             "id": "compose",
@@ -8848,15 +8882,15 @@
       "description": "小米小爱触屏音箱 LX04 风格系统：ARM64 语音助手 + ext2 持久化 + oa> shell。QEMU virt 上模拟 4 英寸触屏、麦克风阵列和扬声器。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 279436,
-      "sha256": "3b90f369fa4636a743280aa3c88ce28b81d1490a1c054f8aadfbb4fe054c1b9f",
+      "size": 287102,
+      "sha256": "39bc08f182d80b6245a79d72bc36ccbce9ff419045648243e4504d8413e1bf42",
       "checksum_ok": true,
-      "preview": "previews/xiaoai-lx04-0.1.0-src-3b90f369.png",
+      "preview": "previews/xiaoai-lx04-0.1.0-src-39bc08f1.png",
       "result": {
         "ok": true,
         "status": "passed",
-        "summary": "verify-image: 19/19 expectations",
-        "generated_at": "2026-12-18T06:30:11+00:00",
+        "summary": "verify-image: 20/20 expectations",
+        "generated_at": "2026-12-18T08:45:13+00:00",
         "checks": [
           {
             "id": "compose",
@@ -8866,7 +8900,7 @@
           {
             "id": "verify",
             "ok": true,
-            "message": "verify-image: 19/19 expectations"
+            "message": "verify-image: 20/20 expectations"
           }
         ],
         "log": "xiaoai-lx04-0.1.0-src.tar.gz.result.log"

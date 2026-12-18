@@ -1,10 +1,10 @@
 [osa] 正在生成 OS：moss-550w (qemu) ...
 [osa] 解析 profile、构建组件 ...
-[osa] 源码未变化，跳过构建（缓存命中）
+[osa] 构建完成：28 个组件
 [osa] 产物：E:\workspace\OS-Anything\out\moss-550w\0.1.0\qemu\image
-[osa] 启动 QEMU 验证（7 条断言）...
-[osa] verify-image: 7/7 expectations
-verify-image: 7/7 expectations
+[osa] 启动 QEMU 验证（8 条断言）...
+[osa] verify-image: 8/8 expectations
+verify-image: 8/8 expectations
 
    ____  _____     _    
   / __ \/ ____|   / \   
@@ -24,11 +24,12 @@ timer    62 MHz
 platform raspi5-qemu
 
 [oa] kernel-posix
-[oa] pmm ok, free pages=261799
-[oa] mmu ok, translate=1075146752
+[oa] pmm ok, free pages=261745
+[oa] mmu ok, translate=1075367936
 [oa] block capacity=196608
-[oa] block counter=5
-[oa] ELF entry=1207959552, segments=2
+[oa] block counter=2
+[oa] context ok capacity=128 caps=0xf
+[oa] ELF entry=1207959552, segments=1
 [oa] processes=1
 [oa] smp mmu ok
 [oa] smp gic ok
@@ -57,4 +58,3 @@ platform raspi5-qemu
 [pid 1] exit
 [oa] all processes exited
 [pid 1] code 0
-screenshot: preview.png

@@ -6,7 +6,7 @@
   "ok": true,
   "status": "passed",
   "summary": "verify-image: 7/7 expectations",
-  "generated_at": "2026-12-18T06:28:18+00:00",
+  "generated_at": "2026-12-18T08:46:07+00:00",
   "checks": [
     {
       "id": "compose",

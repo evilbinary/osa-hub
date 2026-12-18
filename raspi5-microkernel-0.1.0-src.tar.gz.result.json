@@ -5,18 +5,18 @@
   "version": "0.1.0",
   "ok": true,
   "status": "passed",
-  "summary": "verify-image: 157/157 expectations",
-  "generated_at": "2026-12-18T06:38:42+00:00",
+  "summary": "verify-image: 158/158 expectations",
+  "generated_at": "2026-12-18T08:47:26+00:00",
   "checks": [
     {
       "id": "compose",
       "ok": true,
-      "message": "composed raspi5-microkernel@0.1.0 for qemu with microkernel/aarch64-none-elf; plan written to E:\\workspace\\OS-Anything\\out\\raspi5-microkernel\\0.1.0\\qemu\\plan.yml; built 32 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\raspi5-microkernel\\0.1.0\\qemu\\image"
+      "message": "composed raspi5-microkernel@0.1.0 for qemu with microkernel/aarch64-none-elf; plan written to E:\\workspace\\OS-Anything\\out\\raspi5-microkernel\\0.1.0\\qemu\\plan.yml; built 33 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\raspi5-microkernel\\0.1.0\\qemu\\image"
     },
     {
       "id": "verify",
       "ok": true,
-      "message": "verify-image: 157/157 expectations"
+      "message": "verify-image: 158/158 expectations"
     }
   ],
   "preview_generated": false

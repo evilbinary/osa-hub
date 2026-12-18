@@ -5,13 +5,13 @@
   "version": "0.1.0",
   "ok": true,
   "status": "passed",
-  "summary": "run rk3568-z96a: compose: ok; manual: ok",
-  "generated_at": "2026-12-18T07:27:09+00:00",
+  "summary": "run: compose: ok; manual: ok",
+  "generated_at": "2026-12-18T08:51:51+00:00",
   "checks": [
     {
       "id": "compose",
       "ok": true,
-      "message": "composed rk3568-z96a@0.1.0 for metal with baremetal/aarch64-none-elf; plan written to E:\\workspace\\OS-Anything\\out\\rk3568-z96a\\0.1.0\\metal\\plan.yml; built 13 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\rk3568-z96a\\0.1.0\\metal\\image"
+      "message": "composed rk3568-z96a@0.1.0 for metal with baremetal/aarch64-none-elf; plan written to E:\\workspace\\OS-Anything\\out\\rk3568-z96a\\0.1.0\\metal\\plan.yml; built 14 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\rk3568-z96a\\0.1.0\\metal\\image"
     },
     {
       "id": "manual",
