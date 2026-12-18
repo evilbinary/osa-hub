@@ -5,13 +5,13 @@
   "version": "0.1.0",
   "ok": true,
   "status": "passed",
-  "summary": "run: compose: ok; manual: ok",
-  "generated_at": "2026-12-18T08:51:48+00:00",
+  "summary": "run rpi5: compose: ok; manual: ok",
+  "generated_at": "2026-12-18T18:11:32+00:00",
   "checks": [
     {
       "id": "compose",
       "ok": true,
-      "message": "composed rpi5@0.1.0 for metal with microkernel/aarch64-none-elf; plan written to E:\\workspace\\OS-Anything\\out\\rpi5\\0.1.0\\metal\\plan.yml; built 37 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\rpi5\\0.1.0\\metal\\image"
+      "message": "composed rpi5@0.1.0 for metal with microkernel/aarch64-none-elf; plan written to /Users/evil/dev/c/OS-Anything/out/rpi5/0.1.0/metal/plan.yml; built 37 component(s) [default], skipped 0 -> /Users/evil/dev/c/OS-Anything/out/rpi5/0.1.0/metal/image"
     },
     {
       "id": "manual",

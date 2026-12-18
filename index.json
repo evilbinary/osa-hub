@@ -4,9 +4,9 @@
   "repository": "https://github.com/evilbinary/osa-hub.git",
   "source_repository": "https://github.com/evilbinary/OS-Anything.git",
   "counts": {
-    "total": 199,
+    "total": 203,
     "system": 21,
-    "component": 178
+    "component": 182
   },
   "packages": [
     {
@@ -1119,6 +1119,54 @@
       "install_command": "osa install e1000@0.1.0"
     },
     {
+      "package": "drivers-fan-bcm2712-0.1.0-src.tar.gz",
+      "download": "drivers-fan-bcm2712-0.1.0-src.tar.gz",
+      "checksum": "drivers-fan-bcm2712-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "fan-bcm2712",
+      "name": "fan-bcm2712",
+      "version": "0.1.0",
+      "description": "Raspberry Pi 5 / BCM2712 风扇驱动（EL0 用户态）：RP1 PWM1 通道 3 / GPIO45 ~24kHz 反相 0-10 档 PWM，并通过固件 mailbox GET_TEMPERATURE 读取 CPU 毫摄氏度，提供 fan.v1；参照 YiYiYa duck/modules/fan。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 3756,
+      "sha256": "f992cc5a8406ac2ffe1a2d66e868dfe6f8f3f8e120f1bdf05e05f1d9db1d4450",
+      "checksum_ok": true,
+      "preview": null,
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "fan-bcm2712",
+      "component_ref": "drivers/fan-bcm2712",
+      "component_path": "components/drivers/fan-bcm2712",
+      "source_path": "components/drivers/fan-bcm2712",
+      "role": "driver",
+      "language": "c",
+      "targets": [
+        "metal"
+      ],
+      "target": "metal",
+      "provides": [
+        "fan.v1"
+      ],
+      "requires": [
+        "gpio.v1"
+      ],
+      "compatibility": {
+        "families": [
+          "microkernel"
+        ],
+        "domain": [
+          "process"
+        ],
+        "isa": [
+          "armv8a"
+        ]
+      },
+      "install_command": "osa install fan-bcm2712@0.1.0"
+    },
+    {
       "package": "drivers-gic-v2-0.1.0-src.tar.gz",
       "download": "drivers-gic-v2-0.1.0-src.tar.gz",
       "checksum": "drivers-gic-v2-0.1.0-src.tar.gz.sha256",
@@ -1216,6 +1264,52 @@
         ]
       },
       "install_command": "osa install gic-v3@0.1.0"
+    },
+    {
+      "package": "drivers-gpio-rp1-0.1.0-src.tar.gz",
+      "download": "drivers-gpio-rp1-0.1.0-src.tar.gz",
+      "checksum": "drivers-gpio-rp1-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "gpio-rp1",
+      "name": "gpio-rp1",
+      "version": "0.1.0",
+      "description": "Raspberry Pi 5 / RP1 GPIO 用户态驱动：IO_BANK/SYS_RIO/PADS_BANK 三区域寄存器访问，全局引脚 0-53 的复用/方向/上下拉/输入输出，提供 gpio.v1；参照 YiYiYa duck/modules/gpio/rp1.c。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 2659,
+      "sha256": "78048dc11e8febc088e88788b70114d4681b2b9ac2f471b507b7be111aa703e7",
+      "checksum_ok": true,
+      "preview": null,
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "gpio-rp1",
+      "component_ref": "drivers/gpio-rp1",
+      "component_path": "components/drivers/gpio-rp1",
+      "source_path": "components/drivers/gpio-rp1",
+      "role": "driver",
+      "language": "c",
+      "targets": [
+        "metal"
+      ],
+      "target": "metal",
+      "provides": [
+        "gpio.v1"
+      ],
+      "requires": [],
+      "compatibility": {
+        "families": [
+          "microkernel"
+        ],
+        "domain": [
+          "process"
+        ],
+        "isa": [
+          "armv8a"
+        ]
+      },
+      "install_command": "osa install gpio-rp1@0.1.0"
     },
     {
       "package": "drivers-gpio-stm32-0.1.0-src.tar.gz",
@@ -1679,8 +1773,8 @@
       "description": "Raspberry Pi 5 / RP1 Cadence GEM 以太网驱动（EL0 用户态）：RP1 时钟、BCM54213 MDIO/PHY 自动协商、64 位 DMA 描述符环与原始以太帧轮询，提供 net.v1（参照 YiYiYa 的 rp1_gem.c）。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 6831,
-      "sha256": "013650cfd67e0c05ff80917fafe17cef7970ec1ff615ab9ec75e7ef7e9bd377a",
+      "size": 6792,
+      "sha256": "fcba3f2298d911389210d7475325b00c7bcb880aba9c5d6e69be9023aff14a9f",
       "checksum_ok": true,
       "preview": null,
       "result": null,
@@ -1775,8 +1869,8 @@
       "description": "Raspberry Pi 5 / BCM2712 SDIO1 microSD SDHCI 驱动 @ 0x1000FFF000（cfg 0x1000FFF400，clk-emmc2 200MHz），PIO 扇区读写，提供 block.v1；参照 YiYiYa 的 bcm2836.c。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 6386,
-      "sha256": "7662a248e4db142c2764fbf81ce625024fbaf2f8cc5bdcd95078ea7dbf0885bd",
+      "size": 6828,
+      "sha256": "afdfa38b75e559318693fdcd2d8b39717e9dd21a16cca88cd656813cad4a6371",
       "checksum_ok": true,
       "preview": null,
       "result": null,
@@ -2849,8 +2943,8 @@
       "description": "AArch64 per-process 地址空间：TTBR0 页表、按需加载的 4 KiB 代码页（W^X）、按需分页的 4 KiB 栈/数据/mmap 页、页级 COW 和地址空间切换。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 6850,
-      "sha256": "9202f34f5e8dce2eb0b575e402ca4878faa213a507b70e6dc66f64d6b167b627",
+      "size": 6880,
+      "sha256": "d7bbd5ac15364ad271d9d3a165aab609aae24f342f9accd235e51d060b7fc7c1",
       "checksum_ok": true,
       "preview": null,
       "result": null,
@@ -3756,8 +3850,8 @@
       "description": "ARM64 QEMU 微内核：只做 EL0 任务、地址空间、定时抢占和同步 IPC；串口/时钟/init 是用户态服务。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 4408,
-      "sha256": "e772a5a2b169e84e6393f2ac364f22801979b4e6eb1efe4c3b65eb99453c409b",
+      "size": 4431,
+      "sha256": "5a0ae5c4dc1ba541bc083e45141b1391bfc797a1d8e71f8fa90cc0932b12e44c",
       "checksum_ok": true,
       "preview": null,
       "result": null,
@@ -4288,8 +4382,8 @@
       "description": "动态 EL0 进程表：PID、名称、parent/child、runnable/blocked/dead、per-PID 内核栈和 trap frame，数量只受内存限制。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 4475,
-      "sha256": "365b8ca07af1fbfa76f07727d59592a0f377255953cd6d9ca0fa9fec0d96613c",
+      "size": 4669,
+      "sha256": "1ebc3624686dda5a28b6c605974f540e2454fd467b724aa159de69a0d8ce6e4a",
       "checksum_ok": true,
       "preview": null,
       "result": null,
@@ -4313,7 +4407,8 @@
         "cpu.v1",
         "context.v1",
         "aspace.v1",
-        "pmm.v1"
+        "pmm.v1",
+        "timer.v1"
       ],
       "compatibility": {
         "families": [
@@ -5339,20 +5434,20 @@
       "description": "Raspberry Pi 5 / BCM2712 微内核 bring-up：Pi firmware 直载 kernel8.img，UART/GIC/MMU/CNTV timer/PCIe2/RP1/microSD MMC。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 270392,
-      "sha256": "bb5747479355ccff982da89332bfe54426639bdb314c53575a073a7b242b7118",
+      "size": 286945,
+      "sha256": "ffad29d03c1373662c538d808eb4488b38f6f366baa99b9e6830f4bb1b272afd",
       "checksum_ok": true,
       "preview": null,
       "result": {
         "ok": true,
         "status": "passed",
-        "summary": "run: compose: ok; manual: ok",
-        "generated_at": "2026-12-18T08:51:48+00:00",
+        "summary": "run rpi5: compose: ok; manual: ok",
+        "generated_at": "2026-12-18T18:11:32+00:00",
         "checks": [
           {
             "id": "compose",
             "ok": true,
-            "message": "composed rpi5@0.1.0 for metal with microkernel/aarch64-none-elf; plan written to E:\\workspace\\OS-Anything\\out\\rpi5\\0.1.0\\metal\\plan.yml; built 37 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\rpi5\\0.1.0\\metal\\image"
+            "message": "composed rpi5@0.1.0 for metal with microkernel/aarch64-none-elf; plan written to /Users/evil/dev/c/OS-Anything/out/rpi5/0.1.0/metal/plan.yml; built 37 component(s) [default], skipped 0 -> /Users/evil/dev/c/OS-Anything/out/rpi5/0.1.0/metal/image"
           },
           {
             "id": "manual",
@@ -5731,25 +5826,25 @@
       "description": "用户态 C 库：core + syscall/IPC/direct backend；family 的 build.user_backend 选择实现，应用只 include libuser.h。IPC backend 提供 fs.v1、block.v1、display.v1 和 net.v1 客户端，按 AssemblyPlan 生成的 per-app device table 分发 direct ops 或 IPC endpoint/device_id。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 27351,
-      "sha256": "176aea02008b3f6faf2f51b0a07d847d263152ac35d8b8f6665e9e6278bb811f",
+      "size": 29415,
+      "sha256": "b7186c40b8641bf4594a2964f71f6f005a7407c2cbd2435ba065763398301537",
       "checksum_ok": true,
       "preview": null,
       "result": {
         "ok": true,
         "status": "passed",
         "summary": "host tests: 2/2",
-        "generated_at": "2026-12-18T06:39:28+00:00",
+        "generated_at": "2026-12-18T18:10:01+00:00",
         "checks": [
           {
             "id": "libuser-core-unit",
             "ok": true,
-            "message": "ok 1.422s"
+            "message": "ok 0.218s"
           },
           {
             "id": "libuser-ipc-fs-unit",
             "ok": true,
-            "message": "ok 0.625s"
+            "message": "ok 0.522s"
           }
         ],
         "log": "runtime-libuser-0.1.0-src.tar.gz.result.log"
@@ -5835,11 +5930,11 @@
       "id": "runtime-c",
       "name": "runtime-c",
       "version": "0.1.0",
-      "description": "freestanding C runtime 实现：遵循 system/shared/libs/libc/libc.v1.yml 的 mem/string 标准，供裸机内核和 firmware 链接。",
+      "description": "freestanding C runtime 实现：遵循 system/shared/libs/libc/libc.v1.yml 的 mem/string 与最小 snprintf/sprintf 标准，供裸机内核和 firmware 链接。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 1629,
-      "sha256": "ed925e06f7b669532a836dfdc84379ede895bb82c8d37d46225c3647e1135901",
+      "size": 3499,
+      "sha256": "98ad82e4594c25d6d5ee16a5a75f163fef0605b8d92924a57b765e6a518e3463",
       "checksum_ok": true,
       "preview": null,
       "result": null,
@@ -6540,8 +6635,8 @@
       "description": "FAT32 文件系统：BPB、FAT 簇链、8.3/LFN 长文件名创建与读取、目录跨簇增长和读写操作，挂载到 /fat。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 8670,
-      "sha256": "8705e67328c5caa2b9bbfd77f46c240c11aa8c3fea944002ba29ad7245999547",
+      "size": 12173,
+      "sha256": "85b889d700d5fea3e8c21b64b011ba3eb87f012f7e77ff8459268aa04f94f9b7",
       "checksum_ok": true,
       "preview": null,
       "result": null,
@@ -7087,8 +7182,8 @@
       "description": "微内核 syscall ABI 与 handler：IPC、clock、ps、wait、yield、exit、spawn 分发。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 7494,
-      "sha256": "b607c52c6ca4b6b5a26dd109c1364ebf21250fd02bbd208ca4e9b3a8e1afb1be",
+      "size": 7392,
+      "sha256": "8f96d147285f3d98d722b8a8c2d9cdf1f577e36f01e2201bc35ed0f6e2ea0814",
       "checksum_ok": true,
       "preview": null,
       "result": null,
@@ -7383,25 +7478,25 @@
       "description": "kernel direct 通用虚拟文件系统：vfs_node_ops_t 节点树、ramfs、挂载 OA-FS/FAT32/ext2。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 19468,
-      "sha256": "c7745e4edf9c29b3512b190144becef63e564b6740e515a39aa918f0bf007450",
+      "size": 19308,
+      "sha256": "d9e96b92a77e7d57124b37b8ef19d7be9ca9ec3329bbc9bf3434f3a9059912ad",
       "checksum_ok": true,
       "preview": null,
       "result": {
         "ok": true,
         "status": "passed",
         "summary": "host tests: 2/2",
-        "generated_at": "2026-12-18T07:32:51+00:00",
+        "generated_at": "2026-12-18T18:10:44+00:00",
         "checks": [
           {
             "id": "vfs-fstab-unit",
             "ok": true,
-            "message": "ok 1.641s"
+            "message": "ok 0.249s"
           },
           {
             "id": "vfs-write-buffer-unit",
             "ok": true,
-            "message": "ok 0.641s"
+            "message": "ok 0.53s"
           }
         ],
         "log": "services-vfs-0.1.0-src.tar.gz.result.log"
@@ -7679,20 +7774,20 @@
       "description": "开发用 HTTP 服务应用（类似 YiYiYa devd）：链接 lwIP 2.2.1 + net.v1，提供 GET/PUT 文件、GET /md5/<path>、POST /run（ps/spawn/kill/reboot）与 POST /reboot，开机自启动。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 8138,
-      "sha256": "10b6a282bfb2e761ac5b3e7a73d6605fd9f63fc71e242caf03f131854cad7864",
+      "size": 8269,
+      "sha256": "5d04a0de74671d7dcd4b68a82023385e58f9fa58451ecc510380f12b4373cc29",
       "checksum_ok": true,
       "preview": null,
       "result": {
         "ok": true,
         "status": "passed",
         "summary": "host tests: 1/1",
-        "generated_at": "2026-12-18T06:39:57+00:00",
+        "generated_at": "2026-12-18T18:10:01+00:00",
         "checks": [
           {
             "id": "dev-md5-unit",
             "ok": true,
-            "message": "ok 1.422s"
+            "message": "ok 0.708s"
           }
         ],
         "log": "system-dev-0.1.0-src.tar.gz.result.log"
@@ -7772,6 +7867,99 @@
         ]
       },
       "install_command": "osa install display@0.1.0"
+    },
+    {
+      "package": "system-fan-0.1.0-src.tar.gz",
+      "download": "system-fan-0.1.0-src.tar.gz",
+      "checksum": "system-fan-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "fan",
+      "name": "fan",
+      "version": "0.1.0",
+      "description": "EL0 fan 服务与温控策略：链接 fan-bcm2712 用户态驱动，按 CPU 温度（滞后 3°C）每 2 秒调整 0-10 档 PWM，并通过 fan.v1 IPC 提供 open/close/set_level/get_level/get_temp。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 2651,
+      "sha256": "fa6eecd45422e8195afeeaf7503a0f9e8ea97df70cfe734d833aed1ba95fc343",
+      "checksum_ok": true,
+      "preview": null,
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "fan",
+      "component_ref": "system/fan",
+      "component_path": "components/system/fan",
+      "source_path": "components/system/fan",
+      "role": "app",
+      "language": "c",
+      "targets": [
+        "metal"
+      ],
+      "target": "metal",
+      "provides": [],
+      "requires": [
+        "fan.v1",
+        "gpio.v1"
+      ],
+      "compatibility": {
+        "families": [
+          "microkernel"
+        ],
+        "domain": [
+          "process"
+        ],
+        "isa": [
+          "armv8a"
+        ]
+      },
+      "install_command": "osa install fan@0.1.0"
+    },
+    {
+      "package": "system-gpio-0.1.0-src.tar.gz",
+      "download": "system-gpio-0.1.0-src.tar.gz",
+      "checksum": "system-gpio-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "gpio",
+      "name": "gpio",
+      "version": "0.1.0",
+      "description": "EL0 gpio 服务：链接 gpio-rp1 用户态驱动直接操作 RP1 GPIO，并通过 gpio.v1 IPC 向客户端提供 config/pull/output/input。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 1652,
+      "sha256": "cc1802d4ed6160b5fd5006aa5343ecce9fbe04815abca18435048abe1d48d444",
+      "checksum_ok": true,
+      "preview": null,
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "gpio",
+      "component_ref": "system/gpio",
+      "component_path": "components/system/gpio",
+      "source_path": "components/system/gpio",
+      "role": "app",
+      "language": "c",
+      "targets": [
+        "metal"
+      ],
+      "target": "metal",
+      "provides": [],
+      "requires": [
+        "gpio.v1"
+      ],
+      "compatibility": {
+        "families": [
+          "microkernel"
+        ],
+        "domain": [
+          "process"
+        ],
+        "isa": [
+          "armv8a"
+        ]
+      },
+      "install_command": "osa install gpio@0.1.0"
     },
     {
       "package": "system-init-0.1.0-src.tar.gz",
@@ -7938,8 +8126,8 @@
       "description": "EL0 vfs 文件服务：通过 fs.v1 IPC 提供 ramfs，并挂载 ext2/fat32/OAFS 磁盘后端；block.v1 provider 由 profile 选择（内嵌 virtio-blk 或 libuser IPC backend 客户端），OAFS 快照持久化。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 3459,
-      "sha256": "e70530c339d0a92f4b2f2b0a2b2892f248aa16ac41de989c6726f7b7b295e867",
+      "size": 4041,
+      "sha256": "b40342bd5f5b945816ba668fc167d718eb0b5cffb2e204e595d37424c2e1379a",
       "checksum_ok": true,
       "preview": null,
       "result": null,
@@ -8046,8 +8234,8 @@
       "description": "第三方 lwIP 2.2.1 协议栈（NO_SYS=1 单线程 raw API 移植）：从官方/镜像 URL 下载源码，通过 net.v1 原始以太帧设备提供 ARP/IPv4/ICMP/UDP/TCP，供 system/dev 等 EL0 应用链接使用。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "BSD-3-Clause",
-      "size": 5116,
-      "sha256": "82dab8a62fb7a911a1191ac21787de768a547b6584c0f02f9f6e4af6a6ae18d9",
+      "size": 5064,
+      "sha256": "5aa0c221f0fc33470ffcbaae613fedfe3abcd638d61c7713c6f9855ea1e9d19f",
       "checksum_ok": true,
       "preview": null,
       "result": null,

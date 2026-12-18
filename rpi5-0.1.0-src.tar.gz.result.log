@@ -1,6 +1,6 @@
 [osa] 正在生成 OS：rpi5 (metal) ...
 [osa] 解析 profile、构建组件 ...
-[osa] 构建完成：36 个组件
-[osa] 产物：E:\workspace\OS-Anything\out\rpi5\0.1.0\metal\image
+[osa] 构建完成：37 个组件
+[osa] 产物：/Users/evil/dev/c/OS-Anything/out/rpi5/0.1.0/metal/image
 [osa] metal 镜像已生成；请按 LOAD.txt 在真机上验证
 run rpi5: compose: ok; manual: ok
