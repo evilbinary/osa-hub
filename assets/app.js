@@ -411,11 +411,88 @@
     }
   }
 
+  const IMAGE_ZOOM_STEP = 1.25;
+  const IMAGE_ZOOM_MAX = 5;
+  let imageFitScale = 1;
+  let imageZoomScale = 1;
+
+  function imageViewportEl() {
+    return $("image-dialog-viewport");
+  }
+
+  function updateImageZoomUi() {
+    const vp = imageViewportEl();
+    const level = $("image-zoom-level");
+    if (level) level.textContent = `${Math.round(imageZoomScale * 100)}%`;
+    if (vp) vp.classList.toggle("is-zoomed", imageZoomScale > imageFitScale + 0.001);
+    const zoomIn = $("image-zoom-in");
+    const zoomOut = $("image-zoom-out");
+    if (zoomIn) zoomIn.disabled = imageZoomScale >= IMAGE_ZOOM_MAX - 0.001;
+    if (zoomOut) zoomOut.disabled = imageZoomScale <= imageFitScale + 0.001;
+  }
+
+  function computeImageFitScale() {
+    const vp = imageViewportEl();
+    const img = $("image-dialog-img");
+    if (!vp || !img || !img.naturalWidth || !img.naturalHeight) return 0;
+    if (!vp.clientWidth || !vp.clientHeight) return 0;
+    return Math.min(
+      1,
+      vp.clientWidth / img.naturalWidth,
+      vp.clientHeight / img.naturalHeight
+    );
+  }
+
+  function applyImageZoom(scale, anchor) {
+    const vp = imageViewportEl();
+    const img = $("image-dialog-img");
+    if (!vp || !img || !img.naturalWidth || !img.naturalHeight) return;
+    const minScale = imageFitScale > 0 ? imageFitScale : 0.1;
+    const next = Math.max(minScale, Math.min(IMAGE_ZOOM_MAX, scale));
+    const ax = anchor ? anchor.x : 0.5;
+    const ay = anchor ? anchor.y : 0.5;
+    const oldW = Math.max(1, vp.scrollWidth);
+    const oldH = Math.max(1, vp.scrollHeight);
+    const contentX = (vp.scrollLeft + ax * vp.clientWidth) / oldW;
+    const contentY = (vp.scrollTop + ay * vp.clientHeight) / oldH;
+    imageZoomScale = next;
+    img.style.width = `${Math.max(1, Math.round(img.naturalWidth * next))}px`;
+    img.style.height = `${Math.max(1, Math.round(img.naturalHeight * next))}px`;
+    const newW = vp.scrollWidth;
+    const newH = vp.scrollHeight;
+    vp.scrollLeft = Math.max(0, contentX * newW - ax * vp.clientWidth);
+    vp.scrollTop = Math.max(0, contentY * newH - ay * vp.clientHeight);
+    updateImageZoomUi();
+  }
+
+  function resetImageZoom() {
+    const vp = imageViewportEl();
+    const img = $("image-dialog-img");
+    if (!vp || !img) return;
+    imageFitScale = computeImageFitScale();
+    if (!imageFitScale) return;
+    imageZoomScale = imageFitScale;
+    img.style.width = "";
+    img.style.height = "";
+    applyImageZoom(imageFitScale);
+    vp.scrollLeft = 0;
+    vp.scrollTop = 0;
+    updateImageZoomUi();
+  }
+
+  function zoomImageBy(factor, anchor) {
+    if (!imageFitScale) resetImageZoom();
+    if (!imageFitScale) return;
+    applyImageZoom(imageZoomScale * factor, anchor);
+  }
+
   function openImagePreview(pkg) {
     if (!pkg.preview) return;
     state.imagePkg = pkg;
     const dialog = $("image-dialog");
     const img = $("image-dialog-img");
+    img.style.width = "";
+    img.style.height = "";
     img.src = assetUrl(pkg.preview);
     img.alt = `${pkg.name || pkg.id || "package"} preview`;
     $("image-dialog-caption").textContent = `${pkg.name || pkg.id || "package"}${
@@ -423,7 +500,18 @@
     }`;
     $("image-share").textContent = "复制分享链接";
     $("image-copy-url").textContent = "复制图片地址";
+    imageFitScale = 1;
+    imageZoomScale = 1;
     if (!dialog.open) dialog.showModal();
+    if (img.complete && img.naturalWidth) {
+      resetImageZoom();
+    } else {
+      window.requestAnimationFrame(() => {
+        if (dialog.open && state.imagePkg === pkg && img.complete && img.naturalWidth) {
+          resetImageZoom();
+        }
+      });
+    }
   }
 
   function previewMedia(pkg, className) {
@@ -1298,6 +1386,8 @@
     });
 
     const imageDialog = $("image-dialog");
+    const imageImg = $("image-dialog-img");
+    const imageVp = $("image-dialog-viewport");
     $("image-dialog-close").addEventListener("click", () => {
       if (imageDialog.open) imageDialog.close();
     });
@@ -1306,6 +1396,62 @@
     });
     imageDialog.addEventListener("close", () => {
       state.imagePkg = null;
+      imageFitScale = 1;
+      imageZoomScale = 1;
+      imageImg.style.width = "";
+      imageImg.style.height = "";
+    });
+    imageImg.addEventListener("load", () => {
+      if (imageDialog.open && state.imagePkg) resetImageZoom();
+    });
+    imageImg.addEventListener("click", () => {
+      if (!imageFitScale) return;
+      if (imageZoomScale > imageFitScale + 0.001) {
+        resetImageZoom();
+      } else {
+        applyImageZoom(imageFitScale >= 0.999 ? 2 : 1);
+      }
+    });
+    $("image-zoom-in").addEventListener("click", () =>
+      zoomImageBy(IMAGE_ZOOM_STEP)
+    );
+    $("image-zoom-out").addEventListener("click", () =>
+      zoomImageBy(1 / IMAGE_ZOOM_STEP)
+    );
+    $("image-zoom-reset").addEventListener("click", resetImageZoom);
+    imageVp.addEventListener(
+      "wheel",
+      (event) => {
+        if (!(event.ctrlKey || event.metaKey)) return;
+        event.preventDefault();
+        const rect = imageVp.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        zoomImageBy(event.deltaY < 0 ? 1.15 : 1 / 1.15, {
+          x: Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width)),
+          y: Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height)),
+        });
+      },
+      { passive: false }
+    );
+    imageDialog.addEventListener("keydown", (event) => {
+      if (event.key === "+" || event.key === "=") {
+        event.preventDefault();
+        zoomImageBy(IMAGE_ZOOM_STEP);
+      } else if (event.key === "-" || event.key === "_") {
+        event.preventDefault();
+        zoomImageBy(1 / IMAGE_ZOOM_STEP);
+      } else if (event.key === "0") {
+        event.preventDefault();
+        resetImageZoom();
+      }
+    });
+    window.addEventListener("resize", () => {
+      if (!imageDialog.open || !state.imagePkg) return;
+      const wasFit = Math.abs(imageZoomScale - imageFitScale) < 0.001;
+      imageFitScale = computeImageFitScale();
+      if (!imageFitScale) return;
+      if (wasFit) resetImageZoom();
+      else applyImageZoom(imageZoomScale);
     });
     $("image-share").addEventListener("click", async () => {
       if (state.imagePkg) {
