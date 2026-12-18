@@ -1554,6 +1554,7 @@ select:disabled {
   background: var(--surface);
   color: var(--text);
   box-shadow: 0 26px 90px rgba(0, 0, 0, 0.42);
+  overflow: hidden;
 }
 
 .prompt-dialog::backdrop {
@@ -1650,6 +1651,7 @@ select:disabled {
   background: var(--surface);
   color: var(--text);
   box-shadow: 0 26px 90px rgba(0, 0, 0, 0.42);
+  overflow: hidden;
 }
 
 .detail-dialog::backdrop,
@@ -1856,6 +1858,7 @@ select:disabled {
   background: var(--surface);
   color: var(--text);
   box-shadow: 0 24px 90px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
 }
 
 .image-dialog-card {
