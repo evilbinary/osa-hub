@@ -2,11 +2,29 @@
 [osa] 解析 profile、构建组件 ...
 [osa] 源码未变化，跳过构建（缓存命中）
 [osa] 产物：E:\workspace\OS-Anything\out\esp32-qemu\0.1.0\qemu\image
-[osa] 启动 QEMU 验证（12 条断言）...
-[osa] verify-image: 12/12 expectations
-verify-image: 12/12 expectations
+[osa] 启动 QEMU 验证（13 条断言）...
+[osa] verify-image: 13/13 expectations
+verify-image: 13/13 expectations
 Not initializing SPI Flash
 Warning: both -bios and -kernel arguments specified. Only loading the the -kernel file.
+
+   ____  _____     _    
+  / __ \/ ____|   / \   
+ | |  | | (___   / _ \  
+ | |__| |\___ \ / ___ \ 
+  \____/|_____//_/   \_\
+
+OS-Anything 0.1.0
+system   esp32-qemu
+project  https://github.com/evilbinary/OS-Anything
+author   evilbinary <rootntsd@gmail.com>
+board    ESP32 DevKitC (QEMU) (ESP32)
+firmware Espressif QEMU
+cpu      esp32 x1 @ 240MHz
+memory   256 KiB usable
+timer    80 MHz
+platform esp32-qemu
+
 [oa] esp32 qemu boot
 [oa] kernel
 [oa] irq ready
@@ -46,4 +64,6 @@ Warning: both -bios and -kernel arguments specified. Only loading the the -kerne
 [oa] sched A
 [oa] sched B
 [oa] sched C
+[oa] tick 24
+[oa] sched A
 screenshot: preview.png

@@ -234,8 +234,8 @@
       "description": "QEMU esp32c3 启动入口（-kernel ELF）：RISC-V 32 IRAM 链接、栈/BSS 初始化、UART0 和 ESP32-C3 平台信息，跳转通用 baremetal kernel。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 1824,
-      "sha256": "b35e68d68cfd83fc620f068eeaf57a7aa9a008495c71dd6ab9f065bd2fee9134",
+      "size": 1840,
+      "sha256": "9a98ce78218660ad9a241b3f03ae61e27e53f8d8371cd47046633d52c0457384",
       "checksum_ok": true,
       "preview": null,
       "result": null,
@@ -276,8 +276,8 @@
       "description": "QEMU esp32 启动入口（-kernel ELF）：Xtensa LX6 IRAM 全段链接、栈/BSS 初始化、UART0 和 ESP32 平台信息，跳转通用 baremetal kernel。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 1919,
-      "sha256": "0575998677af838ae7f88631c3641d8044cac5e25dec169a3757e6ea6a24f9cc",
+      "size": 1937,
+      "sha256": "185a790ecdc9ae0fe2c341f332b95be21b6f8e3deade42d4e4b958d67b4ed1c2",
       "checksum_ok": true,
       "preview": null,
       "result": null,
@@ -2759,15 +2759,15 @@
       "description": "ESP32-C3（RISC-V 32, RV32IMC）QEMU 最小 baremetal 内核：Espressif QEMU esp32c3 + UART0 + PMM + nommu + TIMG0 定时器中断 + context.v1 抢占式轮转调度（任务 A/B/C）。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 126209,
-      "sha256": "9f681cb9339c23051585aef64558d2dfe824ed43bd18a8e3a53c2d8b1ecb6e36",
+      "size": 135791,
+      "sha256": "5f31ca00752620f5779dece5b93b084bda33644b815fa31312a060c77b92d53e",
       "checksum_ok": true,
-      "preview": "previews/esp32-c3-qemu-0.1.0-src-9f681cb9.png",
+      "preview": "previews/esp32-c3-qemu-0.1.0-src-5f31ca00.png",
       "result": {
         "ok": true,
         "status": "passed",
-        "summary": "verify-image: 12/12 expectations",
-        "generated_at": "2026-12-18T11:13:20+00:00",
+        "summary": "verify-image: 13/13 expectations",
+        "generated_at": "2026-12-18T11:24:57+00:00",
         "checks": [
           {
             "id": "compose",
@@ -2777,7 +2777,7 @@
           {
             "id": "verify",
             "ok": true,
-            "message": "verify-image: 12/12 expectations"
+            "message": "verify-image: 13/13 expectations"
           }
         ],
         "log": "esp32-c3-qemu-0.1.0-src.tar.gz.result.log"
@@ -2804,15 +2804,15 @@
       "description": "ESP32（Xtensa LX6）QEMU 最小 baremetal 内核：Espressif QEMU esp32 + UART0 + PMM + nommu + TIMG0 定时器中断 + context.v1 抢占式轮转调度（任务 A/B/C）。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 130552,
-      "sha256": "21a4517aa9c7825849a01e5297b84085f34fdd68b9ae7212585450ec5c35a20b",
+      "size": 135325,
+      "sha256": "2f67058b168092f327006f161292c8e28b401d7e56afcde1876aeac70cec4adf",
       "checksum_ok": true,
-      "preview": "previews/esp32-qemu-0.1.0-src-21a4517a.png",
+      "preview": "previews/esp32-qemu-0.1.0-src-2f67058b.png",
       "result": {
         "ok": true,
         "status": "passed",
-        "summary": "verify-image: 12/12 expectations",
-        "generated_at": "2026-12-18T11:13:03+00:00",
+        "summary": "verify-image: 13/13 expectations",
+        "generated_at": "2026-12-18T11:24:38+00:00",
         "checks": [
           {
             "id": "compose",
@@ -2822,7 +2822,7 @@
           {
             "id": "verify",
             "ok": true,
-            "message": "verify-image: 12/12 expectations"
+            "message": "verify-image: 13/13 expectations"
           }
         ],
         "log": "esp32-qemu-0.1.0-src.tar.gz.result.log"
