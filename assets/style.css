@@ -33,6 +33,8 @@
   --hero-text: #f5f9ff;
   --hero-muted: #b7cae8;
   --hero-border: rgba(151, 188, 255, 0.18);
+  --scrollbar-thumb: #c4cfe2;
+  --scrollbar-thumb-hover: #9fb2cf;
 }
 
 :root[data-theme="dark"] {
@@ -64,6 +66,8 @@
   --shadow-hover: 0 16px 40px rgba(0, 0, 0, 0.44);
   --hero-bg: #060d1c;
   --hero-bg-2: #0b1e45;
+  --scrollbar-thumb: #33476a;
+  --scrollbar-thumb-hover: #4c6694;
 }
 
 * {
@@ -1659,6 +1663,50 @@ select:disabled {
   padding: 24px;
   overflow-y: auto;
   max-height: inherit;
+}
+
+/* ---------- Custom scrollbars (detail dialog / logs / prompts) ---------- */
+
+.dialog-card,
+.result-log,
+.prompt-dialog-prompt {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+.dialog-card::-webkit-scrollbar,
+.result-log::-webkit-scrollbar,
+.prompt-dialog-prompt::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.dialog-card::-webkit-scrollbar-track,
+.result-log::-webkit-scrollbar-track,
+.prompt-dialog-prompt::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dialog-card::-webkit-scrollbar-thumb,
+.result-log::-webkit-scrollbar-thumb,
+.prompt-dialog-prompt::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--scrollbar-thumb);
+  background-clip: padding-box;
+}
+
+.dialog-card::-webkit-scrollbar-thumb:hover,
+.result-log::-webkit-scrollbar-thumb:hover,
+.prompt-dialog-prompt::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+  background-clip: padding-box;
+}
+
+.dialog-card::-webkit-scrollbar-corner,
+.result-log::-webkit-scrollbar-corner,
+.prompt-dialog-prompt::-webkit-scrollbar-corner {
+  background: transparent;
 }
 
 .dialog-close {
