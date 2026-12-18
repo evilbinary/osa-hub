@@ -1,0 +1,17 @@
+[osa] 正在生成 OS：esp32-c3-qemu (qemu) ...
+[osa] 解析 profile、构建组件 ...
+[osa] 源码未变化，跳过构建（缓存命中）
+[osa] 产物：E:\workspace\OS-Anything\out\esp32-c3-qemu\0.1.0\qemu\image
+[osa] 启动 QEMU 验证（7 条断言）...
+[osa] verify-image: 7/7 expectations
+verify-image: 7/7 expectations
+Not initializing SPI Flash
+Loading kernel at address 0x4037c000
+[oa] esp32-c3 qemu boot
+[oa] kernel
+[oa] irq ready
+[oa] pmm ok, free pages=89
+[oa] pmm alloc ok
+[oa] mmu ok
+[oa] timer irq 4 Hz
+screenshot: preview.png

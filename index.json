@@ -4,9 +4,9 @@
   "repository": "https://github.com/evilbinary/osa-hub.git",
   "source_repository": "https://github.com/evilbinary/OS-Anything.git",
   "counts": {
-    "total": 194,
-    "system": 20,
-    "component": 174
+    "total": 197,
+    "system": 21,
+    "component": 176
   },
   "packages": [
     {
@@ -221,6 +221,48 @@
         "isa": []
       },
       "install_command": "osa install boot-armv8a-raspi3@0.1.0"
+    },
+    {
+      "package": "boot-boot-esp32-c3-qemu-0.1.0-src.tar.gz",
+      "download": "boot-boot-esp32-c3-qemu-0.1.0-src.tar.gz",
+      "checksum": "boot-boot-esp32-c3-qemu-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "boot-esp32-c3-qemu",
+      "name": "boot-esp32-c3-qemu",
+      "version": "0.1.0",
+      "description": "QEMU esp32c3 启动入口（-kernel ELF）：RISC-V 32 IRAM 链接、栈/BSS 初始化、UART0 和 ESP32-C3 平台信息，跳转通用 baremetal kernel。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 1816,
+      "sha256": "2e7654891e2e9f9a8783676e282eb63b0b7d706901f7c5ab058964e52a178420",
+      "checksum_ok": true,
+      "preview": null,
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "boot-esp32-c3-qemu",
+      "component_ref": "boot/boot-esp32-c3-qemu",
+      "component_path": "components/boot/boot-esp32-c3-qemu",
+      "source_path": "components/boot/boot-esp32-c3-qemu",
+      "role": "boot",
+      "language": "c",
+      "targets": [
+        "qemu"
+      ],
+      "target": "qemu",
+      "provides": [
+        "boot.esp32-c3-qemu"
+      ],
+      "requires": [
+        "kernel.v1"
+      ],
+      "compatibility": {
+        "families": [],
+        "domain": [],
+        "isa": []
+      },
+      "install_command": "osa install boot-esp32-c3-qemu@0.1.0"
     },
     {
       "package": "boot-boot-esp32-qemu-0.1.0-src.tar.gz",
@@ -2706,6 +2748,51 @@
       "install_command": "osa install xhci@0.1.0"
     },
     {
+      "package": "esp32-c3-qemu-0.1.0-src.tar.gz",
+      "download": "esp32-c3-qemu-0.1.0-src.tar.gz",
+      "checksum": "esp32-c3-qemu-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "System",
+      "id": "esp32-c3-qemu",
+      "name": "esp32-c3-qemu",
+      "version": "0.1.0",
+      "description": "ESP32-C3（RISC-V 32, RV32IMC）QEMU 最小 baremetal 内核：Espressif QEMU esp32c3 + UART0 + PMM + nommu + timer bring-up 后端。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 102610,
+      "sha256": "5fd627749cf708cc6ded87eb02fbeb91d3ec4e1696daabd529ccc011ae2537ec",
+      "checksum_ok": true,
+      "preview": "previews/esp32-c3-qemu-0.1.0-src-5fd62774.png",
+      "result": {
+        "ok": true,
+        "status": "passed",
+        "summary": "verify-image: 7/7 expectations",
+        "generated_at": "2026-12-18T10:13:55+00:00",
+        "checks": [
+          {
+            "id": "compose",
+            "ok": true,
+            "message": "composed esp32-c3-qemu@0.1.0 for qemu with baremetal/riscv32-esp-elf; plan written to E:\\workspace\\OS-Anything\\out\\esp32-c3-qemu\\0.1.0\\qemu\\plan.yml; built 11 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\esp32-c3-qemu\\0.1.0\\qemu\\image (cached: sources unchanged)"
+          },
+          {
+            "id": "verify",
+            "ok": true,
+            "message": "verify-image: 7/7 expectations"
+          }
+        ],
+        "log": "esp32-c3-qemu-0.1.0-src.tar.gz.result.log"
+      },
+      "binaries": [],
+      "ok": true,
+      "system": "esp32-c3-qemu",
+      "target": "qemu",
+      "family": "baremetal@0.1",
+      "platform": "esp32-c3-qemu",
+      "toolchain": "riscv32-esp-elf",
+      "profile": "profiles/esp32-c3-qemu/system.yml",
+      "source_path": "profiles/esp32-c3-qemu"
+    },
+    {
       "package": "esp32-qemu-0.1.0-src.tar.gz",
       "download": "esp32-qemu-0.1.0-src.tar.gz",
       "checksum": "esp32-qemu-0.1.0-src.tar.gz.sha256",
@@ -3121,6 +3208,55 @@
         ]
       },
       "install_command": "osa install exception-armv7a@0.1.0"
+    },
+    {
+      "package": "kernel-exception-riscv32-0.1.0-src.tar.gz",
+      "download": "kernel-exception-riscv32-0.1.0-src.tar.gz",
+      "checksum": "kernel-exception-riscv32-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "exception-riscv32",
+      "name": "exception-riscv32",
+      "version": "0.1.0",
+      "description": "ESP32-C3 RISC-V 32 异常入口适配：exception.v1 最小分发、帧构造和异常开关，用于早期 bring-up。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 1316,
+      "sha256": "f67341aab8ae45baf4079cc98cdb4170a6f6a4886f860da5549ea680eaeb3a46",
+      "checksum_ok": true,
+      "preview": null,
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "exception-riscv32",
+      "component_ref": "kernel/exception-riscv32",
+      "component_path": "components/kernel/exception-riscv32",
+      "source_path": "components/kernel/exception-riscv32",
+      "role": "kernel",
+      "language": "c",
+      "targets": [
+        "qemu",
+        "metal"
+      ],
+      "target": "qemu,metal",
+      "provides": [
+        "exception.v1"
+      ],
+      "requires": [
+        "cpu.v1"
+      ],
+      "compatibility": {
+        "families": [
+          "baremetal"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "rv32imc"
+        ]
+      },
+      "install_command": "osa install exception-riscv32@0.1.0"
     },
     {
       "package": "kernel-exception-riscv64-0.1.0-src.tar.gz",
