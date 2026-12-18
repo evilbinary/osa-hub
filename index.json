@@ -4,9 +4,9 @@
   "repository": "https://github.com/evilbinary/osa-hub.git",
   "source_repository": "https://github.com/evilbinary/OS-Anything.git",
   "counts": {
-    "total": 198,
+    "total": 199,
     "system": 21,
-    "component": 177
+    "component": 178
   },
   "packages": [
     {
@@ -2756,28 +2756,28 @@
       "id": "esp32-c3-qemu",
       "name": "esp32-c3-qemu",
       "version": "0.1.0",
-      "description": "ESP32-C3（RISC-V 32, RV32IMC）QEMU 最小 baremetal 内核：Espressif QEMU esp32c3 + UART0 + PMM + nommu + timer bring-up 后端。",
+      "description": "ESP32-C3（RISC-V 32, RV32IMC）QEMU 最小 baremetal 内核：Espressif QEMU esp32c3 + UART0 + PMM + nommu + context.v1 协作式多任务自测 + timer bring-up 后端。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 102610,
-      "sha256": "5fd627749cf708cc6ded87eb02fbeb91d3ec4e1696daabd529ccc011ae2537ec",
+      "size": 106382,
+      "sha256": "0d98f0efa9503a8a4f642efd0548992f2faa475010dc4fcef918f530144d24fc",
       "checksum_ok": true,
-      "preview": "previews/esp32-c3-qemu-0.1.0-src-5fd62774.png",
+      "preview": "previews/esp32-c3-qemu-0.1.0-src-0d98f0ef.png",
       "result": {
         "ok": true,
         "status": "passed",
-        "summary": "verify-image: 7/7 expectations",
-        "generated_at": "2026-12-18T10:13:55+00:00",
+        "summary": "verify-image: 8/8 expectations",
+        "generated_at": "2026-12-18T10:50:21+00:00",
         "checks": [
           {
             "id": "compose",
             "ok": true,
-            "message": "composed esp32-c3-qemu@0.1.0 for qemu with baremetal/riscv32-esp-elf; plan written to E:\\workspace\\OS-Anything\\out\\esp32-c3-qemu\\0.1.0\\qemu\\plan.yml; built 11 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\esp32-c3-qemu\\0.1.0\\qemu\\image (cached: sources unchanged)"
+            "message": "composed esp32-c3-qemu@0.1.0 for qemu with baremetal/riscv32-esp-elf; plan written to E:\\workspace\\OS-Anything\\out\\esp32-c3-qemu\\0.1.0\\qemu\\plan.yml; built 12 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\esp32-c3-qemu\\0.1.0\\qemu\\image (cached: sources unchanged)"
           },
           {
             "id": "verify",
             "ok": true,
-            "message": "verify-image: 7/7 expectations"
+            "message": "verify-image: 8/8 expectations"
           }
         ],
         "log": "esp32-c3-qemu-0.1.0-src.tar.gz.result.log"
@@ -5469,6 +5469,55 @@
         ]
       },
       "install_command": "osa install context-armv7m@0.1.0"
+    },
+    {
+      "package": "runtime-context-riscv32-0.1.0-src.tar.gz",
+      "download": "runtime-context-riscv32-0.1.0-src.tar.gz",
+      "checksum": "runtime-context-riscv32-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "context-riscv32",
+      "name": "context-riscv32",
+      "version": "0.1.0",
+      "description": "RISC-V 32（RV32IMC）任务上下文：协作式切换、trap frame 模型与 context.v1 扩展；用于 ESP32-C3 bring-up 多任务。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 4352,
+      "sha256": "a06faa517197e144460340a63a6c63fd18d2ef8b50b17adfc1f19fbfbc7c4530",
+      "checksum_ok": true,
+      "preview": null,
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "context-riscv32",
+      "component_ref": "runtime/context-riscv32",
+      "component_path": "components/runtime/context-riscv32",
+      "source_path": "components/runtime/context-riscv32",
+      "role": "runtime",
+      "language": "c",
+      "targets": [
+        "qemu",
+        "metal"
+      ],
+      "target": "qemu,metal",
+      "provides": [
+        "context.v1"
+      ],
+      "requires": [
+        "cpu.v1"
+      ],
+      "compatibility": {
+        "families": [
+          "baremetal"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "rv32imc"
+        ]
+      },
+      "install_command": "osa install context-riscv32@0.1.0"
     },
     {
       "package": "runtime-context-riscv64-0.1.0-src.tar.gz",

@@ -5,19 +5,19 @@
   "version": "0.1.0",
   "ok": true,
   "status": "passed",
-  "summary": "verify-image: 7/7 expectations",
-  "generated_at": "2026-12-18T10:13:55+00:00",
+  "summary": "verify-image: 8/8 expectations",
+  "generated_at": "2026-12-18T10:50:21+00:00",
   "checks": [
     {
       "id": "compose",
       "ok": true,
-      "message": "composed esp32-c3-qemu@0.1.0 for qemu with baremetal/riscv32-esp-elf; plan written to E:\\workspace\\OS-Anything\\out\\esp32-c3-qemu\\0.1.0\\qemu\\plan.yml; built 11 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\esp32-c3-qemu\\0.1.0\\qemu\\image (cached: sources unchanged)"
+      "message": "composed esp32-c3-qemu@0.1.0 for qemu with baremetal/riscv32-esp-elf; plan written to E:\\workspace\\OS-Anything\\out\\esp32-c3-qemu\\0.1.0\\qemu\\plan.yml; built 12 component(s) [default], skipped 0 -> E:\\workspace\\OS-Anything\\out\\esp32-c3-qemu\\0.1.0\\qemu\\image (cached: sources unchanged)"
     },
     {
       "id": "verify",
       "ok": true,
-      "message": "verify-image: 7/7 expectations"
+      "message": "verify-image: 8/8 expectations"
     }
   ],
-  "preview_generated": true
+  "preview_generated": false
 }
