@@ -179,26 +179,39 @@ OSA_SOURCE_REPO=https://git.example.com/team/OS-Anything.git osa hub index
 
 ### 包预览图
 
-包可以携带一张预览图，显示在目录卡片和详情弹窗中。把图片放在：
+包可以携带一张或多张预览图，显示在目录卡片和详情弹窗/大图弹窗中。多图会
+在卡片显示 `1/N` 徽标，详情弹窗提供缩略图条切换主图，大图弹窗支持上一张/
+下一张按钮和键盘左右键切换。
 
-- system：`profiles/<profile>/preview.png`（或 `preview.jpg` / `.jpeg` / `.webp`、
-  `cover.png` 等）
-- component：`components/<category>/<id>/preview.png`（同上）
+自动发现规则（按以下顺序收集并按自然顺序排列）：
 
-打包容器的目录会被原样包含，因此无需额外打包配置。也可以在清单中明确指定：
+- system：`profiles/<profile>/` 下的 `preview*`、`cover*`、`screenshot*`
+  图片，以及 `profiles/<profile>/previews/` 目录中的所有图片
+- component：`components/<category>/<id>/` 下的同名文件和 `previews/` 目录
+- 支持扩展名：`.png` / `.jpg` / `.jpeg` / `.webp`
+
+打包容器的目录会被原样包含，因此无需额外打包配置。也可以在清单中明确指定
+多图顺序（支持本地相对路径或 http(s) URL，显式配置会覆盖自动发现）：
 
 ```yaml
 # system.yml
 metadata:
-  preview: images/cover.png   # 相对 profile 目录，或 https://... URL
+  previews:
+    - images/cover.png
+    - images/clock.png
+    - https://example.com/demo.webp
+  preview: images/cover.png   # 仍兼容单图写法
 
 # component.yml
-preview: preview.png          # 相对 component 目录，或 https://... URL
+previews:
+  - preview.png
+  - preview-2.png
+preview: preview.png          # 仍兼容单图写法
 ```
 
-运行 `osa hub index` 时会自动从归档中提取预览图到 `hub/previews/`，并在
-`index.json` 的每个包条目里写入 `preview` 相对路径；没有图片的包在页面显示
-占位图。
+运行 `osa hub index` 时会自动从目录或归档中提取预览图到 `hub/previews/`，并在
+`index.json` 的每个包条目里写入 `preview`（首图，兼容旧字段）和 `previews`
+（完整有序列表）；没有图片的包在页面显示占位图。
 
 ### 包运行结果
 

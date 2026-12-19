@@ -554,6 +554,73 @@ select:disabled {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
 }
 
+.preview-count {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 2;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(8, 14, 28, 0.72);
+  color: #ffffff;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  pointer-events: none;
+}
+
+.detail-gallery {
+  margin: 12px 0 16px;
+}
+
+.detail-gallery .detail-preview {
+  margin: 0 0 10px;
+}
+
+.detail-thumbs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 0 4px;
+}
+
+.detail-thumb {
+  flex: none;
+  width: 86px;
+  height: 54px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-soft);
+  cursor: pointer;
+  opacity: 0.72;
+  transition: border-color 120ms ease, opacity 120ms ease, box-shadow 120ms ease;
+}
+
+.detail-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-thumb:hover {
+  opacity: 0.95;
+}
+
+.detail-thumb.is-active {
+  border-color: var(--accent);
+  opacity: 1;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.detail-thumb:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .image-dialog {
   width: min(1500px, calc(100vw - 28px));
   max-width: none;
@@ -579,6 +646,40 @@ select:disabled {
   flex-direction: column;
   align-items: center;
   gap: 10px;
+}
+
+.image-dialog-stage {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.image-dialog-nav {
+  flex: none;
+  width: 40px;
+  height: 64px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 120ms ease, color 120ms ease;
+}
+
+.image-dialog-nav:hover,
+.image-dialog-nav:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  outline: none;
+}
+
+.image-dialog-stage .image-dialog-viewport {
+  flex: 1;
+  min-width: 0;
+  width: auto;
 }
 
 .image-dialog-viewport {

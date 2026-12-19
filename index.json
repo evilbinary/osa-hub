@@ -4,9 +4,9 @@
   "repository": "https://github.com/evilbinary/osa-hub.git",
   "source_repository": "https://github.com/evilbinary/OS-Anything.git",
   "counts": {
-    "total": 203,
-    "system": 21,
-    "component": 182
+    "total": 214,
+    "system": 22,
+    "component": 192
   },
   "packages": [
     {
@@ -21,10 +21,13 @@
       "description": "最小 baremetal OS：通用 kernel + PL011 + PMM + MMU + GICv2 + ARM generic timer。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 138557,
-      "sha256": "fa56a4b123d4ed4cbd2c8e54433ae8ed9d0dd5db329b4aae7902aabf84174108",
+      "size": 154920,
+      "sha256": "5d09d8cedbc2f655bb6bd9995e68efd8992c2b7d0e4488429898eab7150afae1",
       "checksum_ok": true,
-      "preview": "previews/basic-os-qemu-0.1.0-src-fa56a4b1.png",
+      "preview": "previews/basic-os-qemu-0.1.0-src-5d09d8ce.png",
+      "previews": [
+        "previews/basic-os-qemu-0.1.0-src-5d09d8ce.png"
+      ],
       "result": {
         "ok": true,
         "status": "passed",
@@ -70,6 +73,7 @@
       "sha256": "7e2378db19fb96c819ad75adeaf8fb8a0ee396ac482a0ece35d13e55f198e488",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -112,6 +116,7 @@
       "sha256": "135ea964388beda64155dbf4e10078181aa61a5d0eeb0ad0ba095d4c39a16846",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -154,6 +159,7 @@
       "sha256": "97cdbff1fbf3607304ec6fcf470a20f8a50c8f567bc3730a6fc5ccf2b8eac709",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -196,6 +202,7 @@
       "sha256": "4e90892d00b7c18dfc4959b4170843ed904efb11abffb2080d1186f20f3530d4",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -223,6 +230,50 @@
       "install_command": "osa install boot-armv8a-raspi3@0.1.0"
     },
     {
+      "package": "boot-boot-esp32-c3-0.1.0-src.tar.gz",
+      "download": "boot-boot-esp32-c3-0.1.0-src.tar.gz",
+      "checksum": "boot-boot-esp32-c3-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "boot-esp32-c3",
+      "name": "boot-esp32-c3",
+      "version": "0.1.0",
+      "description": "ESP32-C3 通用启动入口：QEMU -kernel（IRAM）与真机 Flash（IROM/DROM/RAM）共用启动代码和 oa_boot_info，跳转通用 baremetal kernel。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 15567,
+      "sha256": "60c0db0475f1708cb1dd4baf55df8e5ac324557373257ebed70f1b6dfd9160d5",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "boot-esp32-c3",
+      "component_ref": "boot/boot-esp32-c3",
+      "component_path": "components/boot/boot-esp32-c3",
+      "source_path": "components/boot/boot-esp32-c3",
+      "role": "boot",
+      "language": "c",
+      "targets": [
+        "qemu",
+        "metal"
+      ],
+      "target": "qemu,metal",
+      "provides": [
+        "boot.esp32-c3"
+      ],
+      "requires": [
+        "kernel.v1"
+      ],
+      "compatibility": {
+        "families": [],
+        "domain": [],
+        "isa": []
+      },
+      "install_command": "osa install boot-esp32-c3@0.1.0"
+    },
+    {
       "package": "boot-boot-esp32-c3-qemu-0.1.0-src.tar.gz",
       "download": "boot-boot-esp32-c3-qemu-0.1.0-src.tar.gz",
       "checksum": "boot-boot-esp32-c3-qemu-0.1.0-src.tar.gz.sha256",
@@ -238,6 +289,7 @@
       "sha256": "9a98ce78218660ad9a241b3f03ae61e27e53f8d8371cd47046633d52c0457384",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -280,6 +332,7 @@
       "sha256": "185a790ecdc9ae0fe2c341f332b95be21b6f8e3deade42d4e4b958d67b4ed1c2",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -322,6 +375,7 @@
       "sha256": "5b2497f259cdb62a47353b6fba087947426ec457f4f75f6dfa218db161673ef4",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -362,6 +416,7 @@
       "sha256": "f5b99365c82d7e1494f94bc6131723ef9a25b69987d86d933897f80062591df5",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -403,6 +458,7 @@
       "sha256": "13821774f6b34e0d93da1e32b4e074273fa999a706123c28ce0d2b620595efe8",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -445,6 +501,7 @@
       "sha256": "1ac311ef23da583ee858216acb6d15436c4dc3a24f1b1daefb35cd797a1c466a",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -487,6 +544,7 @@
       "sha256": "617b85b3fa5f071eb058e36571b6c8b9b93f0ae88de6d4ce007a265552185895",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -529,6 +587,7 @@
       "sha256": "68262685c09864ecd4e763c173a842fd118829aaa3a52529ff814362db6c90da",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -569,6 +628,7 @@
       "sha256": "6c1558e7bce29a11097adf6b5824afe09e30a2feb06cdd9dbf8ed1fa736d8f15",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -610,6 +670,7 @@
       "sha256": "d91e440cb40c4e0b01b65d2d7c97e5d7be36db60b28192fed639122da540ce4d",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -653,6 +714,7 @@
       "sha256": "3400daf1d825f9dc15db2e198eaeaaedabd67cebfac13393e02172025b2545b1",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -695,6 +757,7 @@
       "sha256": "c74c3136bf108895448ff85022a87bbcf8c535c182cb13e5a9a4ab18cceca38b",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -737,6 +800,7 @@
       "sha256": "a62de0d6f971b7ff19bab68952578bd3e117147a7c561472f0f949abc92c9633",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": {
         "ok": true,
         "status": "passed",
@@ -802,6 +866,7 @@
       "sha256": "82aaaaedee9f9076980d0a657e4388a56df3f9eda36f740b2e341a398bb14d6d",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -842,20 +907,21 @@
       "description": "调度器：FIFO/轮转教学实现 + 进程级 PID 轮转策略，提供 sched.v1。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 7498,
-      "sha256": "7753de95d275d6187662b5e3f8bf3d79042d64c95727341671f7ddd80923f573",
+      "size": 7479,
+      "sha256": "7c02ee1ae8abeba5a5dd66d9abd8637c5e5dabdf59b6082ec98270f1f425ae79",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": {
         "ok": true,
         "status": "passed",
         "summary": "host tests: 1/1",
-        "generated_at": "2026-12-18T06:39:05+00:00",
+        "generated_at": "2026-12-19T11:23:21+00:00",
         "checks": [
           {
             "id": "sched-pid-unit",
             "ok": true,
-            "message": "ok 1.375s"
+            "message": "ok 0.727s"
           }
         ],
         "log": "core-sched-0.1.0-src.tar.gz.result.log"
@@ -891,7 +957,8 @@
         ],
         "isa": [
           "armv8a",
-          "x86_64"
+          "x86_64",
+          "rv32imc"
         ]
       },
       "install_command": "osa install sched@0.1.0"
@@ -912,6 +979,7 @@
       "sha256": "4dcc9f403bc5dcf95adf955d47c39a1d50c6047fdb7bd1b840417c09710170a0",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -956,6 +1024,7 @@
       "sha256": "1c10d1c64574f1db8f4996bb62665da3ad848b3dd458635b7e1a96ba85536f71",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -997,6 +1066,7 @@
       "sha256": "ec96fc45db56b2db1a6a0043c1af45fdef84db7b36f3dc58983e9c1ecc9367fe",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -1047,6 +1117,7 @@
       "sha256": "87077d1dbe4fd15c2b57ac335ebac88ff15d73d4bc52108423b6fc734aebeb96",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -1078,6 +1149,51 @@
       "install_command": "osa install display-bcm2712@0.1.0"
     },
     {
+      "package": "drivers-display-st7789-0.1.0-src.tar.gz",
+      "download": "drivers-display-st7789-0.1.0-src.tar.gz",
+      "checksum": "drivers-display-st7789-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "display-st7789",
+      "name": "display-st7789",
+      "version": "0.1.0",
+      "description": "ESP32-C3 ST7789 240x240 SPI2 LCD 内核态驱动：裸寄存器 SPI master（mode 3），支持 MISO/CS 可选，提供窗口写入与 16 行分块刷新。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 3919,
+      "sha256": "cc99a272a92ce217f194c142e722fb88b759d868e88792e7e8af772942c2f422",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "display-st7789",
+      "component_ref": "drivers/display-st7789",
+      "component_path": "components/drivers/display-st7789",
+      "source_path": "components/drivers/display-st7789",
+      "role": "driver",
+      "language": "c",
+      "targets": [
+        "metal"
+      ],
+      "target": "metal",
+      "provides": [],
+      "requires": [],
+      "compatibility": {
+        "families": [
+          "baremetal"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "rv32imc"
+        ]
+      },
+      "install_command": "osa install display-st7789@0.1.0"
+    },
+    {
       "package": "drivers-e1000-0.1.0-src.tar.gz",
       "download": "drivers-e1000-0.1.0-src.tar.gz",
       "checksum": "drivers-e1000-0.1.0-src.tar.gz.sha256",
@@ -1093,6 +1209,7 @@
       "sha256": "a5fade07ddd6aafc552cd9c2e07b3c87265570075489366a530731fee83131c8",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -1134,6 +1251,7 @@
       "sha256": "f992cc5a8406ac2ffe1a2d66e868dfe6f8f3f8e120f1bdf05e05f1d9db1d4450",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -1182,6 +1300,7 @@
       "sha256": "3d2c2090d69b2bdd191740fc8533245ffb93512d2568a91d11bef24731497fbb",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -1232,6 +1351,7 @@
       "sha256": "bd6d5437c2274593c940944db081160f4a1f672a9d1c2719deefb7dffbdaf129",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -1281,6 +1401,7 @@
       "sha256": "78048dc11e8febc088e88788b70114d4681b2b9ac2f471b507b7be111aa703e7",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -1327,6 +1448,7 @@
       "sha256": "feb25990774bd9756e8e085b96f1348993dcd7c0a39b9f61c0a0b4cde7f65d8c",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -1367,6 +1489,7 @@
       "sha256": "95d93eb5b7c223eb283505a1e0e16264b977ec7319ec810a46b816cb8679e9b1",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -1408,6 +1531,7 @@
       "sha256": "5fe095eaa7e3e60bed996810213a61a0871b9e4387288a486d96176fa5978f4b",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -1458,6 +1582,7 @@
       "sha256": "87ddc7f559f3d143ebe59bf2e82ded8c1d9a69be6a08524136ced7d30d124718",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -1508,6 +1633,7 @@
       "sha256": "b2dd826cc947ff606e4737c626adf82a8cd320540c6a38868fbfe0f02a7234d4",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -1557,6 +1683,7 @@
       "sha256": "129b6b9b195d694d325448c731b8892a1d2678fd4b2074460327479ff5e20b22",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -1598,6 +1725,7 @@
       "sha256": "ab993fa05cac056d3a8e3b4aabcb7607aae959362c4e818a7b161a7023e517e2",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -1639,6 +1767,7 @@
       "sha256": "278f034fcadae5f2195727e8087e583bffd59e4a4fe300e9b6fa76d09f0847b0",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -1687,6 +1816,7 @@
       "sha256": "2de2491cfffca95455c0238ab4c2ba48ba70c4f94dfafcf4a83a92604f380972",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -1728,6 +1858,7 @@
       "sha256": "f122b7f7bd521d3e347ee6514c29559b39dad0afeb0618ab1d81c8d212e1058e",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -1777,6 +1908,7 @@
       "sha256": "fcba3f2298d911389210d7475325b00c7bcb880aba9c5d6e69be9023aff14a9f",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -1825,6 +1957,7 @@
       "sha256": "40042ce13f505684efdcddc7d31182f7ccc33d146afaafb5d2b9dc6b9d843e06",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -1873,6 +2006,7 @@
       "sha256": "afdfa38b75e559318693fdcd2d8b39717e9dd21a16cca88cd656813cad4a6371",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -1921,6 +2055,7 @@
       "sha256": "79e3ea420b0a440e37f68f67c7595909805c80fd501ccc1b234fcfc79a64d659",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -1969,6 +2104,7 @@
       "sha256": "19c876b0725386ed09c85a712688e3c836fbd0462885f1958c042ba592a8459f",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -2019,6 +2155,7 @@
       "sha256": "bb0f92803ac815c9b8691925f5c0a74584c8ab8d4fb1085165cd5bf7e13bbf76",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -2068,6 +2205,7 @@
       "sha256": "5cfb9578792ade2020d6206030cbad18af1e9454b1dda060aa303f491af5289b",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -2114,10 +2252,11 @@
       "description": "ESP32 / ESP32-C3 TIMG0 T0 周期定时器驱动：通过中断矩阵产生 4 Hz tick，提供 timer.v1 硬件后端。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 1586,
-      "sha256": "aebf67eb7ce9410b73c3b93050c9037e13d67335b1b3432677c24c3d18a3a66c",
+      "size": 1630,
+      "sha256": "8de5cee8c20a8efb3dc965f84425f8335ba3a821d4964d532f708d9502d89561",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -2168,6 +2307,7 @@
       "sha256": "57ba0aa0cbbf43bbcc3cbc1817a0ed9768cda5a48637726d8115a224daef789e",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -2218,6 +2358,7 @@
       "sha256": "4ce4a92b6d0a55907ac94d51df8d708c07adbe6e81fda4fa04ab75cf19855901",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -2267,6 +2408,7 @@
       "sha256": "d9c9e771a64ca6b749a32192c92704f63ed87e49859d9015aa8d1dde771544f3",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -2301,6 +2443,51 @@
       "install_command": "osa install timer-sp804@0.1.0"
     },
     {
+      "package": "drivers-touch-cst816s-0.1.0-src.tar.gz",
+      "download": "drivers-touch-cst816s-0.1.0-src.tar.gz",
+      "checksum": "drivers-touch-cst816s-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "touch-cst816s",
+      "name": "touch-cst816s",
+      "version": "0.1.0",
+      "description": "ESP32-C3 CST816S 电容触摸内核态驱动：GPIO 开漏 bit-bang I2C（默认 SDA=GPIO5 SCL=GPIO7 addr=0x15），轮询读取 0x02 起 5 字节触摸数据。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 2168,
+      "sha256": "5fdc397af0a8d97175e4572f0e421fcebe2eb9d9789d0814fa7f78e80f24c0ae",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "touch-cst816s",
+      "component_ref": "drivers/touch-cst816s",
+      "component_path": "components/drivers/touch-cst816s",
+      "source_path": "components/drivers/touch-cst816s",
+      "role": "driver",
+      "language": "c",
+      "targets": [
+        "metal"
+      ],
+      "target": "metal",
+      "provides": [],
+      "requires": [],
+      "compatibility": {
+        "families": [
+          "baremetal"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "rv32imc"
+        ]
+      },
+      "install_command": "osa install touch-cst816s@0.1.0"
+    },
+    {
       "package": "drivers-uart-dw-apb-0.1.0-src.tar.gz",
       "download": "drivers-uart-dw-apb-0.1.0-src.tar.gz",
       "checksum": "drivers-uart-dw-apb-0.1.0-src.tar.gz.sha256",
@@ -2316,6 +2503,7 @@
       "sha256": "ef4aec2daacf5286d52a74e5d664fd1171d296b991930fed7b32cb79898a6d42",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -2363,6 +2551,7 @@
       "sha256": "26d6b334648dd6b60b79a8e1efceda8fd06417666c3c2faecfa10a925bf9ad58",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -2412,6 +2601,7 @@
       "sha256": "f54c13b9f73d900f1f4447b6c469b2f5149e7b30576329e7ffe486a84bece28e",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -2461,6 +2651,7 @@
       "sha256": "0336fa535e34098aae68e0db2b3f3534edd942719ad5153f9cadd90c935a1744",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -2511,6 +2702,7 @@
       "sha256": "7f768cef97dc38f8e34c9ce62dfbc223e78760604cc461f5b773dea835e7f4d3",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -2551,6 +2743,7 @@
       "sha256": "6e5d7a658abe319a0a38a8418cca8c993f5baedc9e4b4a5a61f5e29040acb0d2",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -2577,6 +2770,55 @@
       "install_command": "osa install usb-hid@0.1.0"
     },
     {
+      "package": "drivers-usb-serial-jtag-0.1.0-src.tar.gz",
+      "download": "drivers-usb-serial-jtag-0.1.0-src.tar.gz",
+      "checksum": "drivers-usb-serial-jtag-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "usb-serial-jtag",
+      "name": "usb-serial-jtag",
+      "version": "0.1.0",
+      "description": "ESP32-C3 内置 USB Serial/JTAG 串口驱动（0x60043000）：阻塞写 TX FIFO，提供 serial.v1，用于真机 USB 日志输出。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 1945,
+      "sha256": "3a22a37c0fc162d1e41b10ed38aee1d6d3aa808eb9eff22cbb7e8f8a8ae0b4f3",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "usb-serial-jtag",
+      "component_ref": "drivers/usb-serial-jtag",
+      "component_path": "components/drivers/usb-serial-jtag",
+      "source_path": "components/drivers/usb-serial-jtag",
+      "role": "driver",
+      "language": "c",
+      "targets": [
+        "metal"
+      ],
+      "target": "metal",
+      "provides": [
+        "serial.v1"
+      ],
+      "requires": [
+        "cpu.v1"
+      ],
+      "compatibility": {
+        "families": [
+          "baremetal"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "rv32imc"
+        ]
+      },
+      "install_command": "osa install usb-serial-jtag@0.1.0"
+    },
+    {
       "package": "drivers-vic-pl190-0.1.0-src.tar.gz",
       "download": "drivers-vic-pl190-0.1.0-src.tar.gz",
       "checksum": "drivers-vic-pl190-0.1.0-src.tar.gz.sha256",
@@ -2592,6 +2834,7 @@
       "sha256": "f1e026dcfc507e1ef41e27ac3c0415709db4e64ef01ba10688776eb14a53ec69",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -2641,6 +2884,7 @@
       "sha256": "551fc539926bdd0430db5328eb0993bbf31379e5c46a9f1d307a3c09305f4ea2",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -2693,6 +2937,7 @@
       "sha256": "c4efe4e1998413c8c410577d58b32fb327a24bcc7b760a234d515d02d0c1812e",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -2734,6 +2979,7 @@
       "sha256": "7b2e61319e2803d8d02f74ca30179720228fd440c4d7806466718a97a0341690",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -2775,6 +3021,7 @@
       "sha256": "6895f03416622dfe93e1e55eb77c81069ba7c284acd120a6ba1f1aa430d65dcb",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -2801,6 +3048,56 @@
       "install_command": "osa install virtio-net@0.1.0"
     },
     {
+      "package": "drivers-wlan-esp32c3-0.1.0-src.tar.gz",
+      "download": "drivers-wlan-esp32c3-0.1.0-src.tar.gz",
+      "checksum": "drivers-wlan-esp32c3-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "wlan-esp32c3",
+      "name": "wlan-esp32c3",
+      "version": "0.1.0",
+      "description": "ESP32-C3 WiFi/WLAN 驱动骨架：实现通用 wlan.v1 ABI（自动扫描状态机、AP 列表、开关/自动扫描设置、连接状态），后续参考 ESP-IDF 接入真实 WiFi 硬件。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 2140,
+      "sha256": "e707f79d5c5964df3032f70d3511850129d28f9bfc3f4d83918922605141d5f3",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "wlan-esp32c3",
+      "component_ref": "drivers/wlan-esp32c3",
+      "component_path": "components/drivers/wlan-esp32c3",
+      "source_path": "components/drivers/wlan-esp32c3",
+      "role": "driver",
+      "language": "c",
+      "targets": [
+        "metal"
+      ],
+      "target": "metal",
+      "provides": [
+        "wlan.v1"
+      ],
+      "requires": [
+        "serial.v1",
+        "timer.v1"
+      ],
+      "compatibility": {
+        "families": [
+          "baremetal"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "rv32imc"
+        ]
+      },
+      "install_command": "osa install wlan-esp32c3@0.1.0"
+    },
+    {
       "package": "drivers-xhci-0.1.0-src.tar.gz",
       "download": "drivers-xhci-0.1.0-src.tar.gz",
       "checksum": "drivers-xhci-0.1.0-src.tar.gz.sha256",
@@ -2816,6 +3113,7 @@
       "sha256": "2e12a55131b54ec05f131a8613fa448ca7a6cb2befe6bdbc0a3c84abc077f368",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -2853,10 +3151,13 @@
       "description": "ESP32-C3（RISC-V 32, RV32IMC）QEMU 最小 baremetal 内核：Espressif QEMU esp32c3 + UART0 + PMM + nommu + TIMG0 定时器中断 + context.v1 抢占式轮转调度（任务 A/B/C）。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 135791,
-      "sha256": "5f31ca00752620f5779dece5b93b084bda33644b815fa31312a060c77b92d53e",
+      "size": 166366,
+      "sha256": "d3fa007f6433611e4d93d868e9baacb4109ead51190d37f57e2a6e740da8ac4c",
       "checksum_ok": true,
-      "preview": "previews/esp32-c3-qemu-0.1.0-src-5f31ca00.png",
+      "preview": "previews/esp32-c3-qemu-0.1.0-src-d3fa007f.png",
+      "previews": [
+        "previews/esp32-c3-qemu-0.1.0-src-d3fa007f.png"
+      ],
       "result": {
         "ok": true,
         "status": "passed",
@@ -2887,6 +3188,37 @@
       "source_path": "profiles/esp32-c3-qemu"
     },
     {
+      "package": "esp32-c3-watch-0.1.0-src.tar.gz",
+      "download": "esp32-c3-watch-0.1.0-src.tar.gz",
+      "checksum": "esp32-c3-watch-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "System",
+      "id": "esp32-c3-watch",
+      "name": "esp32-c3-watch",
+      "version": "0.1.0",
+      "description": "ESP32-C3 小手表（RISC-V 32, RV32IMC）：baremetal kernel + LVGL 9.6.1 表盘/WiFi UI，ST7789 240x240 LCD、CST816S 触摸，使用 riscv32-esp-elf-gcc 构建。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 3581089,
+      "sha256": "4179778d048bf705320ba744df1bc8ba694b42bb94c598fac66c90bec21766e7",
+      "checksum_ok": true,
+      "preview": "previews/esp32-c3-watch-0.1.0-src-4179778d.jpg",
+      "previews": [
+        "previews/esp32-c3-watch-0.1.0-src-4179778d.jpg",
+        "previews/esp32-c3-watch-0.1.0-src-4179778d-2.jpg"
+      ],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "system": "esp32-c3-watch",
+      "target": "metal",
+      "family": "baremetal@0.1",
+      "platform": "esp32-c3-watch",
+      "toolchain": "riscv32-esp-elf",
+      "profile": "profiles/esp32-c3-watch/system.yml",
+      "source_path": "profiles/esp32-c3-watch"
+    },
+    {
       "package": "esp32-qemu-0.1.0-src.tar.gz",
       "download": "esp32-qemu-0.1.0-src.tar.gz",
       "checksum": "esp32-qemu-0.1.0-src.tar.gz.sha256",
@@ -2898,10 +3230,13 @@
       "description": "ESP32（Xtensa LX6）QEMU 最小 baremetal 内核：Espressif QEMU esp32 + UART0 + PMM + nommu + TIMG0 定时器中断 + context.v1 抢占式轮转调度（任务 A/B/C）。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 135325,
-      "sha256": "2f67058b168092f327006f161292c8e28b401d7e56afcde1876aeac70cec4adf",
+      "size": 150918,
+      "sha256": "0e0f8b030fd238d3e24017295b12889b080a19dd1e263704760157e551bd37cd",
       "checksum_ok": true,
-      "preview": "previews/esp32-qemu-0.1.0-src-2f67058b.png",
+      "preview": "previews/esp32-qemu-0.1.0-src-0e0f8b03.png",
+      "previews": [
+        "previews/esp32-qemu-0.1.0-src-0e0f8b03.png"
+      ],
       "result": {
         "ok": true,
         "status": "passed",
@@ -2947,6 +3282,7 @@
       "sha256": "d7bbd5ac15364ad271d9d3a165aab609aae24f342f9accd235e51d060b7fc7c1",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -2984,6 +3320,56 @@
       "install_command": "osa install aspace-arm64@0.1.0"
     },
     {
+      "package": "kernel-aspace-nommu-0.1.0-src.tar.gz",
+      "download": "kernel-aspace-nommu-0.1.0-src.tar.gz",
+      "checksum": "kernel-aspace-nommu-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "aspace-nommu",
+      "name": "aspace-nommu",
+      "version": "0.1.0",
+      "description": "无 MMU 单地址空间 aspace.v1 实现（ESP32-C3）：所有进程共享同一物理地址空间，提供 aspace_switch/memory_bytes 等最小接口供 process.v1 使用。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 1489,
+      "sha256": "0085b3351aff01053f9bcfefa6edcb8723b01ac5a95223d34df944d39273256e",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "aspace-nommu",
+      "component_ref": "kernel/aspace-nommu",
+      "component_path": "components/kernel/aspace-nommu",
+      "source_path": "components/kernel/aspace-nommu",
+      "role": "kernel",
+      "language": "c",
+      "targets": [
+        "qemu",
+        "metal"
+      ],
+      "target": "qemu,metal",
+      "provides": [
+        "aspace.v1"
+      ],
+      "requires": [
+        "cpu.v1"
+      ],
+      "compatibility": {
+        "families": [
+          "baremetal"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "rv32imc"
+        ]
+      },
+      "install_command": "osa install aspace-nommu@0.1.0"
+    },
+    {
       "package": "kernel-cap-0.1.0-src.tar.gz",
       "download": "kernel-cap-0.1.0-src.tar.gz",
       "checksum": "kernel-cap-0.1.0-src.tar.gz.sha256",
@@ -2999,6 +3385,7 @@
       "sha256": "3d52921a874fd1924c667376d6e73df6c816c4e973d1c0261b7fac3151e92960",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": {
         "ok": true,
         "status": "passed",
@@ -3064,10 +3451,11 @@
       "description": "多架构 CPU 原语：按 platform.arch 选择 arm64 / riscv64 / x86_64 / arm 实现，提供 cpu.v1；arm 同时支持 ARMv5TE（ARM926）与 ARMv7-A（Cortex-A7/A9）。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 4034,
-      "sha256": "e9c722f670242ac8e3f46e98e344e38facdd9b9cd9507c8b41e15ae92383f1e1",
+      "size": 3946,
+      "sha256": "85eb2c50ea56f725d7c5afa105ba857c4d28d4eb94290471efa54b72ba81da24",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -3123,6 +3511,7 @@
       "sha256": "cd33a5bb3e2b6001d28e2b1a6924039704c41cee81013301c5edac515ec72200",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -3170,6 +3559,7 @@
       "sha256": "3e0873bf093304f0394fd4ee5a949d478bbeba1db77df79725e760d9c723799a",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -3221,6 +3611,7 @@
       "sha256": "ac5091e9261cadd67b9f7fb3d473fa65afc6555aa40f0fb0a96e133eb82bc176",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -3270,6 +3661,7 @@
       "sha256": "63bde9c2f7687b1de794d9a93065caa500789599e34edf8920df188a455cd6e4",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -3315,10 +3707,11 @@
       "description": "ESP32-C3 RISC-V 32 异常入口适配：mtvec 向量入口保存/恢复 trap frame，分发 exception.v1 定时器中断。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 1945,
-      "sha256": "e7cd1a3f28987a6addcb3bf1d850bb79d2764d9536898f7ba71be9f1955ceb2b",
+      "size": 2147,
+      "sha256": "61d6bcd91cb4aad28e9bffc1c97abf3521354151ddd0665bb7198f476324db39",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -3368,6 +3761,7 @@
       "sha256": "080244f2a85b04f8b1f13dcf3ff1149fcbb53e82e3c925eb9633013f110ea995",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -3418,6 +3812,7 @@
       "sha256": "df092f1bbae5f9a29aa6b4eec564459aa6788f6d2552c12d02f002c9249adfba",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -3467,6 +3862,7 @@
       "sha256": "60a1d55002bd5ad3bcc961944dfcb4026f48cca46624a58303cf1adaf75f432d",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -3517,6 +3913,7 @@
       "sha256": "867cd879264c3c17581912e90f1e49500d2919b9c49f8832d30f1e539aff1c3c",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -3566,6 +3963,7 @@
       "sha256": "22aa9e25b473dcc2a84369c7efe1bf196e5f20d17697a1f8b128711236e4207c",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -3619,6 +4017,7 @@
       "sha256": "39e3e86283437ddd418b506fe3170ff62c9d0d892a58234eaed8b1ccede0a2a1",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -3673,10 +4072,11 @@
       "description": "通用 baremetal 内核主体：从 boot_info 接管，初始化 serial/irq/pmm/mmu/timer；板级地址由 boot/platform/driver 提供。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 2973,
-      "sha256": "2b50cf528fd2a57f4c0817eae0e033e277967dd109ef9767e9d3a9cc985fb602",
+      "size": 2821,
+      "sha256": "4b6415636715e550d526aac015b8bfdb1c26048a39010d619c5d27c6156e24fa",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -3684,6 +4084,73 @@
       "component_ref": "kernel/kernel",
       "component_path": "components/kernel/kernel",
       "source_path": "components/kernel/kernel",
+      "role": "kernel",
+      "language": "c",
+      "targets": [
+        "qemu",
+        "metal"
+      ],
+      "target": "qemu,metal",
+      "provides": [
+        "kernel.v1"
+      ],
+      "requires": [
+        "cpu.v1",
+        "serial.v1",
+        "exception.v1",
+        "irq.v1",
+        "irq-controller.v1",
+        "pmm.v1",
+        "mmu.v1",
+        "timer.v1",
+        "context.v1",
+        "process.v1",
+        "sched.v1"
+      ],
+      "compatibility": {
+        "families": [
+          "baremetal"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "armv5",
+          "armv7a",
+          "armv8a",
+          "rv64gc",
+          "rv32imc",
+          "esp32",
+          "i686",
+          "x86_64"
+        ]
+      },
+      "install_command": "osa install kernel@0.1.0"
+    },
+    {
+      "package": "kernel-kernel-mini-0.1.0-src.tar.gz",
+      "download": "kernel-kernel-mini-0.1.0-src.tar.gz",
+      "checksum": "kernel-kernel-mini-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "kernel-mini",
+      "name": "kernel-mini",
+      "version": "0.1.0",
+      "description": "最小 baremetal 测试内核：从 boot_info 接管，初始化 serial/irq/pmm/mmu/timer，运行 context/timer/demo 调度验证。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 2626,
+      "sha256": "69536b7c6d55b18e015d4ee05cd3322c64db155df4d20e95f68a1fe94ea7fb00",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "kernel-mini",
+      "component_ref": "kernel/kernel-mini",
+      "component_path": "components/kernel/kernel-mini",
+      "source_path": "components/kernel/kernel-mini",
       "role": "kernel",
       "language": "c",
       "targets": [
@@ -3722,7 +4189,7 @@
           "x86_64"
         ]
       },
-      "install_command": "osa install kernel@0.1.0"
+      "install_command": "osa install kernel-mini@0.1.0"
     },
     {
       "package": "kernel-kernel-posix-0.1.0-src.tar.gz",
@@ -3740,6 +4207,7 @@
       "sha256": "1adfb46db73b86fad109927f8aed683bbd36ee63a27a3db411baa27a1958a3aa",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -3791,6 +4259,55 @@
       "install_command": "osa install kernel-posix@0.1.0"
     },
     {
+      "package": "kernel-kernel-pro-0.1.0-src.tar.gz",
+      "download": "kernel-kernel-pro-0.1.0-src.tar.gz",
+      "checksum": "kernel-kernel-pro-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "kernel-pro",
+      "name": "kernel-pro",
+      "version": "0.1.0",
+      "description": "预留的增强型内核组件（待实现）。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 582,
+      "sha256": "9b935dee0f89be1e06a26abcea216f9f6376b3b11fa686011f527474fb037e60",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "kernel-pro",
+      "component_ref": "kernel/kernel-pro",
+      "component_path": "components/kernel/kernel-pro",
+      "source_path": "components/kernel/kernel-pro",
+      "role": "kernel",
+      "language": "c",
+      "targets": [
+        "qemu",
+        "metal"
+      ],
+      "target": "qemu,metal",
+      "provides": [
+        "kernel.v1"
+      ],
+      "requires": [],
+      "compatibility": {
+        "families": [
+          "baremetal"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "armv8a",
+          "rv32imc"
+        ]
+      },
+      "install_command": "osa install kernel-pro@0.1.0"
+    },
+    {
       "package": "kernel-klog-0.1.0-src.tar.gz",
       "download": "kernel-klog-0.1.0-src.tar.gz",
       "checksum": "kernel-klog-0.1.0-src.tar.gz.sha256",
@@ -3806,6 +4323,7 @@
       "sha256": "6752b8e8d2251e58bc9e060bbd4b34e7fb149e31f9ce6ae8755497d5352f837c",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -3854,6 +4372,7 @@
       "sha256": "5a0ae5c4dc1ba541bc083e45141b1391bfc797a1d8e71f8fa90cc0932b12e44c",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -3924,6 +4443,7 @@
       "sha256": "143069aea53b78b44fe40e22dc928fe40a4780ae2c2178797b50bdab2887207d",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -3973,6 +4493,7 @@
       "sha256": "6e596128e6725a980430fb45c29ac0415f910e80ac8984413bdf36e96a85d34a",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -4022,6 +4543,7 @@
       "sha256": "005204bcfe4b80925d239114e2418a6c3646e78ce0469b4e21ad4023daac4ab1",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -4072,6 +4594,7 @@
       "sha256": "050b6d217ccd981cfe9c3f214eb17ada254f549c7f457bb0f105f07c127b32c6",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -4121,6 +4644,7 @@
       "sha256": "224e363294a1d9f2a0f3796049d0fc23fce8f2a07ff39da3d3a1aa5aada42847",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -4170,6 +4694,7 @@
       "sha256": "53610c7037f5883cdab8f14a370e624b414b4ef6bec877a9d28cc8c5ca5b1d53",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -4219,6 +4744,7 @@
       "sha256": "fd18449e8eaae5df5c557478e1518edbe73a82d5058e0e420fba548ebde64ade",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -4268,6 +4794,7 @@
       "sha256": "3abcbbd9c03c466247e6c3d1c933052958eb03d161be52221d0739413e9b46cf",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": {
         "ok": true,
         "status": "passed",
@@ -4331,6 +4858,7 @@
       "sha256": "d7c035be192196808e9bf06da1d03a93838db2c58700a030eeb67c4108bd800c",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -4379,13 +4907,14 @@
       "id": "process",
       "name": "process",
       "version": "0.1.0",
-      "description": "动态 EL0 进程表：PID、名称、parent/child、runnable/blocked/dead、per-PID 内核栈和 trap frame，数量只受内存限制。",
+      "description": "动态进程表：PID、名称、parent/child、runnable/blocked/dead、per-PID 内核栈和 trap frame，数量只受内存限制；arm64 为 EL0 进程，riscv32 为共享地址空间内核态进程。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 4669,
-      "sha256": "1ebc3624686dda5a28b6c605974f540e2454fd467b724aa159de69a0d8ce6e4a",
+      "size": 4729,
+      "sha256": "768d1518e0ec6f53910451beca9963b281bd366592899c26d35b307400c68e66",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -4419,7 +4948,8 @@
           "kernel"
         ],
         "isa": [
-          "armv8a"
+          "armv8a",
+          "rv32imc"
         ]
       },
       "install_command": "osa install process@0.1.0"
@@ -4440,6 +4970,7 @@
       "sha256": "00608659c6835a73c85ff67c8b1102e6ca561841f06318b71f79c8753a3bf5a0",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -4493,6 +5024,7 @@
       "sha256": "cbce9e40e6f8a4ecd0f81d22dd9d25a03c3926df4cd8161e084d47732e7a8149",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -4541,6 +5073,7 @@
       "sha256": "a982ca26e0fda43ed3e9ca9d7a925c11f865e7009611508bdd76d1a00ab20837",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -4599,6 +5132,7 @@
       "sha256": "01c8eb43daacfecbfa0fe4ae13381ba8f9d147916f3619c1b3e8a55b6832311d",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -4655,6 +5189,7 @@
       "sha256": "f27584f1607069da69b44a6099513ec719fc1c8dd288bd17c9a0c3964fcb7acf",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -4705,6 +5240,7 @@
       "sha256": "d6b71839683c23ce1fa9e149115bd8bc4985ac72551b95f3e3c3f3a7fab23df0",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -4753,6 +5289,9 @@
       "sha256": "aad9bf78e6598272d0d9bf0b688e97fcb80c744156b03d9324f5cfa6e701253f",
       "checksum_ok": true,
       "preview": "previews/learning-os-0.1.0-src-aad9bf78.png",
+      "previews": [
+        "previews/learning-os-0.1.0-src-aad9bf78.png"
+      ],
       "result": {
         "ok": true,
         "status": "passed",
@@ -4798,6 +5337,9 @@
       "sha256": "ef18f7fa309ec59c88a646ae7a46b011b9e03de7193aabffc0575bbac7141d92",
       "checksum_ok": true,
       "preview": "previews/learning-os-qemu-0.1.0-src-ef18f7fa.png",
+      "previews": [
+        "previews/learning-os-qemu-0.1.0-src-ef18f7fa.png"
+      ],
       "result": {
         "ok": true,
         "status": "passed",
@@ -4843,6 +5385,9 @@
       "sha256": "dfeaccf205e729d0bf0281068896f225e784306b51ce001fbc86446e1b72e4c2",
       "checksum_ok": true,
       "preview": "previews/learning-os-rust-0.1.0-src-dfeaccf2.png",
+      "previews": [
+        "previews/learning-os-rust-0.1.0-src-dfeaccf2.png"
+      ],
       "result": {
         "ok": true,
         "status": "passed",
@@ -4888,6 +5433,9 @@
       "sha256": "6e1e1395a18d97810a62fa1d20b6b30755ffcfdee51c8dc546a1c2c32961cfcb",
       "checksum_ok": true,
       "preview": "previews/moss-550w-0.1.0-src-6e1e1395.png",
+      "previews": [
+        "previews/moss-550w-0.1.0-src-6e1e1395.png"
+      ],
       "result": {
         "ok": true,
         "status": "passed",
@@ -4933,6 +5481,7 @@
       "sha256": "d9b5cffdd3e4f154517ed2f4b230a84804db43e27439a30efcc27595b191e383",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -4962,6 +5511,56 @@
       "install_command": "osa install moss-splash@0.1.0"
     },
     {
+      "package": "platform-board-esp32-c3-watch-0.1.0-src.tar.gz",
+      "download": "platform-board-esp32-c3-watch-0.1.0-src.tar.gz",
+      "checksum": "platform-board-esp32-c3-watch-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "board-esp32-c3-watch",
+      "name": "board-esp32-c3-watch",
+      "version": "0.1.0",
+      "description": "ESP32-C3 小手表板级平台（oa_board_init）：ST7789 LCD/CST816S 触摸引脚校验与初始化、LVGL watch 应用与网络初始化；引脚可通过 board_config.h 覆盖。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 1914,
+      "sha256": "cc0806b7be94fdc0a8d5a74f5d75c5c0365f935373fbf37916a450735770311a",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "board-esp32-c3-watch",
+      "component_ref": "platform/board-esp32-c3-watch",
+      "component_path": "components/platform/board-esp32-c3-watch",
+      "source_path": "components/platform/board-esp32-c3-watch",
+      "role": "platform",
+      "language": "c",
+      "targets": [
+        "metal"
+      ],
+      "target": "metal",
+      "provides": [
+        "platform.v1"
+      ],
+      "requires": [
+        "serial.v1",
+        "wlan.v1"
+      ],
+      "compatibility": {
+        "families": [
+          "baremetal"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "rv32imc"
+        ]
+      },
+      "install_command": "osa install board-esp32-c3-watch@0.1.0"
+    },
+    {
       "package": "platform-board-rk3568-0.1.0-src.tar.gz",
       "download": "platform-board-rk3568-0.1.0-src.tar.gz",
       "checksum": "platform-board-rk3568-0.1.0-src.tar.gz.sha256",
@@ -4977,6 +5576,7 @@
       "sha256": "85956481b5bfaf9980f88bfc0c162b97868ac46b7fce5a5ea93c782debcb82ea",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -5026,6 +5626,7 @@
       "sha256": "01869c898c14617ed9e6694244dd11a5a789587cb059a2c61e269992dcd2a58e",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -5074,10 +5675,13 @@
       "description": "ARMv7-A（Cortex-A7）QEMU Raspberry Pi 2B 最小 baremetal OS：PL011 UART0 + BCM2836 CNTV 定时器 + BCM2835 中断控制器 + PMM + MMU + baremetal kernel。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 130278,
-      "sha256": "95f03f09ea10e283956c43a798b781060e8a93820a588578b4ef95c706bc3009",
+      "size": 148273,
+      "sha256": "d232578fa43a2247d6b9510b25e8c034d30220e4cbd536809fbcde0a8ca42494",
       "checksum_ok": true,
-      "preview": "previews/raspi2-qemu-0.1.0-src-95f03f09.png",
+      "preview": "previews/raspi2-qemu-0.1.0-src-d232578f.png",
+      "previews": [
+        "previews/raspi2-qemu-0.1.0-src-d232578f.png"
+      ],
       "result": {
         "ok": true,
         "status": "passed",
@@ -5119,10 +5723,13 @@
       "description": "ARMv8-A（Cortex-A53）QEMU Raspberry Pi 3B 最小 baremetal OS：PL011 UART0 + BCM2837 CNTV 定时器 + BCM2835 中断控制器 + PMM + MMU + baremetal kernel。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 137964,
-      "sha256": "d27e66fe51804c3160f1a797b715d67e006d89677d557ab49ae2668f686c5d35",
+      "size": 153918,
+      "sha256": "42109cd8b88b4edd579c71e5720acc0042f3482155db0270d0457cd4924d60cb",
       "checksum_ok": true,
-      "preview": "previews/raspi3-qemu-0.1.0-src-d27e66fe.png",
+      "preview": "previews/raspi3-qemu-0.1.0-src-42109cd8.png",
+      "previews": [
+        "previews/raspi3-qemu-0.1.0-src-42109cd8.png"
+      ],
       "result": {
         "ok": true,
         "status": "passed",
@@ -5168,6 +5775,9 @@
       "sha256": "68fb908dfff9f390a828fce4c693721f776c8f115e10a9579c53ebf166a84a9a",
       "checksum_ok": true,
       "preview": "previews/raspi5-microkernel-0.1.0-src-68fb908d.png",
+      "previews": [
+        "previews/raspi5-microkernel-0.1.0-src-68fb908d.png"
+      ],
       "result": {
         "ok": true,
         "status": "passed",
@@ -5213,6 +5823,9 @@
       "sha256": "d483f07182e99dfc059322adb47130defd96da5312ad222f90911ef8ac68fc6c",
       "checksum_ok": true,
       "preview": "previews/raspi5-microkernel-devices-0.1.0-src-d483f071.png",
+      "previews": [
+        "previews/raspi5-microkernel-devices-0.1.0-src-d483f071.png"
+      ],
       "result": {
         "ok": true,
         "status": "passed",
@@ -5258,6 +5871,9 @@
       "sha256": "a3425536cbfd3a5be91a7054bd2b26a9cf7daabe126452a00af95bca0b1c8c8f",
       "checksum_ok": true,
       "preview": "previews/raspi5-microkernel-userdrivers-qemu-0.1.0-src-a3425536.png",
+      "previews": [
+        "previews/raspi5-microkernel-userdrivers-qemu-0.1.0-src-a3425536.png"
+      ],
       "result": {
         "ok": true,
         "status": "passed",
@@ -5303,6 +5919,9 @@
       "sha256": "916f0b9ef91d0dfe47648b5fc1436e10c164b684b089c795bcdc5741f6230ebe",
       "checksum_ok": true,
       "preview": "previews/raspi5-qemu-0.1.0-src-916f0b9e.png",
+      "previews": [
+        "previews/raspi5-qemu-0.1.0-src-916f0b9e.png"
+      ],
       "result": {
         "ok": true,
         "status": "passed",
@@ -5344,10 +5963,13 @@
       "description": "RISC-V 64（RV64GC）QEMU virt 最小 baremetal OS：OpenSBI + NS16550A UART0 + SBI timer + Sv39 MMU + PMM + baremetal kernel。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 136030,
-      "sha256": "a5e57f216804dac0d211a7d7d9c683905754ba967802b092e214aab5023e7301",
+      "size": 152405,
+      "sha256": "04d335833e147d84b363bd280bf6aa8f7b61db0cb6a0a8e61f20d329fdb2eea3",
       "checksum_ok": true,
-      "preview": "previews/riscv-virt-qemu-0.1.0-src-a5e57f21.png",
+      "preview": "previews/riscv-virt-qemu-0.1.0-src-04d33583.png",
+      "previews": [
+        "previews/riscv-virt-qemu-0.1.0-src-04d33583.png"
+      ],
       "result": {
         "ok": true,
         "status": "passed",
@@ -5389,10 +6011,11 @@
       "description": "Sunniwell Z96A RK3568 真机 bring-up：UART2 + GICv3 + generic timer PPI 27 + eMMC 读取；U-Boot loady/go 启动，串口输出 tick。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 89215,
-      "sha256": "77dc53298ebd196ae8ca10b8cd645ed38579cc4424ef513fe77301e4fb5ae3ac",
+      "size": 106299,
+      "sha256": "85d852c5df14342f0f16f951171b377efad2fe2dde3b0ecaca13094073fc4521",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": {
         "ok": true,
         "status": "passed",
@@ -5438,6 +6061,7 @@
       "sha256": "ffad29d03c1373662c538d808eb4488b38f6f366baa99b9e6830f4bb1b272afd",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": {
         "ok": true,
         "status": "passed",
@@ -5483,6 +6107,7 @@
       "sha256": "8a8a07e4eff010f7fcecc70d625cf525925bcd594be509c50f39b650f3ef4ba4",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -5533,6 +6158,7 @@
       "sha256": "c8661b948c78791c2a8403a668383525800b7a96f46d01d6b524192d1729465a",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -5577,10 +6203,11 @@
       "description": "RISC-V 32（RV32IMC）任务上下文：协作式切换、trap frame 模型与 context.v1 扩展；用于 ESP32-C3 bring-up 多任务。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 4369,
-      "sha256": "9be8d963a01a440e4d1882d68ad63f040f4b149710104e65c3d1bed81ceeb440",
+      "size": 4508,
+      "sha256": "ebda76a7a6e9e600b6ef5787cbbb28ca30c192fa0a84a6272cc02db225ebe354",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -5630,6 +6257,7 @@
       "sha256": "cdb3b46e3df21e9c6f36198a8f996bdb381655e03506c91eb626e789a9010f50",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -5680,6 +6308,7 @@
       "sha256": "17a3361815b3c8c153f6c56348df209638b86a8682f320c381550dc060a032d1",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -5730,6 +6359,7 @@
       "sha256": "a23d007fadb5051bf8d9519753d7b4b578197f66ef260f2da014b87917a16255",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -5779,6 +6409,7 @@
       "sha256": "a0951635e29baf610d59faf932aa1f2cdd84c5c9025d96823bcc3623958fcb7d",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -5830,6 +6461,7 @@
       "sha256": "b7186c40b8641bf4594a2964f71f6f005a7407c2cbd2435ba065763398301537",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": {
         "ok": true,
         "status": "passed",
@@ -5889,6 +6521,7 @@
       "sha256": "b55a37a9197c21e4b70b4963fce268052aa137fd53d627c66ac1d53f908be712",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -5937,6 +6570,7 @@
       "sha256": "98ad82e4594c25d6d5ee16a5a75f163fef0605b8d92924a57b765e6a518e3463",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -5978,6 +6612,7 @@
       "sha256": "e816cfa5e6e3435f5cdc2114d62dbc0f2444d98a9d6666b21037ac00ffb2994e",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -6031,6 +6666,7 @@
       "sha256": "181e9515b3ab35959b813da073c4cbfe35b2d24cd90382a48d4df53897eebf81",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -6085,6 +6721,7 @@
       "sha256": "21de2288e63d90c58568c750b7669c96cf944a039f324cc1f44aafdc6d488b33",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -6127,6 +6764,7 @@
       "sha256": "aeae0b07baf143d0336edbc5d1497b1dc3bcdf3b0f92a44bb27eb6445a7bf34b",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": {
         "ok": true,
         "status": "passed",
@@ -6190,6 +6828,7 @@
       "sha256": "460bfa3d24760eaa8584f41461fa6be98023b42e07830360550d633533694492",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -6234,6 +6873,7 @@
       "sha256": "b91efc38a2ca2fe4f4d81764a1202512e799ff0391e8cfa072485fdae2103250",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -6277,6 +6917,7 @@
       "sha256": "83b0722e849e38e5d3610922504763ff17b5990337a7372fb1fdd11649b920e7",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -6320,6 +6961,7 @@
       "sha256": "38670e3fc751e0a95b4f5a0c70be99f97346f49e0f66ec83648075f5f638136d",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -6363,6 +7005,7 @@
       "sha256": "4981ae47d7c91808d58b4aff1be1d5462abada9cb3261179c869b59846acd7cd",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -6412,6 +7055,7 @@
       "sha256": "81663fa2b18d93b5fae637b5af1f9b04d31fa451afe44fb5bf7ffb70e4c76d58",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -6459,6 +7103,7 @@
       "sha256": "7ecd4a6d4123a9a33cc198ab8d21681a57230441968f067881752be5e7b1a010",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -6502,6 +7147,7 @@
       "sha256": "4990aa85a4774742272b73a8f159497afdb60236d25be7dff662053d3cf7f099",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -6545,6 +7191,7 @@
       "sha256": "46f35b23e249e487b561bd113f203394bcc1f3a1ba7eb23c736cac7314b2ef82",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -6588,6 +7235,7 @@
       "sha256": "409eae6c70bda300a530187c874685c6da58b2881b1c57b14b8a6f1a0c979cd1",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -6639,6 +7287,7 @@
       "sha256": "85b889d700d5fea3e8c21b64b011ba3eb87f012f7e77ff8459268aa04f94f9b7",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -6690,6 +7339,7 @@
       "sha256": "5cce12862fcc0e9d190c6bb667c22c1851e5a6ebe753186f5bfcd88d019d9e0b",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": {
         "ok": true,
         "status": "passed",
@@ -6744,6 +7394,7 @@
       "sha256": "f7fe9618480bdbdb6f5f0be37013478348437530ef8dd0a4c1fc6ba69c257ab7",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -6787,6 +7438,7 @@
       "sha256": "97a3fb4c06eca61176a4bc5b0894403bef3df38ed991c264ca1e9ea007cd9b2e",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -6830,6 +7482,7 @@
       "sha256": "12c11f45ab3c78f5bdde31badfa6509de8ad652e8f55d64509e5923bf6173c7b",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -6874,6 +7527,7 @@
       "sha256": "0663ace36de70649379b3403c3c87619963326d5b7a227fa596465fceeb51287",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -6917,6 +7571,7 @@
       "sha256": "8d19955b12df0299a4f5b6ffc3e16051a93346bdd76603015b69da31fe122afe",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -6961,6 +7616,7 @@
       "sha256": "a4d3a85bb0aea1cd3ddb5fe09486ebe0a8705aa2dfa70a0c71c3a6ff5e2dfa72",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -7004,6 +7660,7 @@
       "sha256": "fd24acef486c51093e688184f01544a320d49700fdec361219767d7ad23f1fc9",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -7047,6 +7704,7 @@
       "sha256": "4af4817e35f77a4307546d3e5b29006dfed71d07d0337dbdb317461ae404e254",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -7099,6 +7757,7 @@
       "sha256": "ecaa818e90f41f0de466cef18f58fe40f1ac1d9eb3a9ff8bc013c9925c3cd5b0",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -7142,6 +7801,7 @@
       "sha256": "a6914d204c37e9c5adb0a090693920da200ca31a4f29585b6391470fe519ffd7",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -7186,6 +7846,7 @@
       "sha256": "8f96d147285f3d98d722b8a8c2d9cdf1f577e36f01e2201bc35ed0f6e2ea0814",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -7249,6 +7910,7 @@
       "sha256": "6301500167717363f9ad0727b6acfa5acde3c64cb9d9f006fac32ff4ff4cde44",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -7310,6 +7972,7 @@
       "sha256": "93928988210c704e55a6b7f1e484703eecb05a784ec0061be68c4364624979e3",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -7353,6 +8016,7 @@
       "sha256": "a506135f2f3b12065bf681d89d465d1c229de209617e9f0d15004e1919c68edf",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -7396,6 +8060,7 @@
       "sha256": "11da965eb3722d9d3078e1d30970c986282f87701a1587caf1ac8a35657ea18e",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -7439,6 +8104,7 @@
       "sha256": "9933a3e10ecf5e121e22f85a41c05589ce75d04ecaa786d87de9133f21f9fa48",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -7482,6 +8148,7 @@
       "sha256": "d9e96b92a77e7d57124b37b8ef19d7be9ca9ec3329bbc9bf3434f3a9059912ad",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": {
         "ok": true,
         "status": "passed",
@@ -7555,6 +8222,7 @@
       "sha256": "36d1970cb48121e03cdb7fcca41e131fe26af8a17dc8b8736b34cbc097222bb1",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -7598,6 +8266,7 @@
       "sha256": "c8455fb09ab88743ce6f4438c517ecdae6b2aaa85b92cb96a665d2cceeb6a354",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": {
         "ok": true,
         "status": "passed",
@@ -7638,6 +8307,7 @@
       "sha256": "44689da363abe716526c512b0d9c93ffa430972573a95196ac50baefea720454",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -7686,6 +8356,7 @@
       "sha256": "50168d8e93766f018e2f495650d6921663955a99b1d6197e1d376a99772bb39a",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -7731,6 +8402,7 @@
       "sha256": "691ed7621a8601f37388cf120489bc48469c208fa8d8a63922d1f3b0812b50e4",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -7778,6 +8450,7 @@
       "sha256": "5d04a0de74671d7dcd4b68a82023385e58f9fa58451ecc510380f12b4373cc29",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": {
         "ok": true,
         "status": "passed",
@@ -7838,6 +8511,7 @@
       "sha256": "515f91b54f698e2acba9c61a62944f38e33cbb84d695f9cf2c4f4dc18cd9529c",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -7884,6 +8558,7 @@
       "sha256": "fa6eecd45422e8195afeeaf7503a0f9e8ea97df70cfe734d833aed1ba95fc343",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -7931,6 +8606,7 @@
       "sha256": "cc1802d4ed6160b5fd5006aa5343ecce9fbe04815abca18435048abe1d48d444",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -7977,6 +8653,7 @@
       "sha256": "4f1a390a0ca8d01458efa60d4d5aeb25fd8790006fc177269d42accd35f388cb",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -8022,6 +8699,7 @@
       "sha256": "ab4faa0923df01b7946b19cfa42ad094286e72e62877d76f21ad35db1faa1491",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -8068,6 +8746,7 @@
       "sha256": "23944cd34aaf1507c432f4cbd42e6cfcd6cbdfc85038c722e2930f6cbf67bf79",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": {
         "ok": true,
         "status": "passed",
@@ -8130,6 +8809,7 @@
       "sha256": "b40342bd5f5b945816ba668fc167d718eb0b5cffb2e204e595d37424c2e1379a",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -8175,20 +8855,23 @@
       "description": "第三方 LVGL 9.6.1 嵌入式 UI 库 EL0 移植（通过 libuser oa_clock_ms 与 display.v1/内存帧缓冲适配 microkernel/baremetal）：内置分配器与字符串函数，启用 label/button/bar/slider/switch/arc/image/canvas，提供 PNG 截图编码。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "MIT",
-      "size": 19682,
-      "sha256": "6ac7602933a7301971023051a908fe77187d1c2b54f07ed458c25290ffc80ccb",
+      "size": 19861,
+      "sha256": "18faafddcf66981bfbe17a339fc394c33e0c4c46ee2ff4e9c9f9138363d29637",
       "checksum_ok": true,
-      "preview": "previews/thirdparty-lvgl-9.6.1-src-6ac76029.png",
+      "preview": "previews/thirdparty-lvgl-9.6.1-src-18faafdd.png",
+      "previews": [
+        "previews/thirdparty-lvgl-9.6.1-src-18faafdd.png"
+      ],
       "result": {
         "ok": true,
         "status": "passed",
         "summary": "host tests: 1/1",
-        "generated_at": "2026-12-18T06:40:44+00:00",
+        "generated_at": "2026-12-19T11:23:50+00:00",
         "checks": [
           {
             "id": "lvgl-render-unit",
             "ok": true,
-            "message": "ok 41.157s"
+            "message": "ok 14.795s"
           }
         ],
         "log": "thirdparty-lvgl-9.6.1-src.tar.gz.result.log"
@@ -8214,10 +8897,12 @@
           "microkernel"
         ],
         "domain": [
-          "process"
+          "process",
+          "kernel"
         ],
         "isa": [
-          "armv8a"
+          "armv8a",
+          "rv32imc"
         ]
       },
       "install_command": "osa install lvgl@9.6.1"
@@ -8238,6 +8923,7 @@
       "sha256": "5aa0c221f0fc33470ffcbaae613fedfe3abcd638d61c7713c6f9855ea1e9d19f",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -8288,6 +8974,7 @@
       "sha256": "64e559de374a31614bac959af19ac8af329185979b4f35571a811d3e78479bac",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -8334,6 +9021,9 @@
       "sha256": "1fb09b2f6ada230e9e9eb62ba5e61d938104ef75ecd8992cf2dc4fb52424be66",
       "checksum_ok": true,
       "preview": "previews/thirdparty-yui-0.1.0-src-1fb09b2f.png",
+      "previews": [
+        "previews/thirdparty-yui-0.1.0-src-1fb09b2f.png"
+      ],
       "result": {
         "ok": true,
         "status": "passed",
@@ -8393,6 +9083,7 @@
       "sha256": "20c7cea95d4dd2cd51b22a5ae9ee09d3f69b12de5077d1ced45b3578fae48a99",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -8439,6 +9130,7 @@
       "sha256": "885c2dceafd890c5df8fff4fa98c7f725fc806df6de61e6441d8bc2d8736f835",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -8486,6 +9178,7 @@
       "sha256": "1386b439c4384fec0535fb7435254021599815476afff0ce5afc0d8307f74806",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -8531,6 +9224,7 @@
       "sha256": "07c616e81057222f043733813c12c3fa2fe8d80d141b4d3eac34ae65255b4a27",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -8575,6 +9269,7 @@
       "sha256": "c99c0807afeb9ebd3f5a87b30ec90995678c4185eba4a589199a3150c1e0f442",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -8621,6 +9316,7 @@
       "sha256": "9d5b05763ed86b3aab52b3db166bb9afb21a50346b1b7b142586bfb1a06714a4",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -8667,6 +9363,7 @@
       "sha256": "69d284cdddf11c9dc0840f3d92035beb01d044e7e531bef62517af60e0b49c06",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -8711,6 +9408,7 @@
       "sha256": "1663aea3d0b57031aba4d1699ae702c1113ba90a6454c408a33374773e25f076",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -8755,6 +9453,7 @@
       "sha256": "fc23ac3661bf9730ae92790644e14e11bc66f1a8bcf6cfebf8c8f71d42991527",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -8799,6 +9498,7 @@
       "sha256": "151a33ce4ba9d66ca5d06b094d4c1b1b18f991665459b3ee3e588feeabff201f",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -8844,6 +9544,7 @@
       "sha256": "1b32b53c23e07336389192521f8a03d5ae9ccaba1e5c49d11ea14aacb00d2f3e",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -8889,6 +9590,7 @@
       "sha256": "62b373b9bddd82a7a49a843dc693ff0bd5952adac903804c63d79121d14a5a7a",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -8935,6 +9637,7 @@
       "sha256": "e4e0221264d3d302c43b5a07b7ada02b7cfda80211450d7af801a137a596f6ed",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -8981,6 +9684,7 @@
       "sha256": "324e325110887eba889da6ee1086e09a44215b10c5e690140efea306c4ec47e5",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -9027,6 +9731,7 @@
       "sha256": "b0c12111e6961cd061d42e8d2de3edca3163b6d3e63ef64a218467e1d2b92106",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -9072,6 +9777,7 @@
       "sha256": "ca36b99e15b6b4682e9836e732d4c00355ae70f978f8e71d2c52038be9e4975d",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -9116,6 +9822,7 @@
       "sha256": "4029562855add9fdca1ce913ae0b6cc14b0d1b1f52b3dc0298d5b76fe5fca0bc",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -9161,6 +9868,7 @@
       "sha256": "435276ec49374488103ab748c1a324fb67a2bf444983540be301c4d422821a99",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -9206,6 +9914,7 @@
       "sha256": "d867fb67068a88b711ef345a0e8f6baccea3933fb135f772b9a35b00b234116a",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -9251,6 +9960,7 @@
       "sha256": "dc415cb593169242a362610eb697fa055df41f05c051331c2ee762113ad973bd",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -9295,6 +10005,7 @@
       "sha256": "cdfeba0572b61a9b627519e74bb486ee75eb75479f3cb8306fe2122ca15cec75",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -9340,6 +10051,7 @@
       "sha256": "2965e8cdaa2baf0f066f0776fa8e144026fa89190956caeea6d3be5e65f2cc69",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -9369,6 +10081,56 @@
       "install_command": "osa install vfs-demo@0.1.0"
     },
     {
+      "package": "user-watch-0.1.0-src.tar.gz",
+      "download": "user-watch-0.1.0-src.tar.gz",
+      "checksum": "user-watch-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "watch",
+      "name": "watch",
+      "version": "0.1.0",
+      "description": "ESP32-C3 小手表应用（LVGL 9.6.1）：启动 OSA Logo、240x240 表盘/应用页面、WiFi 设置与串口 shell，并导出 ui/net/monitor/shell 进程入口符号。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 14519,
+      "sha256": "b14ec7137d11ab96e5061a69a44e212bfa12ca80f2dc61dd5c27116d56e92a8d",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "watch",
+      "component_ref": "user/watch",
+      "component_path": "components/user/watch",
+      "source_path": "components/user/watch",
+      "role": "app",
+      "language": "c",
+      "targets": [
+        "metal"
+      ],
+      "target": "metal",
+      "provides": [],
+      "requires": [
+        "process.v1",
+        "serial.v1",
+        "timer.v1",
+        "wlan.v1"
+      ],
+      "compatibility": {
+        "families": [
+          "baremetal"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "rv32imc"
+        ]
+      },
+      "install_command": "osa install watch@0.1.0"
+    },
+    {
       "package": "user-worker-0.1.0-src.tar.gz",
       "download": "user-worker-0.1.0-src.tar.gz",
       "checksum": "user-worker-0.1.0-src.tar.gz.sha256",
@@ -9384,6 +10146,7 @@
       "sha256": "b945e322643d79b2a90cd88f545cbe98f0ca92077311676b8ec7cc823f9d2817",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -9429,6 +10192,7 @@
       "sha256": "100361aca28d532eab580ddfdc0d8364ea27459b962be5f03fa1e3ee69a66a35",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -9473,6 +10237,7 @@
       "sha256": "b954dfcf46f6f8c12e3bb7e987468fe4b97a9d9b980816e5124937afce059f7a",
       "checksum_ok": true,
       "preview": null,
+      "previews": [],
       "result": null,
       "binaries": [],
       "ok": true,
@@ -9515,10 +10280,13 @@
       "description": "ARMv5TE（ARM926EJ-S）QEMU Versatile/PB 最小 baremetal OS：PL011 UART0 + PL190 VIC + SP804 timer + PMM + MMU + baremetal kernel。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 129670,
-      "sha256": "3e2a08b52f4629411cbd7a0c2f1b64ec22058d044912f565f0450435910ff03d",
+      "size": 147604,
+      "sha256": "3f81e5ed9b814ce339b8d0a6dfef6b71f30b8da108fdcf97fdcee245ab1fbb56",
       "checksum_ok": true,
-      "preview": "previews/versatilepb-qemu-0.1.0-src-3e2a08b5.png",
+      "preview": "previews/versatilepb-qemu-0.1.0-src-3f81e5ed.png",
+      "previews": [
+        "previews/versatilepb-qemu-0.1.0-src-3f81e5ed.png"
+      ],
       "result": {
         "ok": true,
         "status": "passed",
@@ -9560,10 +10328,13 @@
       "description": "x86-64 QEMU q35 最小 baremetal OS：PVH 启动 + COM1 UART + 8259A PIC + PIT 定时器 + 4 级分页 MMU + PMM + baremetal kernel。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 136066,
-      "sha256": "9d9c8d5943e708258d180a700fdf789d4e1d88c66c62d1b2d813ef84e2b7cab0",
+      "size": 152329,
+      "sha256": "5ea437cbcbb74b0e8837ca7250b671af12f608f291732675c8ea34eb37242508",
       "checksum_ok": true,
-      "preview": "previews/x86-64-qemu-0.1.0-src-9d9c8d59.png",
+      "preview": "previews/x86-64-qemu-0.1.0-src-5ea437cb.png",
+      "previews": [
+        "previews/x86-64-qemu-0.1.0-src-5ea437cb.png"
+      ],
       "result": {
         "ok": true,
         "status": "passed",
@@ -9605,10 +10376,13 @@
       "description": "x86（i686）QEMU pc 最小 baremetal OS：PVH 启动 + COM1 UART + 8259A PIC + PIT 定时器 + 分页 MMU + PMM + baremetal kernel。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 128262,
-      "sha256": "ad0c98f4032ae15f3d12f7f64f60a667eb07a854a7617b284bfd5d378a80ffac",
+      "size": 146447,
+      "sha256": "bdb6d35890a895a4dd2b74051eef7ee9926dbebaca14e202856b55987e0c5890",
       "checksum_ok": true,
-      "preview": "previews/x86-qemu-0.1.0-src-ad0c98f4.png",
+      "preview": "previews/x86-qemu-0.1.0-src-bdb6d358.png",
+      "previews": [
+        "previews/x86-qemu-0.1.0-src-bdb6d358.png"
+      ],
       "result": {
         "ok": true,
         "status": "passed",
@@ -9654,6 +10428,9 @@
       "sha256": "39bc08f182d80b6245a79d72bc36ccbce9ff419045648243e4504d8413e1bf42",
       "checksum_ok": true,
       "preview": "previews/xiaoai-lx04-0.1.0-src-39bc08f1.png",
+      "previews": [
+        "previews/xiaoai-lx04-0.1.0-src-39bc08f1.png"
+      ],
       "result": {
         "ok": true,
         "status": "passed",

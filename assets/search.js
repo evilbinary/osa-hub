@@ -14,6 +14,8 @@
     repository: "",
     sourceRepository: "",
     imagePkg: null,
+    imageIndex: 0,
+    initialImage: 0,
   };
 
   const $ = (id) => document.getElementById(id);
@@ -214,6 +216,14 @@
 
   const PLACEHOLDER_PREVIEW = "assets/placeholder.svg";
 
+  function previewList(pkg) {
+    const raw = pkg && Array.isArray(pkg.previews) ? pkg.previews : [];
+    const list = raw.map((item) => String(item ?? "").trim()).filter(Boolean);
+    const legacy = String((pkg && pkg.preview) || "").trim();
+    if (!list.length && legacy) list.push(legacy);
+    return [...new Set(list)];
+  }
+
   function applyPlaceholder(media, img, pkg) {
     img.src = assetUrl(PLACEHOLDER_PREVIEW);
     media.classList.add("is-placeholder");
@@ -293,18 +303,32 @@
     applyImageZoom(imageZoomScale * factor, anchor);
   }
 
-  function openImagePreview(pkg) {
-    if (!pkg.preview) return;
+  function updateImageDialogCaption(pkg, images, index) {
+    const label = `${pkg.name || pkg.id || "package"}${
+      pkg.version ? "@" + pkg.version : ""
+    }`;
+    $("image-dialog-caption").textContent =
+      images.length > 1 ? `${label} · ${index + 1}/${images.length}` : label;
+    for (const id of ["image-prev", "image-next"]) {
+      const button = $(id);
+      if (button) button.hidden = images.length < 2;
+    }
+  }
+
+  function openImagePreview(pkg, index = 0) {
+    const images = previewList(pkg);
+    if (!images.length) return;
     state.imagePkg = pkg;
+    const total = images.length;
+    const current = ((index % total) + total) % total;
+    state.imageIndex = current;
     const dialog = $("image-dialog");
     const img = $("image-dialog-img");
     img.style.width = "";
     img.style.height = "";
-    img.src = assetUrl(pkg.preview);
-    img.alt = `${pkg.name || pkg.id || "package"} preview`;
-    $("image-dialog-caption").textContent = `${pkg.name || pkg.id || "package"}${
-      pkg.version ? "@" + pkg.version : ""
-    }`;
+    img.src = assetUrl(images[current]);
+    img.alt = `${pkg.name || pkg.id || "package"} 预览图 ${current + 1}/${total}`;
+    updateImageDialogCaption(pkg, images, current);
     $("image-share").textContent = "复制分享链接";
     $("image-copy-url").textContent = "复制图片地址";
     imageFitScale = 1;
@@ -314,22 +338,37 @@
       resetImageZoom();
     } else {
       window.requestAnimationFrame(() => {
-        if (dialog.open && state.imagePkg === pkg && img.complete && img.naturalWidth) {
+        if (
+          dialog.open &&
+          state.imagePkg === pkg &&
+          state.imageIndex === current &&
+          img.complete &&
+          img.naturalWidth
+        ) {
           resetImageZoom();
         }
       });
     }
   }
 
-  function previewMedia(pkg, className) {
+  function stepImagePreview(delta) {
+    if (!state.imagePkg) return;
+    const total = previewList(state.imagePkg).length;
+    if (total < 2) return;
+    openImagePreview(state.imagePkg, state.imageIndex + delta);
+  }
+
+  function previewMedia(pkg, className, imageIndex = 0) {
     const media = el("div", className);
     const img = document.createElement("img");
+    const images = previewList(pkg);
     img.alt = `${pkg.name || pkg.id || "package"} preview`;
     img.loading = "lazy";
     img.decoding = "async";
     media.appendChild(img);
-    if (pkg.preview) {
-      img.src = assetUrl(pkg.preview);
+    if (images.length) {
+      const current = Math.max(0, Math.min(images.length - 1, imageIndex));
+      img.src = assetUrl(images[current]);
       let fallbackApplied = false;
       img.addEventListener("error", () => {
         if (fallbackApplied) return;
@@ -344,15 +383,20 @@
       media.title = "点击放大预览";
       media.addEventListener("click", (event) => {
         event.stopPropagation();
-        openImagePreview(pkg);
+        openImagePreview(pkg, current);
       });
       media.addEventListener("keydown", (event) => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
           event.stopPropagation();
-          openImagePreview(pkg);
+          openImagePreview(pkg, current);
         }
       });
+      if (images.length > 1) {
+        media.appendChild(
+          el("span", "preview-count", `${current + 1}/${images.length}`)
+        );
+      }
       const zoom = el("span", "preview-zoom", "⤢");
       zoom.setAttribute("aria-hidden", "true");
       media.appendChild(zoom);
@@ -360,6 +404,89 @@
       applyPlaceholder(media, img, pkg);
     }
     return media;
+  }
+
+  function previewGallery(pkg) {
+    const images = previewList(pkg);
+    if (images.length <= 1) {
+      return previewMedia(pkg, "detail-preview");
+    }
+    const wrap = el("div", "detail-gallery");
+    const media = el("div", "detail-preview is-zoomable");
+    const img = document.createElement("img");
+    const count = el("span", "preview-count", `1/${images.length}`);
+    const zoom = el("span", "preview-zoom", "⤢");
+    zoom.setAttribute("aria-hidden", "true");
+    media.appendChild(img);
+    media.appendChild(count);
+    media.appendChild(zoom);
+    media.tabIndex = 0;
+    media.setAttribute("role", "button");
+    const strip = el("div", "detail-thumbs");
+    const buttons = [];
+    let current = 0;
+
+    const renderCurrent = (index) => {
+      current = ((index % images.length) + images.length) % images.length;
+      media.classList.remove("is-placeholder");
+      const placeholderTitle = media.querySelector(".preview-title");
+      if (placeholderTitle) placeholderTitle.remove();
+      img.src = assetUrl(images[current]);
+      img.alt = `${pkg.name || pkg.id || "package"} 预览图 ${current + 1}/${images.length}`;
+      media.setAttribute("aria-label", `${img.alt}，点击放大`);
+      media.title = "点击放大预览";
+      count.textContent = `${current + 1}/${images.length}`;
+      buttons.forEach((button, buttonIndex) => {
+        const active = buttonIndex === current;
+        button.classList.toggle("is-active", active);
+        button.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      media.classList.add("is-zoomable");
+      let fallbackApplied = false;
+      img.onerror = () => {
+        if (fallbackApplied) return;
+        fallbackApplied = true;
+        applyPlaceholder(media, img, pkg);
+        media.classList.remove("is-zoomable");
+      };
+    };
+    const openCurrent = () => {
+      if (media.classList.contains("is-zoomable")) openImagePreview(pkg, current);
+    };
+    media.addEventListener("click", (event) => {
+      event.stopPropagation();
+      openCurrent();
+    });
+    media.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        event.stopPropagation();
+        openCurrent();
+      }
+    });
+
+    images.forEach((src, index) => {
+      const button = el("button", "detail-thumb");
+      button.type = "button";
+      button.title = `查看第 ${index + 1} 张预览图`;
+      button.setAttribute("aria-label", `查看第 ${index + 1} 张预览图`);
+      const thumb = document.createElement("img");
+      thumb.src = assetUrl(src);
+      thumb.alt = "";
+      thumb.loading = "lazy";
+      thumb.decoding = "async";
+      button.appendChild(thumb);
+      button.addEventListener("click", (event) => {
+        event.stopPropagation();
+        renderCurrent(index);
+      });
+      buttons.push(button);
+      strip.appendChild(button);
+    });
+    wrap.appendChild(media);
+    wrap.appendChild(strip);
+    renderCurrent(0);
+    return wrap;
   }
 
   function renderCard(pkg) {
@@ -529,6 +656,9 @@
       ? sort
       : "name";
     state.open = params.get("pkg") || null;
+    const imageParam = Number.parseInt(params.get("img") || "1", 10);
+    state.initialImage =
+      Number.isFinite(imageParam) && imageParam > 1 ? imageParam - 1 : 0;
     $("search").value = state.q;
     $("kind-filter").value = state.kind;
     $("sort-select").value = state.sort;
@@ -616,9 +746,8 @@
     header.appendChild(title);
     box.appendChild(header);
     box.appendChild(el("p", "detail-description", pkg.description || "（无描述）"));
-    if (pkg.preview) {
-      const preview = previewMedia(pkg, "detail-preview");
-      box.appendChild(preview);
+    if (previewList(pkg).length) {
+      box.appendChild(previewGallery(pkg));
     }
 
     const grid = el("dl", "detail-grid");
@@ -857,10 +986,25 @@
     });
     imageDialog.addEventListener("close", () => {
       state.imagePkg = null;
+      state.imageIndex = 0;
       imageFitScale = 1;
       imageZoomScale = 1;
       imageImg.style.width = "";
       imageImg.style.height = "";
+    });
+    const imagePrev = $("image-prev");
+    if (imagePrev) imagePrev.addEventListener("click", () => stepImagePreview(-1));
+    const imageNext = $("image-next");
+    if (imageNext) imageNext.addEventListener("click", () => stepImagePreview(1));
+    window.addEventListener("keydown", (event) => {
+      if (!imageDialog.open || !state.imagePkg) return;
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        stepImagePreview(-1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        stepImagePreview(1);
+      }
     });
     imageImg.addEventListener("load", () => {
       if (imageDialog.open && state.imagePkg) resetImageZoom();
@@ -901,13 +1045,20 @@
     });
     $("image-share").addEventListener("click", async () => {
       if (state.imagePkg) {
-        await copyShareLink(state.imagePkg, $("image-share"));
+        await copyShareLink(
+          state.imagePkg,
+          $("image-share"),
+          state.imageIndex
+        );
       }
     });
     $("image-copy-url").addEventListener("click", async () => {
-      if (!state.imagePkg || !state.imagePkg.preview) return;
+      if (!state.imagePkg) return;
+      const images = previewList(state.imagePkg);
+      const current = images[state.imageIndex] || images[0];
+      if (!current) return;
       const absolute = new URL(
-        assetUrl(state.imagePkg.preview),
+        assetUrl(current),
         window.location.href
       ).toString();
       await copyText(absolute);
@@ -936,14 +1087,19 @@
     return `${repo}/tree/main/${path}`;
   }
 
-  function packageShareUrl(pkg) {
+  function packageShareUrl(pkg, imageIndex = null) {
     const url = new URL(window.location.href);
     url.searchParams.set("pkg", packageKey(pkg));
+    if (Number.isInteger(imageIndex) && imageIndex > 0) {
+      url.searchParams.set("img", String(imageIndex + 1));
+    } else {
+      url.searchParams.delete("img");
+    }
     return url.toString();
   }
 
-  async function copyShareLink(pkg, button) {
-    await copyText(packageShareUrl(pkg));
+  async function copyShareLink(pkg, button, imageIndex = null) {
+    await copyText(packageShareUrl(pkg, imageIndex));
     if (!button) return;
     const oldText = button.dataset.originalText || button.textContent;
     button.dataset.originalText = oldText;
@@ -1004,6 +1160,12 @@
       renderDetail(pkg);
       const dialog = $("detail-dialog");
       if (!dialog.open) { dialog.showModal(); syncDialogScrollLock(); }
+      if (
+        state.initialImage > 0 &&
+        previewList(pkg).length > state.initialImage
+      ) {
+        openImagePreview(pkg, state.initialImage);
+      }
     } else if (state.open) {
       state.open = null;
       writeURL(false);

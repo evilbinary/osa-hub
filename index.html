@@ -261,8 +261,12 @@
   <dialog id="image-dialog" class="image-dialog" aria-labelledby="image-dialog-caption">
     <div class="image-dialog-card">
       <button type="button" class="dialog-close" id="image-dialog-close" aria-label="关闭大图">×</button>
-      <div class="image-dialog-viewport" id="image-dialog-viewport">
-        <img id="image-dialog-img" src="assets/placeholder.svg" alt="" draggable="false">
+      <div class="image-dialog-stage">
+        <button type="button" class="image-dialog-nav is-prev" id="image-prev" aria-label="上一张图片" hidden>‹</button>
+        <div class="image-dialog-viewport" id="image-dialog-viewport">
+          <img id="image-dialog-img" src="assets/placeholder.svg" alt="" draggable="false">
+        </div>
+        <button type="button" class="image-dialog-nav is-next" id="image-next" aria-label="下一张图片" hidden>›</button>
       </div>
       <p id="image-dialog-caption"></p>
       <div class="image-dialog-actions">
