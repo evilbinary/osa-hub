@@ -4,9 +4,9 @@
   "repository": "https://github.com/evilbinary/osa-hub.git",
   "source_repository": "https://github.com/evilbinary/OS-Anything.git",
   "counts": {
-    "total": 214,
-    "system": 22,
-    "component": 192
+    "total": 221,
+    "system": 23,
+    "component": 198
   },
   "packages": [
     {
@@ -230,6 +230,50 @@
       "install_command": "osa install boot-armv8a-raspi3@0.1.0"
     },
     {
+      "package": "boot-boot-esp32-0.1.0-src.tar.gz",
+      "download": "boot-boot-esp32-0.1.0-src.tar.gz",
+      "checksum": "boot-boot-esp32-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "boot-esp32",
+      "name": "boot-esp32",
+      "version": "0.1.0",
+      "description": "经典 ESP32（Xtensa LX6）通用启动入口：QEMU -kernel（IRAM）与真机 Flash（ESP-IDF bootloader + app 分区）共用启动代码和 oa_boot_info，跳转通用 baremetal kernel。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 20914,
+      "sha256": "faa0b5cd8334550b2e97c3449b6657ddb9b68714eb992157b3c53c4af6b3d672",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "boot-esp32",
+      "component_ref": "boot/boot-esp32",
+      "component_path": "components/boot/boot-esp32",
+      "source_path": "components/boot/boot-esp32",
+      "role": "boot",
+      "language": "c",
+      "targets": [
+        "qemu",
+        "metal"
+      ],
+      "target": "qemu,metal",
+      "provides": [
+        "boot.esp32"
+      ],
+      "requires": [
+        "kernel.v1"
+      ],
+      "compatibility": {
+        "families": [],
+        "domain": [],
+        "isa": []
+      },
+      "install_command": "osa install boot-esp32@0.1.0"
+    },
+    {
       "package": "boot-boot-esp32-c3-0.1.0-src.tar.gz",
       "download": "boot-boot-esp32-c3-0.1.0-src.tar.gz",
       "checksum": "boot-boot-esp32-c3-0.1.0-src.tar.gz.sha256",
@@ -315,49 +359,6 @@
         "isa": []
       },
       "install_command": "osa install boot-esp32-c3-qemu@0.1.0"
-    },
-    {
-      "package": "boot-boot-esp32-qemu-0.1.0-src.tar.gz",
-      "download": "boot-boot-esp32-qemu-0.1.0-src.tar.gz",
-      "checksum": "boot-boot-esp32-qemu-0.1.0-src.tar.gz.sha256",
-      "format": "tar.gz",
-      "kind": "Component",
-      "id": "boot-esp32-qemu",
-      "name": "boot-esp32-qemu",
-      "version": "0.1.0",
-      "description": "QEMU esp32 启动入口（-kernel ELF）：Xtensa LX6 IRAM 全段链接、栈/BSS 初始化、UART0 和 ESP32 平台信息，跳转通用 baremetal kernel。",
-      "author": "evilbinary <rootntsd@gmail.com>",
-      "license": "Apache-2.0",
-      "size": 1937,
-      "sha256": "185a790ecdc9ae0fe2c341f332b95be21b6f8e3deade42d4e4b958d67b4ed1c2",
-      "checksum_ok": true,
-      "preview": null,
-      "previews": [],
-      "result": null,
-      "binaries": [],
-      "ok": true,
-      "component": "boot-esp32-qemu",
-      "component_ref": "boot/boot-esp32-qemu",
-      "component_path": "components/boot/boot-esp32-qemu",
-      "source_path": "components/boot/boot-esp32-qemu",
-      "role": "boot",
-      "language": "c",
-      "targets": [
-        "qemu"
-      ],
-      "target": "qemu",
-      "provides": [
-        "boot.esp32-qemu"
-      ],
-      "requires": [
-        "kernel.v1"
-      ],
-      "compatibility": {
-        "families": [],
-        "domain": [],
-        "isa": []
-      },
-      "install_command": "osa install boot-esp32-qemu@0.1.0"
     },
     {
       "package": "boot-boot-multiboot-0.1.0-src.tar.gz",
@@ -907,8 +908,8 @@
       "description": "调度器：FIFO/轮转教学实现 + 进程级 PID 轮转策略，提供 sched.v1。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 7479,
-      "sha256": "7c02ee1ae8abeba5a5dd66d9abd8637c5e5dabdf59b6082ec98270f1f425ae79",
+      "size": 7492,
+      "sha256": "b17cc53bed196800fa2cd43ad789d3a2ff719eb77a50e2c5f3a880b72e64405f",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -958,7 +959,8 @@
         "isa": [
           "armv8a",
           "x86_64",
-          "rv32imc"
+          "rv32imc",
+          "esp32"
         ]
       },
       "install_command": "osa install sched@0.1.0"
@@ -1100,6 +1102,56 @@
         ]
       },
       "install_command": "osa install bcm2836-intc@0.1.0"
+    },
+    {
+      "package": "drivers-camera-ov2640-0.1.0-src.tar.gz",
+      "download": "drivers-camera-ov2640-0.1.0-src.tar.gz",
+      "checksum": "drivers-camera-ov2640-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "camera-ov2640",
+      "name": "camera-ov2640",
+      "version": "0.1.0",
+      "description": "ESP32-CAM AI-Thinker OV2640 相机驱动：LEDC XCLK 20MHz、GPIO 位模拟 SCCB、I2S0 并行相机模式 DMA 轮询采集 QVGA JPEG（寄存器级实现，不依赖 ESP-IDF WiFi/相机静态库；OV2640 初始化表来自 OpenMV/ESP-IDF 开源代码）。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 11704,
+      "sha256": "376d64448b061cd9a65e77f5c453c3d7e175ba3eb59c5fb18c5671d4201e522f",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "camera-ov2640",
+      "component_ref": "drivers/camera-ov2640",
+      "component_path": "components/drivers/camera-ov2640",
+      "source_path": "components/drivers/camera-ov2640",
+      "role": "driver",
+      "language": "c",
+      "targets": [
+        "metal"
+      ],
+      "target": "metal",
+      "provides": [],
+      "requires": [
+        "serial.v1",
+        "gpio.v1",
+        "gpio-matrix.v1",
+        "i2c.v1"
+      ],
+      "compatibility": {
+        "families": [
+          "baremetal"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "esp32"
+        ]
+      },
+      "install_command": "osa install camera-ov2640@0.1.0"
     },
     {
       "package": "drivers-display-bcm2712-0.1.0-src.tar.gz",
@@ -1386,6 +1438,54 @@
       "install_command": "osa install gic-v3@0.1.0"
     },
     {
+      "package": "drivers-gpio-esp32-0.1.0-src.tar.gz",
+      "download": "drivers-gpio-esp32-0.1.0-src.tar.gz",
+      "checksum": "drivers-gpio-esp32-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "gpio-esp32",
+      "name": "gpio-esp32",
+      "version": "0.1.0",
+      "description": "经典 ESP32 GPIO 控制器驱动：实现 gpio.v1（复用/方向、上下拉、输出、输入）以及 gpio-matrix.v1（GPIO 矩阵信号路由）。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 1975,
+      "sha256": "c36d49f2fe804a988e39636a63d98040e05e4c1596c321b581032bbe7ce7a8cf",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "gpio-esp32",
+      "component_ref": "drivers/gpio-esp32",
+      "component_path": "components/drivers/gpio-esp32",
+      "source_path": "components/drivers/gpio-esp32",
+      "role": "driver",
+      "language": "c",
+      "targets": [
+        "metal"
+      ],
+      "target": "metal",
+      "provides": [
+        "gpio.v1",
+        "gpio-matrix.v1"
+      ],
+      "requires": [],
+      "compatibility": {
+        "families": [
+          "baremetal"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "esp32"
+        ]
+      },
+      "install_command": "osa install gpio-esp32@0.1.0"
+    },
+    {
       "package": "drivers-gpio-rp1-0.1.0-src.tar.gz",
       "download": "drivers-gpio-rp1-0.1.0-src.tar.gz",
       "checksum": "drivers-gpio-rp1-0.1.0-src.tar.gz.sha256",
@@ -1514,6 +1614,55 @@
         "isa": []
       },
       "install_command": "osa install hda@0.1.0"
+    },
+    {
+      "package": "drivers-i2c-esp32-0.1.0-src.tar.gz",
+      "download": "drivers-i2c-esp32-0.1.0-src.tar.gz",
+      "checksum": "drivers-i2c-esp32-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "i2c-esp32",
+      "name": "i2c-esp32",
+      "version": "0.1.0",
+      "description": "经典 ESP32 I2C 主控制器驱动：基于 gpio.v1 的开漏 bit-bang 实现，提供 i2c.v1 原始读写与寄存器读写。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 1891,
+      "sha256": "e78cf3a270b081b99797b7e7d0b4ec0604feb5d488e4f7ca8044cb070f0051e8",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "i2c-esp32",
+      "component_ref": "drivers/i2c-esp32",
+      "component_path": "components/drivers/i2c-esp32",
+      "source_path": "components/drivers/i2c-esp32",
+      "role": "driver",
+      "language": "c",
+      "targets": [
+        "metal"
+      ],
+      "target": "metal",
+      "provides": [
+        "i2c.v1"
+      ],
+      "requires": [
+        "gpio.v1"
+      ],
+      "compatibility": {
+        "families": [
+          "baremetal"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "esp32"
+        ]
+      },
+      "install_command": "osa install i2c-esp32@0.1.0"
     },
     {
       "package": "drivers-intc-esp32-0.1.0-src.tar.gz",
@@ -1989,6 +2138,55 @@
         ]
       },
       "install_command": "osa install rtc-bcm2836@0.1.0"
+    },
+    {
+      "package": "drivers-sd-esp32-0.1.0-src.tar.gz",
+      "download": "drivers-sd-esp32-0.1.0-src.tar.gz",
+      "checksum": "drivers-sd-esp32-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "sd-esp32",
+      "name": "sd-esp32",
+      "version": "0.1.0",
+      "description": "经典 ESP32-CAM microSD 卡槽驱动（SPI 模式位模拟）：CLK=GPIO14、CMD/MOSI=GPIO15、D0/MISO=GPIO2、D3/CS=GPIO13，支持 SDSC/SDHC/SDXC 512 字节扇区读写，提供 block.v1。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 3459,
+      "sha256": "ac042e0429e65fb3d435cfc7e158bb87c796a33b782e09012277bcce3b7472e2",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "sd-esp32",
+      "component_ref": "drivers/sd-esp32",
+      "component_path": "components/drivers/sd-esp32",
+      "source_path": "components/drivers/sd-esp32",
+      "role": "driver",
+      "language": "c",
+      "targets": [
+        "metal"
+      ],
+      "target": "metal",
+      "provides": [
+        "block.v1"
+      ],
+      "requires": [
+        "gpio.v1"
+      ],
+      "compatibility": {
+        "families": [
+          "baremetal"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "esp32"
+        ]
+      },
+      "install_command": "osa install sd-esp32@0.1.0"
     },
     {
       "package": "drivers-sdhci-bcm2712-0.1.0-src.tar.gz",
@@ -2547,8 +2745,8 @@
       "description": "ESP32 UART0 @ 0x3ff40000 与 ESP32-C3 UART0 @ 0x60000000 轮询串口驱动，提供 serial.v1（QEMU APB FIFO 模型）。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 1904,
-      "sha256": "26d6b334648dd6b60b79a8e1efceda8fd06417666c3c2faecfa10a925bf9ad58",
+      "size": 1922,
+      "sha256": "134e8fb14021d19844177c901d45f6b8f7b609f2964bad66662a72d02128dfe8",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -3219,6 +3417,36 @@
       "source_path": "profiles/esp32-c3-watch"
     },
     {
+      "package": "esp32-camera-0.1.0-src.tar.gz",
+      "download": "esp32-camera-0.1.0-src.tar.gz",
+      "checksum": "esp32-camera-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "System",
+      "id": "esp32-camera",
+      "name": "esp32-camera",
+      "version": "0.1.0",
+      "description": "ESP32-CAM 裸机相机系统：经典 ESP32-D0WDQ6 + OV2640，寄存器级 GPIO/I2C/OV2640 驱动，I2S0 DMA 抓拍 QVGA JPEG，通过 USB 串口 shell snap 命令传输到主机保存。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 312111,
+      "sha256": "6b34c44b1df109d2472280656cca73fa97d3306c95545cbd9991afc1968ff72d",
+      "checksum_ok": true,
+      "preview": "previews/esp32-camera-0.1.0-src-6b34c44b.jpg",
+      "previews": [
+        "previews/esp32-camera-0.1.0-src-6b34c44b.jpg"
+      ],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "system": "esp32-camera",
+      "target": "metal",
+      "family": "baremetal@0.1",
+      "platform": "esp32-camera",
+      "toolchain": "xtensa-esp32-elf",
+      "profile": "profiles/esp32-camera/system.yml",
+      "source_path": "profiles/esp32-camera"
+    },
+    {
       "package": "esp32-qemu-0.1.0-src.tar.gz",
       "download": "esp32-qemu-0.1.0-src.tar.gz",
       "checksum": "esp32-qemu-0.1.0-src.tar.gz.sha256",
@@ -3230,12 +3458,12 @@
       "description": "ESP32（Xtensa LX6）QEMU 最小 baremetal 内核：Espressif QEMU esp32 + UART0 + PMM + nommu + TIMG0 定时器中断 + context.v1 抢占式轮转调度（任务 A/B/C）。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 150918,
-      "sha256": "0e0f8b030fd238d3e24017295b12889b080a19dd1e263704760157e551bd37cd",
+      "size": 170915,
+      "sha256": "dd74e4cdf5f0082315b8da213664d355fcf9dc8498ffffd87b7f08156a8675fc",
       "checksum_ok": true,
-      "preview": "previews/esp32-qemu-0.1.0-src-0e0f8b03.png",
+      "preview": "previews/esp32-qemu-0.1.0-src-dd74e4cd.png",
       "previews": [
-        "previews/esp32-qemu-0.1.0-src-0e0f8b03.png"
+        "previews/esp32-qemu-0.1.0-src-dd74e4cd.png"
       ],
       "result": {
         "ok": true,
@@ -3328,11 +3556,11 @@
       "id": "aspace-nommu",
       "name": "aspace-nommu",
       "version": "0.1.0",
-      "description": "无 MMU 单地址空间 aspace.v1 实现（ESP32-C3）：所有进程共享同一物理地址空间，提供 aspace_switch/memory_bytes 等最小接口供 process.v1 使用。",
+      "description": "无 MMU 单地址空间 aspace.v1 实现（ESP32-C3 / ESP32）：所有进程共享同一物理地址空间，提供 aspace_switch/memory_bytes 等最小接口供 process.v1 使用。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 1489,
-      "sha256": "0085b3351aff01053f9bcfefa6edcb8723b01ac5a95223d34df944d39273256e",
+      "size": 1511,
+      "sha256": "7d1dafed578a2504faed480d9b1ea41d8fd99f204b5ca0dd6e4ef090c05d832f",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -3364,7 +3592,8 @@
           "kernel"
         ],
         "isa": [
-          "rv32imc"
+          "rv32imc",
+          "esp32"
         ]
       },
       "install_command": "osa install aspace-nommu@0.1.0"
@@ -4910,8 +5139,8 @@
       "description": "动态进程表：PID、名称、parent/child、runnable/blocked/dead、per-PID 内核栈和 trap frame，数量只受内存限制；arm64 为 EL0 进程，riscv32 为共享地址空间内核态进程。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 4729,
-      "sha256": "768d1518e0ec6f53910451beca9963b281bd366592899c26d35b307400c68e66",
+      "size": 4742,
+      "sha256": "f572fbc7c778e95e5644f1a2269907a6116079edb022ff11ff1bf79de61d6241",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -4949,7 +5178,8 @@
         ],
         "isa": [
           "armv8a",
-          "rv32imc"
+          "rv32imc",
+          "esp32"
         ]
       },
       "install_command": "osa install process@0.1.0"
@@ -5559,6 +5789,55 @@
         ]
       },
       "install_command": "osa install board-esp32-c3-watch@0.1.0"
+    },
+    {
+      "package": "platform-board-esp32-camera-0.1.0-src.tar.gz",
+      "download": "platform-board-esp32-camera-0.1.0-src.tar.gz",
+      "checksum": "platform-board-esp32-camera-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "board-esp32-camera",
+      "name": "board-esp32-camera",
+      "version": "0.1.0",
+      "description": "AI-Thinker ESP32-CAM 板级平台：板级硬件初始化（OV2640 相机、UART0 调试串口），应用进程由 camera-app 提供。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 920,
+      "sha256": "c0e2c41108f5a538efb7aee085dfdde85f64ebcdb3f2623371001905d9dea03e",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "board-esp32-camera",
+      "component_ref": "platform/board-esp32-camera",
+      "component_path": "components/platform/board-esp32-camera",
+      "source_path": "components/platform/board-esp32-camera",
+      "role": "platform",
+      "language": "c",
+      "targets": [
+        "metal"
+      ],
+      "target": "metal",
+      "provides": [
+        "platform.v1"
+      ],
+      "requires": [
+        "serial.v1"
+      ],
+      "compatibility": {
+        "families": [
+          "baremetal"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "esp32"
+        ]
+      },
+      "install_command": "osa install board-esp32-camera@0.1.0"
     },
     {
       "package": "platform-board-rk3568-0.1.0-src.tar.gz",
@@ -6356,7 +6635,7 @@
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
       "size": 4235,
-      "sha256": "a23d007fadb5051bf8d9519753d7b4b578197f66ef260f2da014b87917a16255",
+      "sha256": "bca149c7a35a46a669b2b977d40eb82facf2187e0f3f9a8ee7f192831aa6709d",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -7283,8 +7562,8 @@
       "description": "FAT32 文件系统：BPB、FAT 簇链、8.3/LFN 长文件名创建与读取、目录跨簇增长和读写操作，挂载到 /fat。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 12173,
-      "sha256": "85b889d700d5fea3e8c21b64b011ba3eb87f012f7e77ff8459268aa04f94f9b7",
+      "size": 12188,
+      "sha256": "2a4f01862b6b7089abdc52d4b7e983aaac7e99ce0f467cb1633df54e9a3bb88e",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -7318,7 +7597,8 @@
           "process"
         ],
         "isa": [
-          "armv8a"
+          "armv8a",
+          "esp32"
         ]
       },
       "install_command": "osa install fat32@0.1.0"
@@ -9161,6 +9441,57 @@
         ]
       },
       "install_command": "osa install blk-test@0.1.0"
+    },
+    {
+      "package": "user-camera-app-0.1.0-src.tar.gz",
+      "download": "user-camera-app-0.1.0-src.tar.gz",
+      "checksum": "user-camera-app-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "camera-app",
+      "name": "camera-app",
+      "version": "0.1.0",
+      "description": "ESP32-CAM 串口应用：以 shell 进程启动并接入内核进程表；提供 ps/info/snap/colorbar 以及微 SD 卡 FAT32 文件系统命令（mount/ls/cd/pwd/cat/write/mkdir/rm/save）。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 5523,
+      "sha256": "ccf0ceb66065ffaeedad56ff1695ae8775c31808d67c2ba3e0d5748aeb0dea00",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "camera-app",
+      "component_ref": "user/camera-app",
+      "component_path": "components/user/camera-app",
+      "source_path": "components/user/camera-app",
+      "role": "app",
+      "language": "c",
+      "targets": [
+        "metal"
+      ],
+      "target": "metal",
+      "provides": [],
+      "requires": [
+        "block.v1",
+        "fat32.v1",
+        "process.v1",
+        "serial.v1",
+        "timer.v1"
+      ],
+      "compatibility": {
+        "families": [
+          "baremetal"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "esp32"
+        ]
+      },
+      "install_command": "osa install camera-app@0.1.0"
     },
     {
       "package": "user-captest-0.1.0-src.tar.gz",
