@@ -4,9 +4,9 @@
   "repository": "https://github.com/evilbinary/osa-hub.git",
   "source_repository": "https://github.com/evilbinary/OS-Anything.git",
   "counts": {
-    "total": 237,
+    "total": 240,
     "system": 26,
-    "component": 211
+    "component": 214
   },
   "packages": [
     {
@@ -36,6 +36,58 @@
       "toolchain": "arm-none-eabi",
       "profile": "profiles/armv7a-microkernel-qemu/system.yml",
       "source_path": "profiles/armv7a-microkernel-qemu"
+    },
+    {
+      "package": "aspace-armv7a-0.1.0-src.tar.gz",
+      "download": "aspace-armv7a-0.1.0-src.tar.gz",
+      "checksum": "aspace-armv7a-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "aspace-armv7a",
+      "name": "aspace-armv7a",
+      "version": "0.1.0",
+      "description": "ARMv7-A 每进程地址空间：短描述符 L1/L2 页表、8-bit ASID（CONTEXTIDR）、按 CPU mask 的定向 TLB shootdown 与切换不刷新全局 TLB、身份映射内核/设备 section、用户 code/stack/data/mmap 4 KiB 页按需缺页、共享/设备/物理窗口映射与 aspace.v1。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 6987,
+      "sha256": "7691b9a448fdba864d47122a47124f7b010203d01fb3237c691e7142eb2fa16e",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "aspace-armv7a",
+      "component_ref": "kernel/aspace-armv7a",
+      "component_path": "components/kernel/aspace-armv7a",
+      "source_path": "components/kernel/aspace-armv7a",
+      "role": "kernel",
+      "language": "c",
+      "targets": [
+        "qemu",
+        "metal"
+      ],
+      "target": "qemu,metal",
+      "provides": [
+        "aspace.v1"
+      ],
+      "requires": [
+        "pmm.v1",
+        "mmu.v1",
+        "cpu.v1"
+      ],
+      "compatibility": {
+        "families": [
+          "microkernel"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "armv7a"
+        ]
+      },
+      "install_command": "osa install aspace-armv7a@0.1.0"
     },
     {
       "package": "basic-os-qemu-0.1.0-src.tar.gz",
@@ -1211,6 +1263,62 @@
         "isa": []
       },
       "install_command": "osa install sched-rust@0.1.0"
+    },
+    {
+      "package": "cpu-0.1.0-src.tar.gz",
+      "download": "cpu-0.1.0-src.tar.gz",
+      "checksum": "cpu-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "cpu",
+      "name": "cpu",
+      "version": "0.1.0",
+      "description": "多架构 CPU 原语：按 platform.arch 选择 arm64 / riscv64 / x86_64 / arm 实现，提供 cpu.v1；arm 同时支持 ARMv5TE（ARM926）与 ARMv7-A（Cortex-A7/A9）。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 4129,
+      "sha256": "368063dfa9dc33eea0f5ebb968e580d6025b0f64cd7e2bcd846e486ce1d7a094",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "cpu",
+      "component_ref": "kernel/cpu",
+      "component_path": "components/kernel/cpu",
+      "source_path": "components/kernel/cpu",
+      "role": "kernel",
+      "language": "c",
+      "targets": [
+        "qemu",
+        "metal"
+      ],
+      "target": "qemu,metal",
+      "provides": [
+        "cpu.v1"
+      ],
+      "requires": [],
+      "compatibility": {
+        "families": [
+          "baremetal",
+          "microkernel"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "armv5",
+          "armv7a",
+          "armv8a",
+          "rv64gc",
+          "rv32imc",
+          "esp32",
+          "i686",
+          "x86_64"
+        ]
+      },
+      "install_command": "osa install cpu@0.1.0"
     },
     {
       "package": "drivers-ahci-0.1.0-src.tar.gz",
@@ -6160,8 +6268,8 @@
       "description": "AArch64 / ARMv7-A 微内核：只做用户态任务、地址空间、定时抢占和同步 IPC；串口/时钟/init 是用户态服务。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 4604,
-      "sha256": "dd7a4703038e7d8116e3933beff5fecc35c8eb07089cbd53d76dec5f8996806d",
+      "size": 4603,
+      "sha256": "f89a80212b1966487c847ac47332438e434913b836616dd80a4be4ae8eaac7ee",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -6229,11 +6337,11 @@
       "id": "mmu-armv7a",
       "name": "mmu-armv7a",
       "version": "0.1.0",
-      "description": "ARMv7-A 短描述符 MMU：1 MiB section identity mapping、普通内存/设备属性，提供 mmu.v1 与 aspace 使用的内核映射模板。",
+      "description": "ARMv7-A 短描述符 MMU：1 MiB section identity mapping、普通内存/设备属性、SMP 页表遍历属性（TTBR0 WBWA/Inner Shareable）以及开启 D/I cache 的整核 clean+invalidate 与跨核 I-cache 同步，提供 mmu.v1 与 aspace 使用的内核映射模板。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 2188,
-      "sha256": "48e0e08fd7c34fd671e51d7506916001d166f331813abeadd7c85a9adcc7b2cc",
+      "size": 3449,
+      "sha256": "eb44c6e403a8299da4975f3ad063852e2de6258fbf79c741884fab27756f7cec",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -9227,8 +9335,8 @@
       "description": "ARMv7-A SMP：平台从核启动钩子/PSCI CPU_ON、从核栈/MMU/GIC/timer 初始化、IPI/timer 自检和递归 BKL；单核平台在 start_cpus=1 时保持兼容。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 4572,
-      "sha256": "add7db46a8678b82815e3bf7ad79ff22406d46183ceeb3a27f06b362771d135f",
+      "size": 4655,
+      "sha256": "5124e8823d4eb29d0f0f76795295cbe9c3fa4d5a96db4b5454eb952dcfea936b",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -9879,12 +9987,12 @@
       "description": "MangoPi MQ-Dual（Allwinner T113-S3）ARMv7-A 双核 SMP 微内核：Allwinner SPL + U-Boot 从 microSD 或 FEL 引导，CPU0/CPU1 参与调度与 IPC，特权内核只做任务/地址空间/IPC/定时抢占，console/clock/init/vfs 是 USR 服务，SMHC0 microSD 块设备供 OAFS2/FAT32/ext2 使用。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 829138,
-      "sha256": "4d562cc40b04ea6fe7dc6c38329b937b6a3852df432a6b27979fa1248753ccbf",
+      "size": 832507,
+      "sha256": "6dcf9f637f33d92738e0af283b3827e7d932116a18be35767e45018e8c6cc412",
       "checksum_ok": true,
-      "preview": "previews/t113-s3-microkernel-0.1.0-src-4d562cc4.jpg",
+      "preview": "previews/t113-s3-microkernel-0.1.0-src-6dcf9f63.jpg",
       "previews": [
-        "previews/t113-s3-microkernel-0.1.0-src-4d562cc4.jpg"
+        "previews/t113-s3-microkernel-0.1.0-src-6dcf9f63.jpg"
       ],
       "result": null,
       "binaries": [],
@@ -9896,6 +10004,66 @@
       "toolchain": "arm-none-eabi",
       "profile": "profiles/t113-s3-microkernel/system.yml",
       "source_path": "profiles/t113-s3-microkernel"
+    },
+    {
+      "package": "task-factory-0.1.0-src.tar.gz",
+      "download": "task-factory-0.1.0-src.tar.gz",
+      "checksum": "task-factory-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "task-factory",
+      "name": "task-factory",
+      "version": "0.1.0",
+      "description": "特权 task-factory.v1 实现：按嵌入镜像名/ELF 创建 EL0 任务并终止任务，不包含用户态 syscall 表。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 3319,
+      "sha256": "b98f69064db20d6654911328757dbb51b7fdd5118880b139eb2977e3f93831ab",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "task-factory",
+      "component_ref": "kernel/task-factory",
+      "component_path": "components/kernel/task-factory",
+      "source_path": "components/kernel/task-factory",
+      "role": "kernel",
+      "language": "c",
+      "targets": [
+        "qemu",
+        "metal"
+      ],
+      "target": "qemu,metal",
+      "provides": [
+        "task-factory.v1"
+      ],
+      "requires": [
+        "aspace.v1",
+        "loader.v1",
+        "process.v1",
+        "ipc.v1",
+        "irq.v1",
+        "notify.v1",
+        "cap.v1",
+        "cpu.v1",
+        "serial.v1",
+        "irq-controller.v1"
+      ],
+      "compatibility": {
+        "families": [
+          "microkernel"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "armv8a",
+          "armv7a"
+        ]
+      },
+      "install_command": "osa install task-factory@0.1.0"
     },
     {
       "package": "thirdparty-lvgl-9.6.1-src.tar.gz",
