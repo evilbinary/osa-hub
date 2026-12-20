@@ -4,11 +4,39 @@
   "repository": "https://github.com/evilbinary/osa-hub.git",
   "source_repository": "https://github.com/evilbinary/OS-Anything.git",
   "counts": {
-    "total": 221,
-    "system": 23,
-    "component": 198
+    "total": 229,
+    "system": 25,
+    "component": 204
   },
   "packages": [
+    {
+      "package": "armv7a-microkernel-qemu-0.1.0-src.tar.gz",
+      "download": "armv7a-microkernel-qemu-0.1.0-src.tar.gz",
+      "checksum": "armv7a-microkernel-qemu-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "System",
+      "id": "armv7a-microkernel-qemu",
+      "name": "armv7a-microkernel-qemu",
+      "version": "0.1.0",
+      "description": "QEMU virt ARMv7-A（Cortex-A7）微内核：特权内核只做任务/地址空间/IPC/定时抢占，console/clock/init/vfs 是 USR 服务；用于验证 Luckfox RV1103 底座。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 233407,
+      "sha256": "2af2c0cff50127b04b525fb5c891b3f7efbc775e4ba79526d11b2549583fa286",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "system": "armv7a-microkernel-qemu",
+      "target": "qemu",
+      "family": "microkernel@0.1",
+      "platform": "armv7a-virt-qemu",
+      "toolchain": "arm-none-eabi",
+      "profile": "profiles/armv7a-microkernel-qemu/system.yml",
+      "source_path": "profiles/armv7a-microkernel-qemu"
+    },
     {
       "package": "basic-os-qemu-0.1.0-src.tar.gz",
       "download": "basic-os-qemu-0.1.0-src.tar.gz",
@@ -187,6 +215,49 @@
       "install_command": "osa install boot-armv7a-raspi2@0.1.0"
     },
     {
+      "package": "boot-boot-armv7a-virt-0.1.0-src.tar.gz",
+      "download": "boot-boot-armv7a-virt-0.1.0-src.tar.gz",
+      "checksum": "boot-boot-armv7a-virt-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "boot-armv7a-virt",
+      "name": "boot-armv7a-virt",
+      "version": "0.1.0",
+      "description": "QEMU virt ARMv7-A（Cortex-A7）启动入口：关闭 U-Boot/固件残留 cache、清 BSS、建立 SVC 栈并传入 PL011/GICv2/ARM generic timer/64MB 内存信息，跳转 microkernel。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 2464,
+      "sha256": "1b0d69efaffe968b76c687384bec878f8cdd652c7b4edf283c6ba4d6236e0484",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "boot-armv7a-virt",
+      "component_ref": "boot/boot-armv7a-virt",
+      "component_path": "components/boot/boot-armv7a-virt",
+      "source_path": "components/boot/boot-armv7a-virt",
+      "role": "boot",
+      "language": "c",
+      "targets": [
+        "qemu"
+      ],
+      "target": "qemu",
+      "provides": [
+        "boot.armv7a-virt"
+      ],
+      "requires": [
+        "kernel.v1"
+      ],
+      "compatibility": {
+        "families": [],
+        "domain": [],
+        "isa": []
+      },
+      "install_command": "osa install boot-armv7a-virt@0.1.0"
+    },
+    {
       "package": "boot-boot-armv8a-raspi3-0.1.0-src.tar.gz",
       "download": "boot-boot-armv8a-raspi3-0.1.0-src.tar.gz",
       "checksum": "boot-boot-armv8a-raspi3-0.1.0-src.tar.gz.sha256",
@@ -359,6 +430,49 @@
         "isa": []
       },
       "install_command": "osa install boot-esp32-c3-qemu@0.1.0"
+    },
+    {
+      "package": "boot-boot-luckfox-pico-mini-0.1.0-src.tar.gz",
+      "download": "boot-boot-luckfox-pico-mini-0.1.0-src.tar.gz",
+      "checksum": "boot-boot-luckfox-pico-mini-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "boot-luckfox-pico-mini",
+      "name": "boot-luckfox-pico-mini",
+      "version": "0.1.0",
+      "description": "Luckfox Pico Mini（RV1103）U-Boot payload 启动入口：Thumb go 入口切换 ARMv7-A SVC，清理/关闭固件残留 cache 与 MMU，清 BSS、初始化 SDMMC/引脚时钟，传入 UART2/GIC-400/generic timer/64MB RAM 信息并跳转 microkernel。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 420776,
+      "sha256": "04a12a1f8bbb47eeb887c5d7fdca589f46b8a87e1c5ffce507ab329462b2e3a0",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "boot-luckfox-pico-mini",
+      "component_ref": "boot/boot-luckfox-pico-mini",
+      "component_path": "components/boot/boot-luckfox-pico-mini",
+      "source_path": "components/boot/boot-luckfox-pico-mini",
+      "role": "boot",
+      "language": "c",
+      "targets": [
+        "metal"
+      ],
+      "target": "metal",
+      "provides": [
+        "boot.luckfox-pico-mini"
+      ],
+      "requires": [
+        "kernel.v1"
+      ],
+      "compatibility": {
+        "families": [],
+        "domain": [],
+        "isa": []
+      },
+      "install_command": "osa install boot-luckfox-pico-mini@0.1.0"
     },
     {
       "package": "boot-boot-multiboot-0.1.0-src.tar.gz",
@@ -797,8 +911,8 @@
       "description": "页面置换策略：FIFO 基线 + LRU 默认实现，供 sim 和教学验证。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 6188,
-      "sha256": "a62de0d6f971b7ff19bab68952578bd3e117147a7c561472f0f949abc92c9633",
+      "size": 6146,
+      "sha256": "1eb4d3b2ffa6f21a154839ca3409e014aae29e94d01e39552cb37dd59194d573",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -846,7 +960,8 @@
         ],
         "isa": [
           "armv8a",
-          "x86_64"
+          "x86_64",
+          "armv7a"
         ]
       },
       "install_command": "osa install paging@0.1.0"
@@ -908,8 +1023,8 @@
       "description": "调度器：FIFO/轮转教学实现 + 进程级 PID 轮转策略，提供 sched.v1。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 7492,
-      "sha256": "b17cc53bed196800fa2cd43ad789d3a2ff719eb77a50e2c5f3a880b72e64405f",
+      "size": 7504,
+      "sha256": "7da250bc6aa3fb0b56fd1ca611bc4a3380cd453eb9a46d377ab4094bbef7e9cd",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -960,7 +1075,8 @@
           "armv8a",
           "x86_64",
           "rv32imc",
-          "esp32"
+          "esp32",
+          "armv7a"
         ]
       },
       "install_command": "osa install sched@0.1.0"
@@ -1345,11 +1461,11 @@
       "id": "gic-v2",
       "name": "gic-v2",
       "version": "0.1.0",
-      "description": "ARM GICv2 中断控制器驱动：distributor/CPU interface，提供 irq-controller.v1。",
+      "description": "ARM GICv2/GIC-400 中断控制器驱动：distributor/CPU interface，支持 AArch64 与 ARMv7-A Cortex-A7，提供 irq-controller.v1。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 1521,
-      "sha256": "3d2c2090d69b2bdd191740fc8533245ffb93512d2568a91d11bef24731497fbb",
+      "size": 1580,
+      "sha256": "be2511a4573cfd22b6325741386d5dacee4f7a2c2b478ed8ae8595d5bf76b648",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -1382,7 +1498,8 @@
           "kernel"
         ],
         "isa": [
-          "armv8a"
+          "armv8a",
+          "armv7a"
         ]
       },
       "install_command": "osa install gic-v2@0.1.0"
@@ -2287,6 +2404,57 @@
       "install_command": "osa install sdhci-rk3568@0.1.0"
     },
     {
+      "package": "drivers-sdmmc-rv1106-0.1.0-src.tar.gz",
+      "download": "drivers-sdmmc-rv1106-0.1.0-src.tar.gz",
+      "checksum": "drivers-sdmmc-rv1106-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "sdmmc-rv1106",
+      "name": "sdmmc-rv1106",
+      "version": "0.1.0",
+      "description": "RV1106/RV1103 DesignWare MSHC microSD 块设备驱动 @ 0xffaa0000（IDMAC DMA 单扇区 CMD17/CMD24，SD 物理层初始化，24MHz 4-bit），提供 block.v1；包含 RV1106 SD 控制器 reset/bit2/BYTCNT/写描述符 quirk。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 5938,
+      "sha256": "58c887dcaaaff8845cd2b56c6250a347f994ba5794c1f5d3c9e9239c1e62db19",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "sdmmc-rv1106",
+      "component_ref": "drivers/sdmmc-rv1106",
+      "component_path": "components/drivers/sdmmc-rv1106",
+      "source_path": "components/drivers/sdmmc-rv1106",
+      "role": "driver",
+      "language": "c",
+      "targets": [
+        "metal"
+      ],
+      "target": "metal",
+      "provides": [
+        "block.v1"
+      ],
+      "requires": [
+        "cpu.v1"
+      ],
+      "compatibility": {
+        "families": [
+          "microkernel",
+          "baremetal"
+        ],
+        "domain": [
+          "kernel",
+          "process"
+        ],
+        "isa": [
+          "armv7a"
+        ]
+      },
+      "install_command": "osa install sdmmc-rv1106@0.1.0"
+    },
+    {
       "package": "drivers-timer-arm-generic-0.1.0-src.tar.gz",
       "download": "drivers-timer-arm-generic-0.1.0-src.tar.gz",
       "checksum": "drivers-timer-arm-generic-0.1.0-src.tar.gz.sha256",
@@ -2295,11 +2463,11 @@
       "id": "timer-arm-generic",
       "name": "timer-arm-generic",
       "version": "0.1.0",
-      "description": "ARM generic timer（CNTP）驱动，产生 PPI 30 定时中断，提供 timer 硬件后端。",
+      "description": "ARM generic timer 驱动（AArch64 CNTP/CNTV_EL0 与 ARMv7-A CP15 CNTP/CNTV），提供 timer 硬件后端。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 1330,
-      "sha256": "19c876b0725386ed09c85a712688e3c836fbd0462885f1958c042ba592a8459f",
+      "size": 1489,
+      "sha256": "42b10a33bf3142ae31aeacaefa2fb8391bc7725fdd8021806a9cefcad54d3c70",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -2332,7 +2500,8 @@
           "kernel"
         ],
         "isa": [
-          "armv8a"
+          "armv8a",
+          "armv7a"
         ]
       },
       "install_command": "osa install timer-arm-generic@0.1.0"
@@ -2694,11 +2863,11 @@
       "id": "uart-dw-apb",
       "name": "uart-dw-apb",
       "version": "0.1.0",
-      "description": "RK3568 UART2 @ 0xfe660000 的 DesignWare APB 16550 兼容驱动，提供 serial.v1；保留 U-Boot 已配置的 1500000 8N1 分频。",
+      "description": "DesignWare APB 16550 兼容串口驱动（RK3568 UART2 @ 0xfe660000、RV1106/RV1103 UART2 @ 0xff4c0000），提供 serial.v1；可作为内核 console 或 EL0 console 驱动链接。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 1709,
-      "sha256": "ef4aec2daacf5286d52a74e5d664fd1171d296b991930fed7b32cb79898a6d42",
+      "size": 2402,
+      "sha256": "b39ecabdc9f6980f8fe5dd03ed13f05a1d5d1d3c1b7b9555cdae6cb3a700f15d",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -2722,13 +2891,16 @@
       "requires": [],
       "compatibility": {
         "families": [
-          "baremetal"
+          "baremetal",
+          "microkernel"
         ],
         "domain": [
-          "kernel"
+          "kernel",
+          "process"
         ],
         "isa": [
-          "armv8a"
+          "armv8a",
+          "armv7a"
         ]
       },
       "install_command": "osa install uart-dw-apb@0.1.0"
@@ -3078,8 +3250,8 @@
       "description": "QEMU virtio-mmio modern 块设备驱动，轮询 virtqueue，提供 block.v1；可被 VFS 直接链接，也可由 EL0 block 服务独占。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 3687,
-      "sha256": "551fc539926bdd0430db5328eb0993bbf31379e5c46a9f1d307a3c09305f4ea2",
+      "size": 3704,
+      "sha256": "94ee8257eb571a47b09c9934fc5dfb68e17c7069e1ffc0ef8f4b4bad56e76827",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -3114,7 +3286,8 @@
           "process"
         ],
         "isa": [
-          "armv8a"
+          "armv8a",
+          "armv7a"
         ]
       },
       "install_command": "osa install virtio-blk@0.1.0"
@@ -3548,6 +3721,58 @@
       "install_command": "osa install aspace-arm64@0.1.0"
     },
     {
+      "package": "kernel-aspace-armv7a-0.1.0-src.tar.gz",
+      "download": "kernel-aspace-armv7a-0.1.0-src.tar.gz",
+      "checksum": "kernel-aspace-armv7a-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "aspace-armv7a",
+      "name": "aspace-armv7a",
+      "version": "0.1.0",
+      "description": "ARMv7-A 每进程地址空间：短描述符 L1/L2 页表、身份映射内核/设备 section、用户 code/stack/data/mmap 4 KiB 页按需缺页、共享/设备/物理窗口映射与 aspace.v1。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 6168,
+      "sha256": "4e71b051629a6571596b39980574756eccd8305ea493c8e0e2bae2c38a743961",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "aspace-armv7a",
+      "component_ref": "kernel/aspace-armv7a",
+      "component_path": "components/kernel/aspace-armv7a",
+      "source_path": "components/kernel/aspace-armv7a",
+      "role": "kernel",
+      "language": "c",
+      "targets": [
+        "qemu",
+        "metal"
+      ],
+      "target": "qemu,metal",
+      "provides": [
+        "aspace.v1"
+      ],
+      "requires": [
+        "pmm.v1",
+        "mmu.v1",
+        "cpu.v1"
+      ],
+      "compatibility": {
+        "families": [
+          "microkernel"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "armv7a"
+        ]
+      },
+      "install_command": "osa install aspace-armv7a@0.1.0"
+    },
+    {
       "package": "kernel-aspace-nommu-0.1.0-src.tar.gz",
       "download": "kernel-aspace-nommu-0.1.0-src.tar.gz",
       "checksum": "kernel-aspace-nommu-0.1.0-src.tar.gz.sha256",
@@ -3680,8 +3905,8 @@
       "description": "多架构 CPU 原语：按 platform.arch 选择 arm64 / riscv64 / x86_64 / arm 实现，提供 cpu.v1；arm 同时支持 ARMv5TE（ARM926）与 ARMv7-A（Cortex-A7/A9）。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 3946,
-      "sha256": "85eb2c50ea56f725d7c5afa105ba857c4d28d4eb94290471efa54b72ba81da24",
+      "size": 4018,
+      "sha256": "d9d512e3c8ceb9f4bf4586bd13ff730c9b25a063f9be6d01d914fd7e973e6845",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -3883,11 +4108,11 @@
       "id": "exception-armv7a",
       "name": "exception-armv7a",
       "version": "0.1.0",
-      "description": "ARMv7-A 低地址异常向量表、IRQ 现场保存/恢复与异常分发，提供 exception.v1。",
+      "description": "ARMv7-A 完整异常向量（VBAR/U/SVC/IRQ/ABT/UND）、USR/SVC trap frame 保存/恢复与 microkernel sync/irq 分发，提供 exception.v1。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 1582,
-      "sha256": "63bde9c2f7687b1de794d9a93065caa500789599e34edf8920df188a455cd6e4",
+      "size": 3319,
+      "sha256": "4367631c79bd5d0111c4ec20dd4cf3122587157ab2bb57fdc5882af78091fda6",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -3913,7 +4138,8 @@
       ],
       "compatibility": {
         "families": [
-          "baremetal"
+          "baremetal",
+          "microkernel"
         ],
         "domain": [
           "kernel"
@@ -4188,8 +4414,8 @@
       "description": "同步端点 IPC：消息路由、端点能力、cap token 派生/撤销、call/recv/reply、阻塞与唤醒。通过 ipc.v1 可替换。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 3689,
-      "sha256": "22aa9e25b473dcc2a84369c7efe1bf196e5f20d17697a1f8b128711236e4207c",
+      "size": 3758,
+      "sha256": "1742b38e6abb237a749eb40c6eb21853eb1a614cc581cb47b70771f99a260637",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -4225,7 +4451,8 @@
           "kernel"
         ],
         "isa": [
-          "armv8a"
+          "armv8a",
+          "armv7a"
         ]
       },
       "install_command": "osa install ipc@0.1.0"
@@ -4548,8 +4775,8 @@
       "description": "内核日志组件：按 debug/info/warn/error 级别输出带单调时间戳的日志行，底层使用 serial.v1 与 cpu.v1 计数器。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 2361,
-      "sha256": "6752b8e8d2251e58bc9e060bbd4b34e7fb149e31f9ce6ae8755497d5352f837c",
+      "size": 2350,
+      "sha256": "d06f3260a424021c29fc37e3ab0ef6b40f791e7f780ecfd63a84e85b22354d57",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -4580,7 +4807,8 @@
           "kernel"
         ],
         "isa": [
-          "armv8a"
+          "armv8a",
+          "armv7a"
         ]
       },
       "install_command": "osa install klog@0.1.0"
@@ -4594,11 +4822,11 @@
       "id": "microkernel",
       "name": "microkernel",
       "version": "0.1.0",
-      "description": "ARM64 QEMU 微内核：只做 EL0 任务、地址空间、定时抢占和同步 IPC；串口/时钟/init 是用户态服务。",
+      "description": "AArch64 / ARMv7-A 微内核：只做用户态任务、地址空间、定时抢占和同步 IPC；串口/时钟/init 是用户态服务。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 4431,
-      "sha256": "5a0ae5c4dc1ba541bc083e45141b1391bfc797a1d8e71f8fa90cc0932b12e44c",
+      "size": 4598,
+      "sha256": "3c0c3379e3d490f8bb3012a25f529b6e66468a429819f6ae0582bd07d1e2aec2",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -4651,7 +4879,8 @@
           "kernel"
         ],
         "isa": [
-          "armv8a"
+          "armv8a",
+          "armv7a"
         ]
       },
       "install_command": "osa install microkernel@0.1.0"
@@ -4715,11 +4944,11 @@
       "id": "mmu-armv7a",
       "name": "mmu-armv7a",
       "version": "0.1.0",
-      "description": "ARMv7-A 短描述符 MMU：1 MiB section identity mapping、普通内存/设备属性，提供 mmu.v1。",
+      "description": "ARMv7-A 短描述符 MMU：1 MiB section identity mapping、普通内存/设备属性，提供 mmu.v1 与 aspace 使用的内核映射模板。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 1565,
-      "sha256": "6e596128e6725a980430fb45c29ac0415f910e80ac8984413bdf36e96a85d34a",
+      "size": 2111,
+      "sha256": "a45cc37186ab60babb52392660bae57f7954b4cefc1cbd6741d4d1170d80b6ed",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -4745,7 +4974,8 @@
       ],
       "compatibility": {
         "families": [
-          "baremetal"
+          "baremetal",
+          "microkernel"
         ],
         "domain": [
           "kernel"
@@ -5019,8 +5249,8 @@
       "description": "异步 notification 对象：bitset 信号、阻塞等待、多等待者和 cap 授权；通过 notify.v1 提供。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 3025,
-      "sha256": "3abcbbd9c03c466247e6c3d1c933052958eb03d161be52221d0739413e9b46cf",
+      "size": 2976,
+      "sha256": "5a3dfc4f5ee7462517c4f7443eb64167d3318c49b95e91b0465fd072b3ce27c8",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -5066,7 +5296,8 @@
           "kernel"
         ],
         "isa": [
-          "armv8a"
+          "armv8a",
+          "armv7a"
         ]
       },
       "install_command": "osa install notify@0.1.0"
@@ -5139,8 +5370,8 @@
       "description": "动态进程表：PID、名称、parent/child、runnable/blocked/dead、per-PID 内核栈和 trap frame，数量只受内存限制；arm64 为 EL0 进程，riscv32 为共享地址空间内核态进程。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 4742,
-      "sha256": "f572fbc7c778e95e5644f1a2269907a6116079edb022ff11ff1bf79de61d6241",
+      "size": 4754,
+      "sha256": "e400a7bf167865a04faf6b43656366fcee0a1d3292ed0d903744c4bd0a7de9b6",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -5179,7 +5410,8 @@
         "isa": [
           "armv8a",
           "rv32imc",
-          "esp32"
+          "esp32",
+          "armv7a"
         ]
       },
       "install_command": "osa install process@0.1.0"
@@ -5239,6 +5471,56 @@
       "install_command": "osa install smp-arm64@0.1.0"
     },
     {
+      "package": "kernel-smp-armv7a-0.1.0-src.tar.gz",
+      "download": "kernel-smp-armv7a-0.1.0-src.tar.gz",
+      "checksum": "kernel-smp-armv7a-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "smp-armv7a",
+      "name": "smp-armv7a",
+      "version": "0.1.0",
+      "description": "ARMv7-A 单核 SMP 兼容层：提供 smp.v1 全部接口，smp_online_count 恒为 1，BKL/锁为空操作；用于 Cortex-A7 单核 RV1103 与 QEMU arm virt 验证。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 1422,
+      "sha256": "b4e9e43525cc6eb2571c86396461b26567187f158a6bf411495e44880c4a798e",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "smp-armv7a",
+      "component_ref": "kernel/smp-armv7a",
+      "component_path": "components/kernel/smp-armv7a",
+      "source_path": "components/kernel/smp-armv7a",
+      "role": "kernel",
+      "language": "c",
+      "targets": [
+        "qemu",
+        "metal"
+      ],
+      "target": "qemu,metal",
+      "provides": [
+        "smp.v1"
+      ],
+      "requires": [
+        "cpu.v1"
+      ],
+      "compatibility": {
+        "families": [
+          "microkernel"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "armv7a"
+        ]
+      },
+      "install_command": "osa install smp-armv7a@0.1.0"
+    },
+    {
       "package": "kernel-syscall-0.1.0-src.tar.gz",
       "download": "kernel-syscall-0.1.0-src.tar.gz",
       "checksum": "kernel-syscall-0.1.0-src.tar.gz.sha256",
@@ -5250,8 +5532,8 @@
       "description": "SVC syscall 分发表：64 个槽位、注册/分发和 switch frame，提供 syscall.v1。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 1055,
-      "sha256": "cbce9e40e6f8a4ecd0f81d22dd9d25a03c3926df4cd8161e084d47732e7a8149",
+      "size": 1053,
+      "sha256": "d37afca60d8c397ed7383a0c5f0124c361b3eccd2b4d1b0e4cafcc34f7fdeee8",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -5282,7 +5564,8 @@
           "kernel"
         ],
         "isa": [
-          "armv8a"
+          "armv8a",
+          "armv7a"
         ]
       },
       "install_command": "osa install syscall@0.1.0"
@@ -5299,8 +5582,8 @@
       "description": "特权 task-factory.v1 实现：按嵌入镜像名/ELF 创建 EL0 任务并终止任务，不包含用户态 syscall 表。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 3018,
-      "sha256": "a982ca26e0fda43ed3e9ca9d7a925c11f865e7009611508bdd76d1a00ab20837",
+      "size": 3021,
+      "sha256": "502db3780d0ec519cad866551acf4b9ac4bd7bf87bffdce95877451a3fa44676",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -5341,7 +5624,8 @@
           "kernel"
         ],
         "isa": [
-          "armv8a"
+          "armv8a",
+          "armv7a"
         ]
       },
       "install_command": "osa install task-factory@0.1.0"
@@ -5466,8 +5750,8 @@
       "description": "用户指针安全层：地址范围校验与 copy_from_user/copy_to_user，避免内核直接解引用用户指针。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 1122,
-      "sha256": "d6b71839683c23ce1fa9e149115bd8bc4985ac72551b95f3e3c3f3a7fab23df0",
+      "size": 1096,
+      "sha256": "793408019c78af1eb2e5a41a87e2cf48c8a5d29e22f867e92269379f37728920",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -5498,7 +5782,8 @@
           "kernel"
         ],
         "isa": [
-          "armv8a"
+          "armv8a",
+          "armv7a"
         ]
       },
       "install_command": "osa install usercopy@0.1.0"
@@ -5646,6 +5931,34 @@
       "toolchain": "rust",
       "profile": "profiles/learning-os-rust-host/system.yml",
       "source_path": "profiles/learning-os-rust-host"
+    },
+    {
+      "package": "luckfox-pico-mini-microkernel-0.1.0-src.tar.gz",
+      "download": "luckfox-pico-mini-microkernel-0.1.0-src.tar.gz",
+      "checksum": "luckfox-pico-mini-microkernel-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "System",
+      "id": "luckfox-pico-mini-microkernel",
+      "name": "luckfox-pico-mini-microkernel",
+      "version": "0.1.0",
+      "description": "Luckfox Pico Mini（Mini A，RV1103）ARMv7-A 微内核：Rockchip SPL + U-Boot 从 microSD 引导，特权内核只做任务/地址空间/IPC/定时抢占，console/clock/init/vfs 是 USR 服务，SDMMC 块设备供 OAFS2/FAT32/ext2 使用。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 656129,
+      "sha256": "d999ece143499c9d8bf6b7faf83be1264edfd24bd0d1e693f978f825987fd5dc",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "system": "luckfox-pico-mini-microkernel",
+      "target": "metal",
+      "family": "microkernel@0.1",
+      "platform": "luckfox-pico-mini",
+      "toolchain": "arm-none-eabi",
+      "profile": "profiles/luckfox-pico-mini-microkernel/system.yml",
+      "source_path": "profiles/luckfox-pico-mini-microkernel"
     },
     {
       "package": "moss-550w-0.1.0-src.tar.gz",
@@ -6422,6 +6735,57 @@
       "install_command": "osa install context-arm64@0.1.0"
     },
     {
+      "package": "runtime-context-armv7a-0.1.0-src.tar.gz",
+      "download": "runtime-context-armv7a-0.1.0-src.tar.gz",
+      "checksum": "runtime-context-armv7a-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "context-armv7a",
+      "name": "context-armv7a",
+      "version": "0.1.0",
+      "description": "ARMv7-A 完整任务上下文：USR/SVC trap frame、协作式任务切换、per-CPU current 与 aspace 绑定，提供 context.v1 扩展。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 4782,
+      "sha256": "cc4bdc85753d0eaefbf2c6e209da55efaaa1960c00f8608677b77374e30d9856",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "context-armv7a",
+      "component_ref": "runtime/context-armv7a",
+      "component_path": "components/runtime/context-armv7a",
+      "source_path": "components/runtime/context-armv7a",
+      "role": "runtime",
+      "language": "c",
+      "targets": [
+        "qemu",
+        "metal"
+      ],
+      "target": "qemu,metal",
+      "provides": [
+        "context.v1"
+      ],
+      "requires": [
+        "cpu.v1"
+      ],
+      "compatibility": {
+        "families": [
+          "baremetal",
+          "microkernel"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "armv7a"
+        ]
+      },
+      "install_command": "osa install context-armv7a@0.1.0"
+    },
+    {
       "package": "runtime-context-armv7m-0.1.0-src.tar.gz",
       "download": "runtime-context-armv7m-0.1.0-src.tar.gz",
       "checksum": "runtime-context-armv7m-0.1.0-src.tar.gz.sha256",
@@ -6684,8 +7048,8 @@
       "description": "本地接口句柄库：oa_iface_t、kind/binding/rights 元数据、valid/drop 辅助；不提供安全授权、token 或撤销。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 1741,
-      "sha256": "a0951635e29baf610d59faf932aa1f2cdd84c5c9025d96823bcc3623958fcb7d",
+      "size": 1702,
+      "sha256": "bf16e437d4eaf1ba7ab42038ab2dc24cc804ea363cfebd287b3f648717de2f4c",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -6719,7 +7083,8 @@
         ],
         "isa": [
           "armv8a",
-          "x86_64"
+          "x86_64",
+          "armv7a"
         ]
       },
       "install_command": "osa install iface@0.1.0"
@@ -6736,8 +7101,8 @@
       "description": "用户态 C 库：core + syscall/IPC/direct backend；family 的 build.user_backend 选择实现，应用只 include libuser.h。IPC backend 提供 fs.v1、block.v1、display.v1 和 net.v1 客户端，按 AssemblyPlan 生成的 per-app device table 分发 direct ops 或 IPC endpoint/device_id。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 29415,
-      "sha256": "b7186c40b8641bf4594a2964f71f6f005a7407c2cbd2435ba065763398301537",
+      "size": 30029,
+      "sha256": "856255d34f6f167e9061083bb3e7f594d96c2d55450f0569713730b762b22321",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -6793,11 +7158,11 @@
       "id": "loader-elf",
       "name": "loader-elf",
       "version": "0.1.0",
-      "description": "AArch64 ELF64 加载器：从内存镜像解析 PT_LOAD、加载用户镜像并返回入口，提供 loader.v1。",
+      "description": "ELF 用户镜像加载器：支持 AArch64 ELF64 与 ARM ELF32，解析 PT_LOAD、加载用户镜像并返回入口，提供 loader.v1。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 1721,
-      "sha256": "b55a37a9197c21e4b70b4963fce268052aa137fd53d627c66ac1d53f908be712",
+      "size": 2191,
+      "sha256": "7212484f775b8bafd0b267581697ea372fc2d9024a582bdad52c02e847d2177c",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -6828,6 +7193,7 @@
           "kernel"
         ],
         "isa": [
+          "armv7a",
           "armv8a"
         ]
       },
@@ -6845,8 +7211,8 @@
       "description": "freestanding C runtime 实现：遵循 system/shared/libs/libc/libc.v1.yml 的 mem/string 与最小 snprintf/sprintf 标准，供裸机内核和 firmware 链接。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 3499,
-      "sha256": "98ad82e4594c25d6d5ee16a5a75f163fef0605b8d92924a57b765e6a518e3463",
+      "size": 3511,
+      "sha256": "08aa1ebd775b9f3dfc2807fc671446cc2b9619cc171b9f310b8f36816b7d5f3d",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -6887,8 +7253,8 @@
       "description": "runtime.v1 基础容器：注册 runtime iface，提供 get_iface/count_iface；不做分配、锁、时钟或日志实现。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 2044,
-      "sha256": "e816cfa5e6e3435f5cdc2114d62dbc0f2444d98a9d6666b21037ac00ffb2994e",
+      "size": 2021,
+      "sha256": "470dec6cb5989d1d7c0b98d59c1ee48636179c6b5375a3f8ebd85b7369cacaa9",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -6924,7 +7290,8 @@
         ],
         "isa": [
           "armv8a",
-          "x86_64"
+          "x86_64",
+          "armv7a"
         ]
       },
       "install_command": "osa install runtime-core@0.1.0"
@@ -6941,8 +7308,8 @@
       "description": "内核态 runtime：pmm 内存、spin 同步、timer 时间、serial 日志、process/cpu 身份和 fatal halt。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 2294,
-      "sha256": "181e9515b3ab35959b813da073c4cbfe35b2d24cd90382a48d4df53897eebf81",
+      "size": 2231,
+      "sha256": "46a14105cb7c2eba328351e43ab9e8eacb2502aa3da8d65f68674e3f235ec1e9",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -6979,7 +7346,8 @@
           "kernel"
         ],
         "isa": [
-          "armv8a"
+          "armv8a",
+          "armv7a"
         ]
       },
       "install_command": "osa install runtime-kernel@0.1.0"
@@ -6996,8 +7364,8 @@
       "description": "微内核用户态 runtime iface：arena 内存、sync、可注入 time/log 和 fatal；不包含 syscall/IPC/client stub。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 2333,
-      "sha256": "21de2288e63d90c58568c750b7669c96cf944a039f324cc1f44aafdc6d488b33",
+      "size": 2318,
+      "sha256": "d340cfceb7677c164a152eb8474b53fe7258542d10bbbf809f413f8cda548c08",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -7039,8 +7407,8 @@
       "description": "服务注册表运行时库：提供 service.v1 的注册、版本、owner 校验、查找、卸载、枚举、cap 和 binding；不包含进程 main，用户态入口在 components/system/service。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 8535,
-      "sha256": "aeae0b07baf143d0336edbc5d1497b1dc3bcdf3b0f92a44bb27eb6445a7bf34b",
+      "size": 8533,
+      "sha256": "1123c6b556a2fbbf31d1e7213ef667b304506420c5b5a16ffdf5c923e8e55dc5",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -7086,7 +7454,8 @@
           "process"
         ],
         "isa": [
-          "armv8a"
+          "armv8a",
+          "armv7a"
         ]
       },
       "install_command": "osa install service-core@0.1.0"
@@ -7510,8 +7879,8 @@
       "description": "ext2 文件系统：superblock、group descriptor、inode、direct/单级/双间接块、目录跨块增长，支持读写和目录操作，挂载到 /ext2。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 6209,
-      "sha256": "409eae6c70bda300a530187c874685c6da58b2881b1c57b14b8a6f1a0c979cd1",
+      "size": 6129,
+      "sha256": "d5e8c83da33cd00e271084cde3a4e456ec1f289322199b14b4c823ac70a62043",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -7545,7 +7914,8 @@
           "process"
         ],
         "isa": [
-          "armv8a"
+          "armv8a",
+          "armv7a"
         ]
       },
       "install_command": "osa install ext2@0.1.0"
@@ -7562,8 +7932,8 @@
       "description": "FAT32 文件系统：BPB、FAT 簇链、8.3/LFN 长文件名创建与读取、目录跨簇增长和读写操作，挂载到 /fat。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 12188,
-      "sha256": "2a4f01862b6b7089abdc52d4b7e983aaac7e99ce0f467cb1633df54e9a3bb88e",
+      "size": 12201,
+      "sha256": "69a5a9e91b030f2d16a11c5fb39f442c5f3626c1b731d9439016d02731ba67e2",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -7598,7 +7968,8 @@
         ],
         "isa": [
           "armv8a",
-          "esp32"
+          "esp32",
+          "armv7a"
         ]
       },
       "install_command": "osa install fat32@0.1.0"
@@ -7980,8 +8351,8 @@
       "description": "OA-FS 存储服务：VFS 快照持久化（oafs.v1）和可写 OA-FS v2 磁盘文件系统（oafs2.v1）。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 5009,
-      "sha256": "4af4817e35f77a4307546d3e5b29006dfed71d07d0337dbdb317461ae404e254",
+      "size": 4989,
+      "sha256": "faaaf7da78db948cdb56d18a18c9c73ed16e9de04686a8d51a1276a0ea987f65",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -8016,7 +8387,8 @@
           "process"
         ],
         "isa": [
-          "armv8a"
+          "armv8a",
+          "armv7a"
         ]
       },
       "install_command": "osa install oafs@0.1.0"
@@ -8122,8 +8494,8 @@
       "description": "微内核 syscall ABI 与 handler：IPC、clock、ps、wait、yield、exit、spawn 分发。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 7392,
-      "sha256": "8f96d147285f3d98d722b8a8c2d9cdf1f577e36f01e2201bc35ed0f6e2ea0814",
+      "size": 7406,
+      "sha256": "94cd41e3413d03dc08f89bd30518e659cbafac4da06f45f39cba2ea8ce8a22db",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -8169,7 +8541,8 @@
           "kernel"
         ],
         "isa": [
-          "armv8a"
+          "armv8a",
+          "armv7a"
         ]
       },
       "install_command": "osa install syscall-mk@0.1.0"
@@ -8424,8 +8797,8 @@
       "description": "kernel direct 通用虚拟文件系统：vfs_node_ops_t 节点树、ramfs、挂载 OA-FS/FAT32/ext2。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 19308,
-      "sha256": "d9e96b92a77e7d57124b37b8ef19d7be9ca9ec3329bbc9bf3434f3a9059912ad",
+      "size": 19323,
+      "sha256": "31828ea067bae2e4fdbb9ae2f94cb2e9c7126a933b1728398d1d228f1a89f720",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -8481,7 +8854,8 @@
           "process"
         ],
         "isa": [
-          "armv8a"
+          "armv8a",
+          "armv7a"
         ]
       },
       "install_command": "osa install vfs@0.1.0"
@@ -8632,8 +9006,8 @@
       "description": "IPC 时钟服务：通过 IPC 提供 tick 查询与 sleep，底层使用 clock_get/yield 系统调用。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 997,
-      "sha256": "50168d8e93766f018e2f495650d6921663955a99b1d6197e1d376a99772bb39a",
+      "size": 991,
+      "sha256": "0b11a3bdbce6a2a38c382cbb5d859d9cc6dfb9f1deda609d0ab59cce4020a314",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -8661,7 +9035,8 @@
           "process"
         ],
         "isa": [
-          "armv8a"
+          "armv8a",
+          "armv7a"
         ]
       },
       "install_command": "osa install clock@0.1.0"
@@ -8678,8 +9053,8 @@
       "description": "IPC 控制台服务：通过 serial.v1 使用 UART 驱动收发字符，经 IPC 提供 console write/read。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 1988,
-      "sha256": "691ed7621a8601f37388cf120489bc48469c208fa8d8a63922d1f3b0812b50e4",
+      "size": 1986,
+      "sha256": "8f545971b45273b29a36f21d7dc1feea652fa64ff38f48bb118cedd3f9f580e3",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -8709,7 +9084,8 @@
           "process"
         ],
         "isa": [
-          "armv8a"
+          "armv8a",
+          "armv7a"
         ]
       },
       "install_command": "osa install console@0.1.0"
@@ -8929,8 +9305,8 @@
       "description": "EL0 init/服务编排：读取生成的启动配置（或默认应用代码表），拉起设备服务、vfs、worker、shell、captest 并等待核心服务就绪；不直接访问硬件。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 1658,
-      "sha256": "4f1a390a0ca8d01458efa60d4d5aeb25fd8790006fc177269d42accd35f388cb",
+      "size": 1653,
+      "sha256": "7e00db809ac86f1a2bd2073f942ab64fce9369924180ccf4b7400bbc970a5afe",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -8958,7 +9334,8 @@
           "process"
         ],
         "isa": [
-          "armv8a"
+          "armv8a",
+          "armv7a"
         ]
       },
       "install_command": "osa install init@0.1.0"
@@ -9022,8 +9399,8 @@
       "description": "服务注册表进程：通过 IPC 提供 service.v1，负责注册、查找、owner 校验和 endpoint cap grant；核心逻辑来自 runtime/service-core 库。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 3349,
-      "sha256": "23944cd34aaf1507c432f4cbd42e6cfcd6cbdfc85038c722e2930f6cbf67bf79",
+      "size": 3295,
+      "sha256": "606704f5c68b27222b2d259a354981c5c0d46b993b3e6fb1b10cf8a52992ccb3",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -9068,7 +9445,8 @@
           "process"
         ],
         "isa": [
-          "armv8a"
+          "armv8a",
+          "armv7a"
         ]
       },
       "install_command": "osa install service@0.1.0"
@@ -9085,8 +9463,8 @@
       "description": "EL0 vfs 文件服务：通过 fs.v1 IPC 提供 ramfs，并挂载 ext2/fat32/OAFS 磁盘后端；block.v1 provider 由 profile 选择（内嵌 virtio-blk 或 libuser IPC backend 客户端），OAFS 快照持久化。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 4041,
-      "sha256": "b40342bd5f5b945816ba668fc167d718eb0b5cffb2e204e595d37424c2e1379a",
+      "size": 4052,
+      "sha256": "51bffc97584b9f37879059ea6f8c17c29ab020093de4fffdc6353d85bb23c511",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -9118,7 +9496,8 @@
           "process"
         ],
         "isa": [
-          "armv8a"
+          "armv8a",
+          "armv7a"
         ]
       },
       "install_command": "osa install vfs@0.1.0"
@@ -9505,8 +9884,8 @@
       "description": "cap 传递测试：通过 IPC 消息传递 notification cap，inspect 后使用，并验证父 token 撤销级联。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 1272,
-      "sha256": "1386b439c4384fec0535fb7435254021599815476afff0ce5afc0d8307f74806",
+      "size": 1263,
+      "sha256": "dc4317e1e31b680b7c3861869684f5d0d36d4f598497ce5389455f3ef25abba8",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -9534,7 +9913,8 @@
           "process"
         ],
         "isa": [
-          "armv8a"
+          "armv8a",
+          "armv7a"
         ]
       },
       "install_command": "osa install captest@0.1.0"
@@ -9825,8 +10205,8 @@
       "description": "IPC 动态 spawn 测试任务：由 shell 请求内核从嵌入式 ELF 创建。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 762,
-      "sha256": "151a33ce4ba9d66ca5d06b094d4c1b1b18f991665459b3ee3e588feeabff201f",
+      "size": 758,
+      "sha256": "0fa35bbbae14dc3050a0d5b6e39eaf05a375e0b3f035e271bf6252ab8f727bcd",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -9854,7 +10234,8 @@
           "process"
         ],
         "isa": [
-          "armv8a"
+          "armv8a",
+          "armv7a"
         ]
       },
       "install_command": "osa install hello@0.1.0"
@@ -9871,8 +10252,8 @@
       "description": "VFS fd 退出清理测试：打开 /hello.txt 后不 close 直接退出。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 825,
-      "sha256": "1b32b53c23e07336389192521f8a03d5ae9ccaba1e5c49d11ea14aacb00d2f3e",
+      "size": 831,
+      "sha256": "3914648f3965bb2b6e72a58f452603c587e4f91e8dc4e9cab990bc780a9901aa",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -9900,7 +10281,8 @@
           "process"
         ],
         "isa": [
-          "armv8a"
+          "armv8a",
+          "armv7a"
         ]
       },
       "install_command": "osa install leak@0.1.0"
@@ -10058,8 +10440,8 @@
       "description": "VFS cap token 树测试：只读 cap 拒绝 mkdir，派生只读子 cap、单 token 撤销和父 token 存活。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 1425,
-      "sha256": "b0c12111e6961cd061d42e8d2de3edca3163b6d3e63ef64a218467e1d2b92106",
+      "size": 1424,
+      "sha256": "944c9e7da28a35eb81b8cfd5911933e0f2cf1de9664c51b52d80a57ffc6bb853",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -10087,7 +10469,8 @@
           "process"
         ],
         "isa": [
-          "armv8a"
+          "armv8a",
+          "armv7a"
         ]
       },
       "install_command": "osa install rofs@0.1.0"
@@ -10149,8 +10532,8 @@
       "description": "IPC 用户态 shell：通过 console/clock IPC 提供 help/echo/ticks/sleep/ps/exit 和交互式行输入。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 3405,
-      "sha256": "4029562855add9fdca1ce913ae0b6cc14b0d1b1f52b3dc0298d5b76fe5fca0bc",
+      "size": 3392,
+      "sha256": "8ea65a787803cfece6e15f2d37d9a4483aa8d57908c8f035c14a267185d157b1",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -10178,7 +10561,8 @@
           "process"
         ],
         "isa": [
-          "armv8a"
+          "armv8a",
+          "armv7a"
         ]
       },
       "install_command": "osa install shell@0.1.0"
@@ -10196,7 +10580,7 @@
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
       "size": 1334,
-      "sha256": "435276ec49374488103ab748c1a324fb67a2bf444983540be301c4d422821a99",
+      "sha256": "ea3503194540ed966d11c3c237465959978e3a7d5296a3de2de4173a19857bea",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -10224,7 +10608,8 @@
           "process"
         ],
         "isa": [
-          "armv8a"
+          "armv8a",
+          "armv7a"
         ]
       },
       "install_command": "osa install shm@0.1.0"
@@ -10241,8 +10626,8 @@
       "description": "共享内存 cap 对端：映射父进程授予的 shm，写入后通过异步 IPC 通知 console。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 1371,
-      "sha256": "d867fb67068a88b711ef345a0e8f6baccea3933fb135f772b9a35b00b234116a",
+      "size": 1370,
+      "sha256": "2d179984f02218a5f3cebe11618f75123bd5b231688d7b6f07f3f1be31d90cdf",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -10270,7 +10655,8 @@
           "process"
         ],
         "isa": [
-          "armv8a"
+          "armv8a",
+          "armv7a"
         ]
       },
       "install_command": "osa install shm-peer@0.1.0"
@@ -10473,8 +10859,8 @@
       "description": "IPC 独立客户端任务：只通过 console 端点输出，用于验证多任务与 IPC 调度。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 780,
-      "sha256": "b945e322643d79b2a90cd88f545cbe98f0ca92077311676b8ec7cc823f9d2817",
+      "size": 778,
+      "sha256": "1c1a0f0141d5b06f40e548a03373e25c5251c27405b5c39a724d5d1ac00451c6",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -10502,7 +10888,8 @@
           "process"
         ],
         "isa": [
-          "armv8a"
+          "armv8a",
+          "armv7a"
         ]
       },
       "install_command": "osa install worker@0.1.0"
