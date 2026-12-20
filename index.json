@@ -4,9 +4,9 @@
   "repository": "https://github.com/evilbinary/osa-hub.git",
   "source_repository": "https://github.com/evilbinary/OS-Anything.git",
   "counts": {
-    "total": 229,
-    "system": 25,
-    "component": 204
+    "total": 237,
+    "system": 26,
+    "component": 211
   },
   "packages": [
     {
@@ -728,6 +728,49 @@
       "install_command": "osa install boot-stm32@0.1.0"
     },
     {
+      "package": "boot-boot-t113-s3-0.1.0-src.tar.gz",
+      "download": "boot-boot-t113-s3-0.1.0-src.tar.gz",
+      "checksum": "boot-boot-t113-s3-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "boot-t113-s3",
+      "name": "boot-t113-s3",
+      "version": "0.1.0",
+      "description": "Allwinner T113-S3（MangoPi MQ-Dual）U-Boot payload 启动入口：Thumb go 入口切换 ARMv7-A SVC，清理/关闭固件残留 cache 与 MMU，清 BSS，初始化 UART0/SDMMC0 引脚与 CCU 门控，传入 UART0/GIC-400/generic timer/128MB RAM 信息并跳转 microkernel。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 337413,
+      "sha256": "e198d96e88c130d3a9147e5044bdb974811914a5df15a8b722c077c97058522b",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "boot-t113-s3",
+      "component_ref": "boot/boot-t113-s3",
+      "component_path": "components/boot/boot-t113-s3",
+      "source_path": "components/boot/boot-t113-s3",
+      "role": "boot",
+      "language": "c",
+      "targets": [
+        "metal"
+      ],
+      "target": "metal",
+      "provides": [
+        "boot.t113-s3"
+      ],
+      "requires": [
+        "kernel.v1"
+      ],
+      "compatibility": {
+        "families": [],
+        "domain": [],
+        "isa": []
+      },
+      "install_command": "osa install boot-t113-s3@0.1.0"
+    },
+    {
       "package": "boot-boot-uboot-0.1.0-src.tar.gz",
       "download": "boot-boot-uboot-0.1.0-src.tar.gz",
       "checksum": "boot-boot-uboot-0.1.0-src.tar.gz.sha256",
@@ -898,6 +941,49 @@
         "isa": []
       },
       "install_command": "osa install boot-x86-qemu@0.1.0"
+    },
+    {
+      "package": "boot-t113-s3-0.1.0-src.tar.gz",
+      "download": "boot-t113-s3-0.1.0-src.tar.gz",
+      "checksum": "boot-t113-s3-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "boot-t113-s3",
+      "name": "boot-t113-s3",
+      "version": "0.1.0",
+      "description": "Allwinner T113-S3（MangoPi MQ-Dual）U-Boot payload 启动入口：Thumb go 入口切换 ARMv7-A SVC，清理/关闭固件残留 cache 与 MMU，清 BSS，初始化 UART0/SDMMC0 引脚与 CCU 门控，传入 UART0/GIC-400/generic timer/128MB RAM/双核 SMP 信息并按 R528 CPUX+R_CPUCFG 序列提供 CPU1 启动钩子，跳转 microkernel。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 338014,
+      "sha256": "a9cd091f0d4af54d5c0ea933384bfc9252ddc02c832273dbd8fe1a33ed9e3a7d",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "boot-t113-s3",
+      "component_ref": "boot/boot-t113-s3",
+      "component_path": "components/boot/boot-t113-s3",
+      "source_path": "components/boot/boot-t113-s3",
+      "role": "boot",
+      "language": "c",
+      "targets": [
+        "metal"
+      ],
+      "target": "metal",
+      "provides": [
+        "boot.t113-s3"
+      ],
+      "requires": [
+        "kernel.v1"
+      ],
+      "compatibility": {
+        "families": [],
+        "domain": [],
+        "isa": []
+      },
+      "install_command": "osa install boot-t113-s3@0.1.0"
     },
     {
       "package": "core-paging-0.1.0-src.tar.gz",
@@ -1461,11 +1547,11 @@
       "id": "gic-v2",
       "name": "gic-v2",
       "version": "0.1.0",
-      "description": "ARM GICv2/GIC-400 中断控制器驱动：distributor/CPU interface，支持 AArch64 与 ARMv7-A Cortex-A7，提供 irq-controller.v1。",
+      "description": "ARM GICv2/GIC-400 中断控制器驱动：distributor/CPU interface，支持 AArch64 与 ARMv7-A Cortex-A7（RV1103 / Allwinner T113），提供 irq-controller.v1。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 1580,
-      "sha256": "be2511a4573cfd22b6325741386d5dacee4f7a2c2b478ed8ae8595d5bf76b648",
+      "size": 1607,
+      "sha256": "5c755341cebb8bc2ea0636ec0229666f045ddc6d8e833acf7a54da78bcd6be14",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -2455,6 +2541,57 @@
       "install_command": "osa install sdmmc-rv1106@0.1.0"
     },
     {
+      "package": "drivers-sdmmc-t113-0.1.0-src.tar.gz",
+      "download": "drivers-sdmmc-t113-0.1.0-src.tar.gz",
+      "checksum": "drivers-sdmmc-t113-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "sdmmc-t113",
+      "name": "sdmmc-t113",
+      "version": "0.1.0",
+      "description": "Allwinner T113-S3 SMHC0 microSD 块设备驱动 @ 0x04020000（PIO FIFO 模式、4-bit、CCU 模时钟 400kHz/24MHz、采样延迟 SAMP_DL），提供 block.v1。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 5551,
+      "sha256": "82de505b2c9397b3ae4e46c40a04780579b5cef7413219881af3833e233a10db",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "sdmmc-t113",
+      "component_ref": "drivers/sdmmc-t113",
+      "component_path": "components/drivers/sdmmc-t113",
+      "source_path": "components/drivers/sdmmc-t113",
+      "role": "driver",
+      "language": "c",
+      "targets": [
+        "metal"
+      ],
+      "target": "metal",
+      "provides": [
+        "block.v1"
+      ],
+      "requires": [
+        "cpu.v1"
+      ],
+      "compatibility": {
+        "families": [
+          "microkernel",
+          "baremetal"
+        ],
+        "domain": [
+          "kernel",
+          "process"
+        ],
+        "isa": [
+          "armv7a"
+        ]
+      },
+      "install_command": "osa install sdmmc-t113@0.1.0"
+    },
+    {
       "package": "drivers-timer-arm-generic-0.1.0-src.tar.gz",
       "download": "drivers-timer-arm-generic-0.1.0-src.tar.gz",
       "checksum": "drivers-timer-arm-generic-0.1.0-src.tar.gz.sha256",
@@ -2863,11 +3000,11 @@
       "id": "uart-dw-apb",
       "name": "uart-dw-apb",
       "version": "0.1.0",
-      "description": "DesignWare APB 16550 兼容串口驱动（RK3568 UART2 @ 0xfe660000、RV1106/RV1103 UART2 @ 0xff4c0000），提供 serial.v1；可作为内核 console 或 EL0 console 驱动链接。",
+      "description": "DesignWare APB 16550 兼容串口驱动（RK3568 UART2 @ 0xfe660000、RV1106/RV1103 UART2 @ 0xff4c0000、Allwinner T113 UART0 @ 0x02500000），提供 serial.v1；可作为内核 console 或 EL0 console 驱动链接。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 2402,
-      "sha256": "b39ecabdc9f6980f8fe5dd03ed13f05a1d5d1d3c1b7b9555cdae6cb3a700f15d",
+      "size": 2425,
+      "sha256": "f6d05f9cfedfc4154f61db9b1f20721b40d3e06160c30ed724d72dc149e66f70",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -3666,6 +3803,57 @@
       "toolchain": "xtensa-esp32-elf",
       "profile": "profiles/esp32-qemu/system.yml",
       "source_path": "profiles/esp32-qemu"
+    },
+    {
+      "package": "exception-armv7a-0.1.0-src.tar.gz",
+      "download": "exception-armv7a-0.1.0-src.tar.gz",
+      "checksum": "exception-armv7a-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "exception-armv7a",
+      "name": "exception-armv7a",
+      "version": "0.1.0",
+      "description": "ARMv7-A 完整异常向量（VBAR/U/SVC/IRQ/ABT/UND）、USR/SVC trap frame 保存/恢复与 microkernel sync/irq 分发，提供 exception.v1。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 3595,
+      "sha256": "ce73b68efe88dac91fb7bc7fd67d9e420d81872566b95be201ae3192b9eafcce",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "exception-armv7a",
+      "component_ref": "kernel/exception-armv7a",
+      "component_path": "components/kernel/exception-armv7a",
+      "source_path": "components/kernel/exception-armv7a",
+      "role": "kernel",
+      "language": "c",
+      "targets": [
+        "qemu",
+        "metal"
+      ],
+      "target": "qemu,metal",
+      "provides": [
+        "exception.v1"
+      ],
+      "requires": [
+        "cpu.v1"
+      ],
+      "compatibility": {
+        "families": [
+          "baremetal",
+          "microkernel"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "armv7a"
+        ]
+      },
+      "install_command": "osa install exception-armv7a@0.1.0"
     },
     {
       "package": "kernel-aspace-arm64-0.1.0-src.tar.gz",
@@ -5959,6 +6147,129 @@
       "toolchain": "arm-none-eabi",
       "profile": "profiles/luckfox-pico-mini-microkernel/system.yml",
       "source_path": "profiles/luckfox-pico-mini-microkernel"
+    },
+    {
+      "package": "microkernel-0.1.0-src.tar.gz",
+      "download": "microkernel-0.1.0-src.tar.gz",
+      "checksum": "microkernel-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "microkernel",
+      "name": "microkernel",
+      "version": "0.1.0",
+      "description": "AArch64 / ARMv7-A 微内核：只做用户态任务、地址空间、定时抢占和同步 IPC；串口/时钟/init 是用户态服务。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 4604,
+      "sha256": "dd7a4703038e7d8116e3933beff5fecc35c8eb07089cbd53d76dec5f8996806d",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "microkernel",
+      "component_ref": "kernel/microkernel",
+      "component_path": "components/kernel/microkernel",
+      "source_path": "components/kernel/microkernel",
+      "role": "kernel",
+      "language": "c",
+      "targets": [
+        "qemu",
+        "metal"
+      ],
+      "target": "qemu,metal",
+      "provides": [
+        "kernel.v1"
+      ],
+      "requires": [
+        "cpu.v1",
+        "serial.v1",
+        "exception.v1",
+        "irq.v1",
+        "irq-controller.v1",
+        "pmm.v1",
+        "mmu.v1",
+        "aspace.v1",
+        "cap.v1",
+        "notify.v1",
+        "loader.v1",
+        "process.v1",
+        "sched.v1",
+        "context.v1",
+        "syscall.v1",
+        "mk.syscall.v1",
+        "timer.v1",
+        "smp.v1",
+        "vm.paging.v1",
+        "ipc.v1",
+        "usercopy.v1",
+        "task-factory.v1"
+      ],
+      "compatibility": {
+        "families": [
+          "microkernel"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "armv8a",
+          "armv7a"
+        ]
+      },
+      "install_command": "osa install microkernel@0.1.0"
+    },
+    {
+      "package": "mmu-armv7a-0.1.0-src.tar.gz",
+      "download": "mmu-armv7a-0.1.0-src.tar.gz",
+      "checksum": "mmu-armv7a-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "mmu-armv7a",
+      "name": "mmu-armv7a",
+      "version": "0.1.0",
+      "description": "ARMv7-A 短描述符 MMU：1 MiB section identity mapping、普通内存/设备属性，提供 mmu.v1 与 aspace 使用的内核映射模板。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 2188,
+      "sha256": "48e0e08fd7c34fd671e51d7506916001d166f331813abeadd7c85a9adcc7b2cc",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "mmu-armv7a",
+      "component_ref": "kernel/mmu-armv7a",
+      "component_path": "components/kernel/mmu-armv7a",
+      "source_path": "components/kernel/mmu-armv7a",
+      "role": "kernel",
+      "language": "c",
+      "targets": [
+        "qemu",
+        "metal"
+      ],
+      "target": "qemu,metal",
+      "provides": [
+        "mmu.v1"
+      ],
+      "requires": [
+        "cpu.v1"
+      ],
+      "compatibility": {
+        "families": [
+          "baremetal",
+          "microkernel"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "armv7a"
+        ]
+      },
+      "install_command": "osa install mmu-armv7a@0.1.0"
     },
     {
       "package": "moss-550w-0.1.0-src.tar.gz",
@@ -8905,6 +9216,60 @@
       "install_command": "osa install vision@0.1.0"
     },
     {
+      "package": "smp-armv7a-0.1.0-src.tar.gz",
+      "download": "smp-armv7a-0.1.0-src.tar.gz",
+      "checksum": "smp-armv7a-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "smp-armv7a",
+      "name": "smp-armv7a",
+      "version": "0.1.0",
+      "description": "ARMv7-A SMP：平台从核启动钩子/PSCI CPU_ON、从核栈/MMU/GIC/timer 初始化、IPI/timer 自检和递归 BKL；单核平台在 start_cpus=1 时保持兼容。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 4572,
+      "sha256": "add7db46a8678b82815e3bf7ad79ff22406d46183ceeb3a27f06b362771d135f",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "smp-armv7a",
+      "component_ref": "kernel/smp-armv7a",
+      "component_path": "components/kernel/smp-armv7a",
+      "source_path": "components/kernel/smp-armv7a",
+      "role": "kernel",
+      "language": "c",
+      "targets": [
+        "qemu",
+        "metal"
+      ],
+      "target": "qemu,metal",
+      "provides": [
+        "smp.v1"
+      ],
+      "requires": [
+        "cpu.v1",
+        "serial.v1",
+        "mmu.v1",
+        "irq-controller.v1",
+        "exception.v1"
+      ],
+      "compatibility": {
+        "families": [
+          "microkernel"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "armv7a"
+        ]
+      },
+      "install_command": "osa install smp-armv7a@0.1.0"
+    },
+    {
       "package": "stm32f407-hello-0.1.0-src.tar.gz",
       "download": "stm32f407-hello-0.1.0-src.tar.gz",
       "checksum": "stm32f407-hello-0.1.0-src.tar.gz.sha256",
@@ -9501,6 +9866,36 @@
         ]
       },
       "install_command": "osa install vfs@0.1.0"
+    },
+    {
+      "package": "t113-s3-microkernel-0.1.0-src.tar.gz",
+      "download": "t113-s3-microkernel-0.1.0-src.tar.gz",
+      "checksum": "t113-s3-microkernel-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "System",
+      "id": "t113-s3-microkernel",
+      "name": "t113-s3-microkernel",
+      "version": "0.1.0",
+      "description": "MangoPi MQ-Dual（Allwinner T113-S3）ARMv7-A 双核 SMP 微内核：Allwinner SPL + U-Boot 从 microSD 或 FEL 引导，CPU0/CPU1 参与调度与 IPC，特权内核只做任务/地址空间/IPC/定时抢占，console/clock/init/vfs 是 USR 服务，SMHC0 microSD 块设备供 OAFS2/FAT32/ext2 使用。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 829138,
+      "sha256": "4d562cc40b04ea6fe7dc6c38329b937b6a3852df432a6b27979fa1248753ccbf",
+      "checksum_ok": true,
+      "preview": "previews/t113-s3-microkernel-0.1.0-src-4d562cc4.jpg",
+      "previews": [
+        "previews/t113-s3-microkernel-0.1.0-src-4d562cc4.jpg"
+      ],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "system": "t113-s3-microkernel",
+      "target": "metal",
+      "family": "microkernel@0.1",
+      "platform": "t113-s3",
+      "toolchain": "arm-none-eabi",
+      "profile": "profiles/t113-s3-microkernel/system.yml",
+      "source_path": "profiles/t113-s3-microkernel"
     },
     {
       "package": "thirdparty-lvgl-9.6.1-src.tar.gz",
