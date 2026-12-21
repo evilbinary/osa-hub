@@ -4,9 +4,9 @@
   "repository": "https://github.com/evilbinary/osa-hub.git",
   "source_repository": "https://github.com/evilbinary/OS-Anything.git",
   "counts": {
-    "total": 253,
+    "total": 254,
     "system": 27,
-    "component": 226
+    "component": 227
   },
   "packages": [
     {
@@ -6084,6 +6084,63 @@
         ]
       },
       "install_command": "osa install task-factory@0.1.0"
+    },
+    {
+      "package": "kernel-thread-0.1.0-src.tar.gz",
+      "download": "kernel-thread-0.1.0-src.tar.gz",
+      "checksum": "kernel-thread-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "thread",
+      "name": "thread",
+      "version": "0.1.0",
+      "description": "动态内核线程表：TID/TGID、共享地址空间、context.v1 上下文、每线程内核栈、TLS 指针、detach/join/reap 和调度元数据。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 6550,
+      "sha256": "adaf07a8773693e4f3e6bbd6d3b20c432f98e63dd3d62b538cb37e9e9a8e50f8",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "thread",
+      "component_ref": "kernel/thread",
+      "component_path": "components/kernel/thread",
+      "source_path": "components/kernel/thread",
+      "role": "kernel",
+      "language": "c",
+      "targets": [
+        "host",
+        "qemu",
+        "metal"
+      ],
+      "target": "host,qemu,metal",
+      "provides": [
+        "thread.v1"
+      ],
+      "requires": [
+        "cpu.v1",
+        "context.v1",
+        "pmm.v1"
+      ],
+      "compatibility": {
+        "families": [
+          "baremetal",
+          "microkernel"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "armv8a",
+          "rv32imc",
+          "esp32",
+          "armv7a"
+        ]
+      },
+      "install_command": "osa install thread@0.1.0"
     },
     {
       "package": "kernel-timer-0.1.0-src.tar.gz",
