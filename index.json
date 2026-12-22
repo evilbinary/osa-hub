@@ -4,9 +4,9 @@
   "repository": "https://github.com/evilbinary/osa-hub.git",
   "source_repository": "https://github.com/evilbinary/OS-Anything.git",
   "counts": {
-    "total": 254,
+    "total": 258,
     "system": 27,
-    "component": 227
+    "component": 231
   },
   "packages": [
     {
@@ -2177,6 +2177,54 @@
       "install_command": "osa install intc-riscv-virt@0.1.0"
     },
     {
+      "package": "drivers-mem-blk-0.1.0-src.tar.gz",
+      "download": "drivers-mem-blk-0.1.0-src.tar.gz",
+      "checksum": "drivers-mem-blk-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "mem-blk",
+      "name": "mem-blk",
+      "version": "0.1.0",
+      "description": "QEMU loader 内存盘块设备（block.v1）：把宿主模型盘镜像由 QEMU -device loader 预装到 guest RAM 0x14000000，内核启动时保留该物理区间，VFS 可像磁盘一样挂载其中的 OAFS2 文件系统。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 1544,
+      "sha256": "7c21609ed81e1d755c1c8d1960822aa535bf9926ece236e6f76f14e26961e8b0",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "mem-blk",
+      "component_ref": "drivers/mem-blk",
+      "component_path": "components/drivers/mem-blk",
+      "source_path": "components/drivers/mem-blk",
+      "role": "driver",
+      "language": "c",
+      "targets": [
+        "qemu",
+        "metal"
+      ],
+      "target": "qemu,metal",
+      "provides": [
+        "block.v1"
+      ],
+      "requires": [],
+      "compatibility": {
+        "families": [
+          "monolithic"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "armv8a"
+        ]
+      },
+      "install_command": "osa install mem-blk@0.1.0"
+    },
+    {
       "package": "drivers-mmc-0.1.0-src.tar.gz",
       "download": "drivers-mmc-0.1.0-src.tar.gz",
       "checksum": "drivers-mmc-0.1.0-src.tar.gz.sha256",
@@ -2363,8 +2411,8 @@
       "description": "内存块设备驱动（EL0 direct block.v1）：提供固定容量零初始化 RAM 盘，供没有磁盘控制器的 QEMU/教学 profile 挂载 ramfs VFS。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 1857,
-      "sha256": "dddbbb6ce0717dd26249c7f44917e3f2f6df2bc34d3b2b2feb146fd93bcc8f0b",
+      "size": 1893,
+      "sha256": "f5fac9eec9c18d6918ae2d2c8c7d547e5d03f0be30cc66c9065ed4d2e012377b",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -2388,6 +2436,7 @@
       "requires": [],
       "compatibility": {
         "families": [
+          "monolithic",
           "microkernel"
         ],
         "domain": [
@@ -2658,8 +2707,8 @@
       "description": "Raspberry Pi 3 / BCM2837 EMMC (SDHCI) 块设备驱动 @ 0x3F300000，PIO 扇区读写，提供 block.v1；QEMU raspi3b 通过 -drive if=sd 挂载 ext2 资源盘。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 6595,
-      "sha256": "258420d1c489e252a90e7db2fceb240293bbe242e620d2fc5725bd7c869abd93",
+      "size": 6645,
+      "sha256": "6df2f8e939d538450be52c35b2e51c9748e268eede5815e81fabff7903950df6",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -2685,6 +2734,7 @@
       ],
       "compatibility": {
         "families": [
+          "monolithic",
           "microkernel"
         ],
         "domain": [
@@ -5174,11 +5224,11 @@
       "id": "kernel-pro",
       "name": "kernel-pro",
       "version": "0.1.0",
-      "description": "预留的增强型内核组件（待实现）。",
+      "description": "线程调度 monolithic 内核：初始化 serial/irq/pmm/mmu/timer 后调用 process_mt_init 初始化进程/线程层，通过 mono.syscall.v1 提供核心 syscall，并按需调用 mono_posix_init 启用 POSIX personality；用 thread.v1 管理线程并以 sched-thread.v1 做 per-CPU 抢占轮转；不依赖旧 process.v1/sched.v1。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 582,
-      "sha256": "9b935dee0f89be1e06a26abcea216f9f6376b3b11fa686011f527474fb037e60",
+      "size": 3593,
+      "sha256": "73a13e4368d3e04c23db845782635f5cf07bade9745602b1c6a905e4c0f4ee1b",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -5199,17 +5249,34 @@
       "provides": [
         "kernel.v1"
       ],
-      "requires": [],
+      "requires": [
+        "cpu.v1",
+        "serial.v1",
+        "exception.v1",
+        "irq.v1",
+        "irq-controller.v1",
+        "pmm.v1",
+        "mmu.v1",
+        "timer.v1",
+        "context.v1",
+        "thread.v1",
+        "sched-thread.v1",
+        "process-mt.v1",
+        "mono.syscall.v1",
+        "futex.v1",
+        "aspace.v1"
+      ],
       "compatibility": {
         "families": [
-          "baremetal"
+          "monolithic"
         ],
         "domain": [
           "kernel"
         ],
         "isa": [
           "armv8a",
-          "rv32imc"
+          "rv32imc",
+          "esp32"
         ]
       },
       "install_command": "osa install kernel-pro@0.1.0"
@@ -8588,8 +8655,8 @@
       "description": "ext2 文件系统：superblock、group descriptor、inode、direct/单级/双间接块、目录跨块增长，支持读写和目录操作，挂载到 /ext2。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 6119,
-      "sha256": "2d49dd730cb6010afd6232b00c695661c3d107519cf619cd72f10c70f54341f9",
+      "size": 6217,
+      "sha256": "805a357869ca5e67993df3cb0209985975ac8d34df71cf0e740d2cd8a271f8ca",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -8616,6 +8683,7 @@
       "compatibility": {
         "families": [
           "baremetal",
+          "monolithic",
           "microkernel"
         ],
         "domain": [
@@ -8641,8 +8709,8 @@
       "description": "FAT32 文件系统：BPB、FAT 簇链、8.3/LFN 长文件名创建与读取、目录跨簇增长和读写操作，挂载到 /fat。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 12201,
-      "sha256": "69a5a9e91b030f2d16a11c5fb39f442c5f3626c1b731d9439016d02731ba67e2",
+      "size": 12298,
+      "sha256": "b1a9bd9011f5ffebde6d2e205432972d97a5d82d413274256044820dc757db0c",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -8669,6 +8737,7 @@
       "compatibility": {
         "families": [
           "baremetal",
+          "monolithic",
           "microkernel"
         ],
         "domain": [
@@ -9060,8 +9129,8 @@
       "description": "OA-FS 存储服务：VFS 快照持久化（oafs.v1）和可写 OA-FS v2 磁盘文件系统（oafs2.v1）。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 4989,
-      "sha256": "faaaf7da78db948cdb56d18a18c9c73ed16e9de04686a8d51a1276a0ea987f65",
+      "size": 5147,
+      "sha256": "850d56be4da7f6220a9ff834259a3d4c96378b7d77ac692e1a78e7c8d16883ae",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -9089,6 +9158,7 @@
       "compatibility": {
         "families": [
           "baremetal",
+          "monolithic",
           "microkernel"
         ],
         "domain": [
@@ -9255,6 +9325,69 @@
         ]
       },
       "install_command": "osa install syscall-mk@0.1.0"
+    },
+    {
+      "package": "services-syscall-mono-posix-0.1.0-src.tar.gz",
+      "download": "services-syscall-mono-posix-0.1.0-src.tar.gz",
+      "checksum": "services-syscall-mono-posix-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "syscall-mono-posix",
+      "name": "syscall-mono-posix",
+      "version": "0.1.0",
+      "description": "monolithic POSIX personality：在 mono.syscall.v1 上注册匿名 mmap/munmap/mprotect、brk 堆扩展（基于 aspace.v1 按需分页）以及基于共享 VFS ramfs 的文件/目录/fd syscall（open/read/write/close/lseek/stat/fstat/ftruncate/rename/mkdir/unlink/rmdir/getdents/chdir/getcwd/dup/dup2）。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 11721,
+      "sha256": "bed125b2669d00d8072523b94048e68f9860252ef14eba1c6977af3ae1db864e",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "syscall-mono-posix",
+      "component_ref": "services/syscall-mono-posix",
+      "component_path": "components/services/syscall-mono-posix",
+      "source_path": "components/services/syscall-mono-posix",
+      "role": "service",
+      "language": "c",
+      "targets": [
+        "host",
+        "qemu",
+        "metal"
+      ],
+      "target": "host,qemu,metal",
+      "provides": [
+        "mono.posix.v1",
+        "runtime.v1"
+      ],
+      "requires": [
+        "mono.syscall.v1",
+        "process-mt.v1",
+        "thread.v1",
+        "futex.v1",
+        "aspace.v1",
+        "pmm.v1",
+        "usercopy.v1",
+        "serial.v1",
+        "loader.v1",
+        "context.v1"
+      ],
+      "compatibility": {
+        "families": [
+          "monolithic"
+        ],
+        "domain": [
+          "kernel"
+        ],
+        "isa": [
+          "armv8a",
+          "rv32imc",
+          "esp32"
+        ]
+      },
+      "install_command": "osa install syscall-mono-posix@0.1.0"
     },
     {
       "package": "services-syscall-posix-0.1.0-src.tar.gz",
@@ -9506,30 +9639,12 @@
       "description": "kernel direct 通用虚拟文件系统：vfs_node_ops_t 节点树、ramfs、挂载 OA-FS/FAT32/ext2。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "Apache-2.0",
-      "size": 19323,
-      "sha256": "31828ea067bae2e4fdbb9ae2f94cb2e9c7126a933b1728398d1d228f1a89f720",
+      "size": 23645,
+      "sha256": "fe238936758384db6ad1aec8fd2dd430a57ee4b76f71cba6c06a64f7a93806d3",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
-      "result": {
-        "ok": true,
-        "status": "passed",
-        "summary": "host tests: 2/2",
-        "generated_at": "2026-12-18T18:10:44+00:00",
-        "checks": [
-          {
-            "id": "vfs-fstab-unit",
-            "ok": true,
-            "message": "ok 0.249s"
-          },
-          {
-            "id": "vfs-write-buffer-unit",
-            "ok": true,
-            "message": "ok 0.53s"
-          }
-        ],
-        "log": "services-vfs-0.1.0-src.tar.gz.result.log"
-      },
+      "result": null,
       "binaries": [],
       "ok": true,
       "component": "vfs",
@@ -9556,6 +9671,7 @@
       "compatibility": {
         "families": [
           "baremetal",
+          "monolithic",
           "microkernel"
         ],
         "domain": [
@@ -10627,11 +10743,11 @@
       "id": "musl",
       "name": "musl",
       "version": "1.2.5",
-      "description": "第三方 musl 1.2.5 C 库 EL0 移植（通过 libuser oa_* 适配 microkernel/kernel-posix/direct 后端）：string/ctype/stdlib/malloc/stdio（整数与字符串格式化）子集，支持 printf/snprintf/qsort/strtol/malloc 等。",
+      "description": "第三方 musl 1.2.5 C 库 EL0 移植（通过 libuser oa_* 适配 monolithic/microkernel/direct 后端）：以直接编译上游 musl 源码为主，仅保留 musl_port.c syscall 翻译与 musl_compat.c 平台 glue；提供 string/ctype/stdlib/malloc、stdio（整数/字符串/浮点格式化与解析、fopen/fread/fwrite/gets/fseek/...）、文件与目录、时间、进程、信号、poll/select/epoll、wchar/UTF-8 locale、pthread/C11 threads/信号量与 POSIX 匿名信号量；monolithic 下 brk 走 oa_brk 真实堆、大块分配走 oa_mmap/oa_munmap、文件系统经 syscall-mono-posix 的 VFS ramfs、pthread 走上游 musl 线程实现与 libuser oa_clone/oa_futex/TLS。",
       "author": "evilbinary <rootntsd@gmail.com>",
       "license": "MIT",
-      "size": 14214,
-      "sha256": "bfa4e8c4463eb635ddcd9beec4cbc2107cd300a882abe353e67c6f5c0b3f3a48",
+      "size": 40790,
+      "sha256": "491f4158afe0d55a311fa4e5224ae98c07ab69835d6985de6bc3c1653e6ebd1d",
       "checksum_ok": true,
       "preview": null,
       "previews": [],
@@ -10654,6 +10770,7 @@
       "compatibility": {
         "families": [
           "baremetal",
+          "monolithic",
           "microkernel"
         ],
         "domain": [
@@ -10664,6 +10781,53 @@
         ]
       },
       "install_command": "osa install musl@1.2.5"
+    },
+    {
+      "package": "thirdparty-yllm-0.1.0-src.tar.gz",
+      "download": "thirdparty-yllm-0.1.0-src.tar.gz",
+      "checksum": "thirdparty-yllm-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "yllm",
+      "name": "yllm",
+      "version": "0.1.0",
+      "description": "第三方 evilbinary/yllm 推理核心 EL0 移植（LLF/GGUF/Safetensors 转换、Tokenizer、CPU 推理与采样）：直接依赖 musl/libuser 在 monolithic/microkernel 运行，无平台 glue；serve 网络服务与 GPU 后端暂不编译。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 4501,
+      "sha256": "3f3b1007b187c7d4e95dc8bf6c0aed0fe80860ef7c0cc14916a5fc18024ed520",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "yllm",
+      "component_ref": "thirdparty/yllm",
+      "component_path": "components/thirdparty/yllm",
+      "source_path": "components/thirdparty/yllm",
+      "role": "runtime",
+      "language": "c",
+      "targets": [
+        "qemu",
+        "metal"
+      ],
+      "target": "qemu,metal",
+      "provides": [],
+      "requires": [],
+      "compatibility": {
+        "families": [
+          "monolithic",
+          "microkernel"
+        ],
+        "domain": [
+          "process"
+        ],
+        "isa": [
+          "armv8a"
+        ]
+      },
+      "install_command": "osa install yllm@0.1.0"
     },
     {
       "package": "thirdparty-yui-0.1.0-src.tar.gz",
@@ -12122,6 +12286,53 @@
         ]
       },
       "install_command": "osa install xiaoai@0.1.0"
+    },
+    {
+      "package": "user-yllm-test-0.1.0-src.tar.gz",
+      "download": "user-yllm-test-0.1.0-src.tar.gz",
+      "checksum": "user-yllm-test-0.1.0-src.tar.gz.sha256",
+      "format": "tar.gz",
+      "kind": "Component",
+      "id": "yllm-test",
+      "name": "yllm-test",
+      "version": "0.1.0",
+      "description": "yllm 移植推理应用：优先从 VFS /mnt 读取 OAFS2 模型盘中的真实 LLF 模型/词表并执行 prefill+token 采样；没有模型盘时回退到 /tmp 生成 dummy 模型冒烟。",
+      "author": "evilbinary <rootntsd@gmail.com>",
+      "license": "Apache-2.0",
+      "size": 2241,
+      "sha256": "443018734181228d616d9ee254fcc70ef66e3f58820aa3b6a8ae5d464a49dd44",
+      "checksum_ok": true,
+      "preview": null,
+      "previews": [],
+      "result": null,
+      "binaries": [],
+      "ok": true,
+      "component": "yllm-test",
+      "component_ref": "user/yllm-test",
+      "component_path": "components/user/yllm-test",
+      "source_path": "components/user/yllm-test",
+      "role": "app",
+      "language": "c",
+      "targets": [
+        "qemu",
+        "metal"
+      ],
+      "target": "qemu,metal",
+      "provides": [],
+      "requires": [],
+      "compatibility": {
+        "families": [
+          "monolithic",
+          "microkernel"
+        ],
+        "domain": [
+          "process"
+        ],
+        "isa": [
+          "armv8a"
+        ]
+      },
+      "install_command": "osa install yllm-test@0.1.0"
     },
     {
       "package": "user-yui-test-0.1.0-src.tar.gz",
